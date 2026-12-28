@@ -33,6 +33,7 @@ const groups = groupRegions(map, Astro.props.regions)
     lists.forEach((el) => { el.hidden = el.dataset.list !== id })
   }
 
-  pick() // 고르기 전에는 약도와 도 이름만 보인다
+  // 휴대폰은 고르기 전에 약도와 도 이름만, 넓은 화면은 빈자리가 없게 지역이 가장 많은 경기도를 먼저 보인다
+  pick(matchMedia('(min-width: 900px)').matches ? '경기' : undefined)
   marks.forEach((el) => el.addEventListener('click', () => pick(el.dataset.group)))
 </script>
