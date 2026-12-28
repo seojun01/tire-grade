@@ -24,6 +24,7 @@ const seasonal = winterTires(winter, tires, unmatched)
 const kindOf = new Map(seasonal.map(({ slug, kind }) => [slug, kind]))
 const extras = Object.keys(KINDS).flatMap((kind) =>
   seasonal.filter((t) => t.kind === kind && !rows.some((row) => row.slug === t.slug)).slice(0, TOP))
+const SHOW = rows.length > 8 ? 6 : rows.length // 처음에 보여줄 수. 한두 종 때문에 접지는 않는다
 const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만 보여준다
 ---
 
@@ -46,8 +47,9 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
         {Object.entries(KINDS).map(([kind, name]) => <button type="button" data-kind={kind} aria-pressed="false">{name}</button>)}
       </div>
     )}
-    <p class="list-now"><span role="status">전체 {rows.length}종</span><button type="button" class="list-all" hidden>전체 보기</button></p>
-    <ul class="tires">{rows.map((row) => <TireRow row={row} size={size} kind={kindOf.get(row.slug)} />)}{extras.map((tire) => <WinterRow tire={tire} size={size} />)}</ul>
+    <p class="list-now"><span role="status">전체 {rows.length}종</span><span class="list-order">빗길 등급순</span><button type="button" class="list-all" hidden>전체 보기</button></p>
+    <ul class="tires cards">{rows.map((row, i) => <TireRow row={row} size={size} kind={kindOf.get(row.slug)} more={i >= SHOW} />)}{extras.map((tire) => <WinterRow tire={tire} size={size} />)}</ul>
+    {rows.length > SHOW && <button type="button" class="button-outline list-more needs-js">{rows.length - SHOW}종 더 보기</button>}
     {split && <p class="list-note">2~4처럼 등급이 갈린 타이어는 나쁜 쪽으로 셉니다.</p>}
     <p class="list-note">빗길 등급은 눈길 성능이 아닙니다. <a class="sheet-link" href={`/winter/#${sizeSlug(size)}`}>겨울 타이어 모두 보기</a></p>
   </main>
@@ -62,6 +64,10 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
   const kinds = [...document.querySelectorAll('.kinds button')]
   const now = document.querySelector('.list-now [role="status"]')
   const all = document.querySelector('.list-all')
+  const order = document.querySelector('.list-order')
+  const list = document.querySelector('.tires')
+  const more = document.querySelector('.list-more')
+  let opened = !more // 더 보기를 눌렀으면 전체로 돌아와도 펼쳐 둔다
   const inside = (el, { wet, fuel }) => (!wet || el.dataset.wet === wet) && (!fuel || el.dataset.fuel === fuel)
 
   // 등급(wet, fuel)이나 종류(kind) 가운데 하나로 거른다. 고른 것이 없으면 등급이 있는 타이어를 모두 보여준다
@@ -77,9 +83,21 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
     const name = KINDS[kind] ?? ([wet && `빗길 ${wet}등급`, fuel && `연비 ${fuel}등급`].filter(Boolean).join(', ') || '전체')
     now.textContent = `${name} ${items.filter((item) => !item.hidden).length}종`
     all.hidden = !wet && !fuel
+    order.hidden = Boolean(wet || fuel || kind)
+    unfold(opened || Boolean(wet || fuel || kind))
     if (now.getBoundingClientRect().top < 0) now.scrollIntoView() // 목록 중간에서 눌러도 결과를 처음부터 본다
   }
 
+  function unfold(open) {
+    list.classList.toggle('is-open', open)
+    if (more) more.hidden = open
+  }
+
+  more?.addEventListener('click', () => {
+    opened = true
+    unfold(true)
+    list.querySelector('[data-more] summary').focus({ preventScroll: true })
+  })
   cells.forEach((b) => b.addEventListener('click', () => {
     const { wet, fuel } = b.dataset
     filter(b.getAttribute('aria-pressed') === 'true' ? {} : { wet, fuel })

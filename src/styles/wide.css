@@ -57,6 +57,8 @@
   .page .compare-main > :not(.intro):not(.matrix) { margin-left: 0; }
   .page .compare-main > .matrix { position: sticky; top: var(--space-5); align-self: start; }
   .page .compare-main .matrix-cell { min-height: 64px; }
+  .page .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .page .compare-main > .list-more { width: calc(100% - var(--screen-pad-x)); }
 
   /* 겨울 타이어: 겨울용과 올웨더를 나란히 */
   .page .winter > .lead { grid-row: 2; }

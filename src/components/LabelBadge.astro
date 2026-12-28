@@ -1,5 +1,5 @@
 ---
-// look: "tile" 숫자만 큰 칸, "chip" 표에 넣는 작은 칸, "full" 항목 이름까지 쓴 칸
+// look: "tile" 숫자만 큰 칸, "chip" 표에 넣는 작은 칸, "full" 항목 이름까지 쓴 칸, "card" 비교 카드의 큰 칸
 const { kind, range, look = 'tile' } = Astro.props // kind: "wet" | "fuel", range: [좋은, 나쁜]
 const [best, worst] = range
 ---
@@ -11,4 +11,5 @@ const [best, worst] = range
       : <path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3.5 20h12M5 10h9M14 12h2a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V9l-3-3" />}
   </svg>
   <span class="grade-word">{kind === 'wet' ? '빗길' : '연비'} </span><b>{best === worst ? best : `${best}~${worst}`}</b><span class="grade-word">등급</span>
+  {look === 'card' && <span class="meter" aria-hidden="true">{[4, 3, 2, 1].map((g) => <i class:list={{ on: g >= worst, maybe: g < worst && g >= best }}></i>)}</span>}
 </span>

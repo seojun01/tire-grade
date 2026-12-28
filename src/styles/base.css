@@ -146,7 +146,6 @@ h1 { font-size: var(--text-3xl); line-height: var(--leading-tight); letter-spaci
 
 /* 타이어 목록 */
 .tire-mentions b { color: var(--grade-wet); }
-.tire-ask { flex: none; font-size: var(--text-sm); color: var(--text-light-muted); }
 .list-now { display: flex; align-items: center; justify-content: space-between; min-height: var(--touch-min); margin: var(--space-3) var(--screen-pad-x) var(--space-1); font-weight: var(--weight-bold); }
 .list-all { min-height: var(--touch-min); font-weight: var(--weight-bold); color: var(--grade-wet); text-decoration: underline; text-underline-offset: 3px; }
 .list-note { margin: var(--space-3) var(--screen-pad-x) 0; color: var(--text-light-muted); }
@@ -160,6 +159,27 @@ h1 { font-size: var(--text-3xl); line-height: var(--leading-tight); letter-spaci
 .tire-mentions { display: block; font-size: var(--text-xs); font-weight: var(--weight-regular); color: var(--text-light-muted); }
 .tire-chevron { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--border-light-strong); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--motion-fast) var(--ease-standard); }
 details[open] > .tire-summary .tire-chevron { transform: rotate(180deg); }
+
+/* 비교 카드: 등급표와 같은 색의 큰 칸 두 개. 막대가 많이 찰수록 좋은 등급이다 */
+.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+.cards:not(.is-open) [data-more] { display: none; }
+.cards .tire:has(> details[open]) { grid-column: 1 / -1; box-shadow: var(--shadow-card); }
+.cards .tire-summary { position: relative; flex-direction: column; align-items: stretch; gap: 10px; height: 100%; padding: 6px 6px var(--space-3); }
+.cards .tire-name { padding: 0 26px 0 6px; font-weight: var(--weight-bold); }
+.cards .tire-chevron { position: absolute; right: 8px; bottom: 14px; }
+.tire-panel { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; height: 92px; }
+.tire-season { place-items: center; border-radius: 10px; background: var(--tile-3); }
+.tire-season svg { width: 40px; height: 40px; fill: none; stroke: var(--grade-wet); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.grade-card { flex-direction: column; gap: 3px; border-radius: 10px; font-size: 32px; line-height: 1; }
+.grade-card svg { width: 19px; height: 19px; }
+.grade-card .grade-word { font-family: var(--font-body); font-size: var(--text-xs); }
+.meter { display: flex; gap: 3px; }
+.meter i { width: 11px; height: 5px; border-radius: 3px; background: currentColor; opacity: 0.2; }
+.meter .maybe { opacity: 0.5; }
+.meter .on { opacity: 1; }
+.list-order { font-size: var(--text-sm); font-weight: var(--weight-regular); color: var(--text-light-muted); }
+.list-more { width: calc(100% - 2 * var(--screen-pad-x)); margin: var(--space-3) var(--screen-pad-x) 0; }
+.sheet-mentions { padding: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--text-light-muted); }
 
 /* 펼친 곳: 상품코드별 라벨과 문의 문구 */
 .sheet { padding: 0 var(--space-4) var(--space-2); }
@@ -237,4 +257,4 @@ footer { margin-top: auto; padding: var(--space-8) var(--screen-pad-x) var(--spa
 .own-source { padding-top: var(--space-4); font-size: var(--text-sm); color: var(--text-light-muted); }
 
 /* 화면 낭독기에만 보인다 */
-.visually-hidden, .grade-tile .grade-word, .grade-chip .grade-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.visually-hidden, .grade-tile .grade-word, .grade-chip .grade-word, .grade-card b + .grade-word, .two .grade-card .grade-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

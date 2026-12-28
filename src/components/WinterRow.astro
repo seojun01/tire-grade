@@ -9,8 +9,13 @@ const { tire, size } = Astro.props
 <li class="tire" data-kind={tire.kind} data-extra={size && true} hidden={Boolean(size)}>
   <details>
     <summary class="tire-summary">
-      <span class="tire-name">{tire.name}<small class="tire-mentions">AI 언급 {tire.mentions4w}회</small></span>
-      {size && <span class="tire-ask">규격 확인 필요</span>}
+      {size && (
+        <span class="tire-panel tire-season" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5" /></svg>
+          {tire.kind === 'allweather' && <svg viewBox="0 0 24 24"><path d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" /></svg>}
+        </span>
+      )}
+      <span class="tire-name">{tire.name}<small class="tire-mentions">{size ? '규격 확인 필요' : `AI 언급 ${tire.mentions4w}회`}</small></span>
       <svg class="tire-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
     </summary>
     <div class="sheet">
