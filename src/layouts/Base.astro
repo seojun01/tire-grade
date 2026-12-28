@@ -3,7 +3,7 @@ import '../styles/tokens.css'
 import '../styles/base.css'
 import '../styles/wide.css'
 import TabBar from '../components/TabBar.astro'
-import { SITE_NAME } from '../site.js'
+import { LOGO, LOGO_BOX, SITE_NAME } from '../site.js'
 
 const { title, description, canonicalPath, noindex, home, size } = Astro.props
 const fullTitle = `${title} | ${SITE_NAME}`
@@ -49,8 +49,8 @@ const fonts = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@40
     <div class="page">
       <header class:list={['top-bar', { 'top-bar-home': home }]}>
         <a href="/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><circle cx="12" cy="12" r="4" /></svg>
-          {SITE_NAME}<small>일쩜육</small>
+          <svg viewBox={LOGO_BOX} role="img" aria-label={SITE_NAME} set:html={LOGO} />
+          <small>일쩜육</small>
         </a>
       </header>
       <TabBar path={canonicalPath} size={size} />

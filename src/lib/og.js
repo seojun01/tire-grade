@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { Resvg } from '@resvg/resvg-js'
 import satori from 'satori'
 import { pickHero } from '../scripts/dial.js'
-import { SITE_NAME } from '../site.js'
+import { LOGO, LOGO_BOX } from '../site.js'
 import { headline, rangeText, sizesOf, wetRange } from './grade.js'
 import { splitShops } from './shops.js'
 
@@ -46,8 +46,7 @@ const OWN_NOTES = {
 export const ogText = (kind, item) => TEXT[kind](item)
 
 const box = (style, children) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } })
-const ring = (size, width, color, children) =>
-  box({ width: size, height: size, alignItems: 'center', justifyContent: 'center', borderRadius: size, border: `${width}px solid ${color}` }, children)
+const MARK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${LOGO_BOX}" color="${COLORS.text}" fill="${COLORS.text}">${LOGO}</svg>`)}`
 
 let fonts
 
@@ -57,7 +56,7 @@ export async function ogImage(kind, item) {
   const size = title.length > 44 ? 54 : title.length > 36 ? 60 : 72
   const svg = await satori(
     box({ width: '100%', height: '100%', boxSizing: 'border-box', flexDirection: 'column', justifyContent: 'space-between', padding: 72, background: COLORS.background, color: COLORS.text, wordBreak: 'keep-all' }, [
-      box({ alignItems: 'center', gap: 20, fontSize: 34 }, [ring(48, 5, COLORS.text, ring(22, 5, COLORS.accent)), SITE_NAME]),
+      box({ alignItems: 'center', gap: 20, fontSize: 34 }, [{ type: 'img', props: { src: MARK, width: 86, height: 72 } }, '일쩜육']),
       box({ flexDirection: 'column', gap: 24 }, [
         // 낱말마다 나눠 235/65R17 같은 규격이 줄 끝에서 끊기지 않게 한다
         box({ flexWrap: 'wrap', columnGap: size * 0.28, fontSize: size, lineHeight: 1.35 }, title.split(' ').map((word) => box({}, word))),
