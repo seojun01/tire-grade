@@ -1,0 +1,203 @@
+import { VERDICTS, median3, pxPerMm, verdict } from '../lib/measure.js'
+
+const STORE = 'measure-calibration'
+
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+// 같은 글을 다시 넣으면 화면 낭독기가 되풀이해 읽을 수 있다
+const say = (el, text) => { if (el.textContent !== text) el.textContent = text }
+
+// 이 셋 중 하나라도 바뀌면 맞춰 둔 자를 믿을 수 없다
+const zoom = () => Math.round(visualViewport.scale * 100) / 100
+const screenKey = () => [document.documentElement.clientWidth, devicePixelRatio, zoom()].join(' ')
+
+export function mountMeasure(root) {
+  const $ = (name) => root.querySelector(`[data-ref="${name}"]`)
+  const [notice, calibrate, cardRange, cardHint, stage, confirm, saveNote] =
+    ['notice', 'calibrate', 'card-range', 'card-hint', 'stage', 'confirm', 'save-note'].map($)
+  const [gauge, handle, depthRange, readout, record] = ['gauge', 'handle', 'depth-range', 'readout', 'record'].map($)
+  const [left, result, median, medianNote, label, text, compare] =
+    ['left', 'result', 'median', 'median-note', 'label', 'text', 'compare'].map($)
+  const trialButtons = [...root.querySelectorAll('[data-trial]')]
+  const bands = [...root.querySelectorAll('.band')]
+  const cardLimits = [Number(cardRange.min), Number(cardRange.max)]
+  const maxDepth = Number(depthRange.max)
+
+  let saved = load() // { card: 맞춘 카드 폭 px, screen: 맞출 때의 화면 }
+  let card = saved ? saved.card : Number(cardRange.value)
+  let editing = false
+  let adjusted // 카드 틀을 움직였을 때의 화면. 움직이지 않은 크기는 확인할 수 없다
+  let depth = null
+  let trials = [null, null, null]
+  let active = 0
+
+  function load() {
+    try {
+      const value = JSON.parse(localStorage.getItem(STORE))
+      const ok = Number.isFinite(value.card) && value.card >= cardLimits[0] && value.card <= cardLimits[1]
+      return ok && typeof value.screen === 'string' ? value : null
+    } catch {
+      return null // 막힌 저장소이거나 깨진 값
+    }
+  }
+
+  function render() {
+    const screen = screenKey()
+    const zoomed = zoom() !== 1
+    const ready = !editing && !zoomed && saved?.screen === screen
+    const done = ready && trials.every((t) => t !== null)
+
+    say(notice, zoomed
+      ? '화면을 확대해서 지금은 자가 맞지 않습니다. 확대를 풀고 재세요.'
+      : saved && !ready && !editing ? '화면 폭이나 확대 비율이 바뀌었습니다. 카드로 다시 맞춰 주세요.' : '')
+    calibrate.hidden = ready
+    gauge.hidden = !ready
+
+    if (ready) card = saved.card // 다시 맞추다 만 크기로 자를 그리지 않는다
+    root.style.setProperty('--card', card)
+    cardRange.value = card
+    confirm.disabled = zoomed || adjusted !== screen
+    if (!ready) {
+      const fits = stage.clientWidth - parseFloat(getComputedStyle(stage).paddingLeft) >= card
+      cardHint.textContent = fits
+        ? '카드를 눕혀 대고, 카드가 틀을 딱 가릴 때까지 키우거나 줄이세요.'
+        : '틀 오른쪽이 화면 밖으로 나갔습니다. 카드 왼쪽 위를 맞추고 위아래 짧은 변(53.98mm)만 맞추세요.'
+    }
+
+    root.style.setProperty('--ppm', pxPerMm(card))
+    root.style.setProperty('--depth', depth ?? 0)
+    depthRange.value = depth ?? 0
+    depthRange.setAttribute('aria-valuetext', `${(depth ?? 0).toFixed(1)}mm`)
+    readout.textContent = `${(depth ?? 0).toFixed(1)}mm`
+    record.disabled = depth === null
+    record.textContent = `${active + 1}회 값으로 적기`
+    trialButtons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', i === active)
+      button.querySelector('.trial-value').textContent = trials[i] === null ? '아직' : `${trials[i].toFixed(1)}mm`
+    })
+
+    const remaining = trials.filter((t) => t === null).length
+    say(left, remaining ? `${remaining}번 더 재면 결과가 나옵니다.` : '')
+    result.hidden = compare.hidden = !done
+    root.classList.toggle('has-result', done)
+    if (!done) return
+    const mm = median3(trials)
+    const found = verdict(mm)
+    root.style.setProperty('--tread', Math.min(mm, 8))
+    result.dataset.zone = found.zone
+    say(medianNote, `가운데 값 (${[...trials].sort((a, b) => a - b).map((t) => t.toFixed(1)).join(' · ')})`)
+    say(median, `${mm.toFixed(1)}mm`)
+    say(label, found.label)
+    say(text, found.text)
+    bands.forEach((band, i) => band.toggleAttribute('data-active', VERDICTS[i] === found))
+    compare.hidden = found.zone === 'ok'
+  }
+
+  function setCard(value) {
+    card = clamp(value, ...cardLimits)
+    adjusted = screenKey()
+    render()
+  }
+
+  function setDepth(value) {
+    depth = clamp(Math.round(value * 10) / 10, 0, maxDepth)
+    render()
+  }
+
+  function startTrials() {
+    trials = [null, null, null]
+    active = 0
+    depth = null
+  }
+
+  cardRange.addEventListener('input', () => setCard(Number(cardRange.value)))
+  depthRange.addEventListener('input', () => setDepth(Number(depthRange.value)))
+  root.querySelectorAll('[data-card-step]').forEach((b) => b.addEventListener('click', () => setCard(card + Number(b.dataset.cardStep))))
+  root.querySelectorAll('[data-depth-step]').forEach((b) => b.addEventListener('click', () => setDepth((depth ?? 0) + Number(b.dataset.depthStep))))
+
+  confirm.addEventListener('click', () => {
+    if (adjusted !== screenKey()) return render()
+    if (saved?.card !== card) startTrials() // 다른 크기의 자로 잰 값은 섞지 않는다
+    saved = { card, screen: adjusted }
+    adjusted = undefined
+    editing = false
+    saveNote.textContent = ''
+    try {
+      localStorage.setItem(STORE, JSON.stringify(saved))
+    } catch {
+      saveNote.textContent = '이 브라우저에서는 저장되지 않습니다. 다음에 열면 다시 맞춰 주세요.'
+    }
+    render()
+    $('gauge-title').focus()
+  })
+
+  $('recalibrate').addEventListener('click', () => {
+    editing = true
+    adjusted = screenKey()
+    render()
+    cardRange.focus()
+  })
+
+  trialButtons.forEach((button, i) => button.addEventListener('click', () => {
+    active = i
+    depth = trials[i]
+    render()
+  }))
+
+  record.addEventListener('click', () => {
+    trials[active] = depth
+    const empty = trials.indexOf(null)
+    if (empty >= 0) active = empty
+    depth = trials[active]
+    render()
+  })
+
+  $('reset').addEventListener('click', () => {
+    startTrials()
+    render()
+  })
+
+  // 손잡이는 누른 자리로 뛰지 않고 움직인 만큼만 선을 옮긴다
+  let drag
+  handle.addEventListener('pointerdown', (e) => {
+    if (drag || e.button !== 0) return
+    drag = { id: e.pointerId, y: e.clientY, depth: depth ?? 0 }
+    handle.setPointerCapture(e.pointerId)
+  })
+  handle.addEventListener('pointermove', (e) => {
+    if (drag?.id === e.pointerId) setDepth(drag.depth + (e.clientY - drag.y) / pxPerMm(card))
+  })
+  handle.addEventListener('lostpointercapture', () => { drag = undefined })
+
+  addEventListener('resize', render)
+  matchMedia(`(-webkit-device-pixel-ratio: ${devicePixelRatio})`).addEventListener('change', render)
+  visualViewport.addEventListener('resize', render)
+  document.addEventListener('visibilitychange', render)
+  render()
+}
+
+export function mountRain(button) {
+  let audio
+
+  function stop() {
+    audio?.close()
+    audio = undefined
+    button.textContent = '빗소리 듣기'
+  }
+
+  function play() {
+    audio = new AudioContext()
+    const noise = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate)
+    const samples = noise.getChannelData(0)
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1
+    const source = new AudioBufferSourceNode(audio, { buffer: noise, loop: true })
+    const rain = new BiquadFilterNode(audio, { type: 'bandpass', frequency: 2500, Q: 0.4 })
+    const volume = new GainNode(audio, { gain: 0.15 })
+    source.connect(rain).connect(volume).connect(audio.destination)
+    source.start()
+    button.textContent = '빗소리 멈추기'
+  }
+
+  button.addEventListener('click', () => (audio ? stop() : play()))
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop() })
+}

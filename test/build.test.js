@@ -21,7 +21,7 @@ const localPath = (url) => decodeURIComponent(new URL(url, 'http://localhost').p
 
 test('데이터에 있는 만큼 페이지가 있다', () => {
   const expected = [
-    '/', '/about/',
+    '/', '/about/', '/measure/',
     ...sizes.map((s) => `/size/${sizeSlug(s)}/`),
     ...tires.map((t) => `/tire/${t.slug}/`),
     ...questions.map((q) => `/q/${q.slug}/`),
@@ -93,6 +93,13 @@ test('차 페이지의 첫 HTML에 모든 연식과 규격, 제조사 출처가 
       for (const part of [`${label} · ${rim}인치`, front, rear ?? '', `href="${source}"`]) assert.ok(rows[i].includes(part), `${name} ${label} ${part}`)
     })
   }
+})
+
+test('마모 자는 스크립트 없이도 동전 확인과 마모 한계를 알려주고 모든 페이지에서 이어진다', () => {
+  const { html } = pages.find((p) => p.path === '/measure/')
+  assert.match(pick(html, /<main[^>]*>[\s\S]*?<noscript>([\s\S]*?)<\/noscript>/), /자바스크립트/)
+  for (const part of ['1.6mm', '감투가 보이나요?', '감투가 보입니다', '감투가 가려집니다', 'GenRank 자료를 쓰지 않습니다']) assert.ok(html.includes(part), part)
+  for (const page of pages) assert.ok(page.html.includes('href="/measure/"'), page.path)
 })
 
 test('쓰지 않기로 한 말이 없다', () => {
