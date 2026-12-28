@@ -51,7 +51,11 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
   font-weight: var(--weight-bold);
 }
 
+.step:disabled { color: var(--text-dark-dim); cursor: default; }
 .measure .button-copy:disabled { background: var(--border-dark); color: var(--text-dark-muted); cursor: default; }
+
+/* 자리는 남겨서 카드를 대고 있을 때 틀이 움직이지 않게 한다 */
+.calibrate button:not(:disabled) + .hint { visibility: hidden; }
 
 .card-stage { margin: var(--space-3) calc(-1 * var(--screen-pad-x)) 0; padding-left: var(--screen-pad-x); overflow: hidden; }
 
@@ -72,6 +76,7 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 .gauge { border-top: 1px solid var(--border-dark); }
 .gauge-head { padding: var(--space-4) var(--screen-pad-x) var(--space-3); }
 .gauge-head p, .gauge-note, .trials-left, .result p, .coin p, .rain p { color: var(--text-dark-muted); }
+.gauge-head .one-tire { margin-bottom: var(--space-2); font-weight: var(--weight-bold); color: var(--text-dark); }
 .gauge-head h2:focus { outline: none; }
 
 .gauge-body { display: grid; grid-template-columns: 132px 1fr; border: solid var(--border-dark); border-width: 1px 0; }
@@ -155,8 +160,10 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 .band span { display: block; margin-top: 2px; font-family: var(--font-num); }
 .band[data-active] { border-color: var(--text-dark); background: var(--border-dark); font-weight: var(--weight-bold); color: var(--text-dark); }
 
-.measure .compare { width: auto; margin: var(--space-4) var(--screen-pad-x) 0; }
-.gauge-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); padding: var(--space-4) var(--screen-pad-x); }
+/* 결과 뒤에는 다음 타이어로 넘어가는 단추가 가장 눈에 띈다 */
+.gauge > .button-ghost, .measure .compare { display: flex; align-items: center; justify-content: center; width: calc(100% - 2 * var(--screen-pad-x)); margin: var(--space-3) var(--screen-pad-x); }
+.measure .compare { border: 1px solid var(--grade-wet-dark); background: var(--surface-dark-raised); color: var(--text-dark); }
+.reset[data-done] { background: var(--grade-wet-dark); color: var(--surface-dark); }
 .save-note:not(:empty) { padding: 0 var(--screen-pad-x) var(--space-4); color: var(--grade-mid); }
 
 .button-ghost { min-height: var(--touch-min); padding: 0 var(--space-3); border: 1px solid var(--border-dark-strong); border-radius: var(--radius-md); background: var(--surface-dark-raised); font-weight: var(--weight-bold); }

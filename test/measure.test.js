@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { median3, pxPerMm, verdict, zone } from '../src/lib/measure.js'
+import { judge, median3, pxPerMm, startCardWidth, verdict, zone } from '../src/lib/measure.js'
 
 test('카드 폭으로 1mm의 픽셀 수를 구한다', () => {
   assert.equal(pxPerMm(428), 5)
@@ -25,4 +25,31 @@ test('확인 필요 안내는 2.1mm 이하에서만 교체 가능성을 덧붙�
   const check = '확인 필요. 100원 동전으로 다시 보거나 장착점에서 확인하세요'
   assert.equal(verdict(2.5).text, check)
   assert.equal(verdict(2.1).text, `${check}. 교체할 때가 됐을 수 있습니다`)
+})
+
+test('세 값이 비슷하면 가운데 값으로 판정한다', () => {
+  assert.deepEqual(judge([2.6, 2.0, 2.3]), { ...verdict(2.3), mm: 2.3 })
+  assert.equal(judge([4.0, 4.9, 4.5]).zone, 'ok') // 차이 0.9
+  assert.equal(judge([3.6, 3.5, 4.4]).mm, 3.6)
+})
+
+test('세 값이 1.0mm 이상 벌어지면 여유나 주의 대신 다시 재게 한다', () => {
+  for (const trials of [[5, 5, 1], [4.1, 5.1, 4.5], [2.3, 1.3, 2.3], [3, 3, 1]]) {
+    assert.equal(judge(trials).zone, 'again', `${trials}`)
+    assert.equal(judge(trials).mm, null)
+  }
+  assert.match(judge([5, 1, 5]).text, /가장 낮은 값 1\.0mm는 교체 구간/)
+  assert.match(judge([5, 2, 5]).text, /가장 낮은 값 2\.0mm는 확인 필요 구간/)
+  assert.doesNotMatch(judge([6, 5, 7]).text, /가장 낮은 값/)
+})
+
+test('가운데 값이 교체 구간이면 벌어져도 교체다', () => {
+  assert.equal(judge([0.8, 1.0, 5.0]).zone, 'replace')
+})
+
+test('카드 틀은 좁은 터치 화면에서만 폰 크기로 시작한다', () => {
+  assert.equal(startCardWidth(390, true), 470)
+  assert.equal(startCardWidth(320, true), 386)
+  assert.equal(startCardWidth(390, false), 300)
+  assert.equal(startCardWidth(1280, true), 300)
 })

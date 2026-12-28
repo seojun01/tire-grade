@@ -1,4 +1,4 @@
-import { VERDICTS, median3, pxPerMm, verdict } from '../lib/measure.js'
+import { VERDICTS, judge, pxPerMm, startCardWidth } from '../lib/measure.js'
 
 const STORE = 'measure-calibration'
 
@@ -16,20 +16,23 @@ export function mountMeasure(root) {
   const [notice, calibrate, cardRange, cardHint, stage, confirm, saveNote] =
     ['notice', 'calibrate', 'card-range', 'card-hint', 'stage', 'confirm', 'save-note'].map($)
   const [gauge, handle, depthRange, readout, record] = ['gauge', 'handle', 'depth-range', 'readout', 'record'].map($)
-  const [left, result, median, medianNote, label, text, compare, notebook] =
-    ['left', 'result', 'median', 'median-note', 'label', 'text', 'compare', 'notebook'].map($)
+  const [left, result, median, medianNote, label, text, reset, compare, notebook] =
+    ['left', 'result', 'median', 'median-note', 'label', 'text', 'reset', 'compare', 'notebook'].map($)
   const trialButtons = [...root.querySelectorAll('[data-trial]')]
   const bands = [...root.querySelectorAll('.band')]
   const cardLimits = [Number(cardRange.min), Number(cardRange.max)]
   const maxDepth = Number(depthRange.max)
+  const depthSteps = root.querySelectorAll('[data-depth-step]')
+  // 폰을 눕혀도 짧은 쪽이 폰의 폭이다
+  const shortSide = Math.min(document.documentElement.clientWidth, screen.width, screen.height)
 
   let saved = load() // { card: 맞춘 카드 폭 px, screen: 맞출 때의 화면 }
-  let card = saved ? saved.card : Number(cardRange.value)
+  let card = saved ? saved.card : startCardWidth(shortSide, matchMedia('(pointer: coarse)').matches)
   let editing = false
   let adjusted // 카드 틀을 움직였을 때의 화면. 움직이지 않은 크기는 확인할 수 없다
   let depth = null
   let trials = [null, null, null]
-  let active = 0
+  let active = 0 // 적을 회차. 셋을 다 재면 -1이고, 회차를 직접 눌러야 고칠 수 있다
 
   function load() {
     try {
@@ -69,30 +72,45 @@ export function mountMeasure(root) {
     depthRange.value = depth ?? 0
     depthRange.setAttribute('aria-valuetext', `${(depth ?? 0).toFixed(1)}mm`)
     readout.textContent = `${(depth ?? 0).toFixed(1)}mm`
-    record.disabled = depth === null
-    record.textContent = `${active + 1}회 값으로 적기`
+    const locked = active < 0
+    depthRange.disabled = locked
+    depthSteps.forEach((button) => { button.disabled = locked })
+    handle.toggleAttribute('hidden', locked)
+    record.disabled = locked || depth === null
+    record.textContent = locked ? '세 번 다 쟀습니다' : `${active + 1}회 값으로 적기`
     trialButtons.forEach((button, i) => {
       button.setAttribute('aria-pressed', i === active)
       button.querySelector('.trial-value').textContent = trials[i] === null ? '아직' : `${trials[i].toFixed(1)}mm`
     })
 
     const remaining = trials.filter((t) => t === null).length
-    say(left, remaining ? `${remaining}번 더 재면 결과가 나옵니다.` : '')
+    say(left, remaining ? `같은 타이어에서 ${remaining}번 더 재면 결과가 나옵니다.` : '한 값만 고치려면 위에서 그 회차를 누르세요.')
     result.hidden = compare.hidden = notebook.hidden = !done
-    root.classList.toggle('has-result', done)
+    const found = done ? judge(trials) : null
+    const again = found?.zone === 'again'
+    reset.toggleAttribute('data-done', done)
+    reset.textContent = done && !again ? '다른 타이어 재기' : '처음부터 재기'
+    root.classList.toggle('has-result', done && !again)
     if (!done) return
-    const mm = median3(trials)
-    const found = verdict(mm)
-    root.style.setProperty('--tread', Math.min(mm, 8))
+    const { mm } = found
     result.dataset.zone = found.zone
-    say(medianNote, `가운데 값 (${[...trials].sort((a, b) => a - b).map((t) => t.toFixed(1)).join(' · ')})`)
-    say(median, `${mm.toFixed(1)}mm`)
+    say(medianNote, `${again ? '잰 값' : '가운데 값'} (${[...trials].sort((a, b) => a - b).map((t) => t.toFixed(1)).join(' · ')})`)
+    say(median, again ? '' : `${mm.toFixed(1)}mm`)
     say(label, found.label)
     say(text, found.text)
-    bands.forEach((band, i) => band.toggleAttribute('data-active', VERDICTS[i] === found))
-    compare.hidden = found.zone === 'ok'
-    notebook.hidden = !compare.hidden
+    bands.forEach((band, i) => band.toggleAttribute('data-active', VERDICTS[i].upTo === found.upTo))
+    compare.hidden = again || found.zone === 'ok'
+    notebook.hidden = found.zone !== 'ok'
+    if (again) return
+    root.style.setProperty('--tread', Math.min(mm, 8))
     notebook.href = `/notebook/#depth=${mm.toFixed(1)}`
+  }
+
+  function watchPixelRatio() {
+    matchMedia(`(-webkit-device-pixel-ratio: ${devicePixelRatio})`).addEventListener('change', () => {
+      render()
+      watchPixelRatio()
+    }, { once: true })
   }
 
   function setCard(value) {
@@ -115,7 +133,7 @@ export function mountMeasure(root) {
   cardRange.addEventListener('input', () => setCard(Number(cardRange.value)))
   depthRange.addEventListener('input', () => setDepth(Number(depthRange.value)))
   root.querySelectorAll('[data-card-step]').forEach((b) => b.addEventListener('click', () => setCard(card + Number(b.dataset.cardStep))))
-  root.querySelectorAll('[data-depth-step]').forEach((b) => b.addEventListener('click', () => setDepth((depth ?? 0) + Number(b.dataset.depthStep))))
+  depthSteps.forEach((b) => b.addEventListener('click', () => setDepth((depth ?? 0) + Number(b.dataset.depthStep))))
 
   confirm.addEventListener('click', () => {
     if (adjusted !== screenKey()) return render()
@@ -147,16 +165,20 @@ export function mountMeasure(root) {
   }))
 
   record.addEventListener('click', () => {
-    trials[active] = depth
-    const empty = trials.indexOf(null)
-    if (empty >= 0) active = empty
-    depth = trials[active]
+    const recorded = active
+    trials[recorded] = depth
+    active = trials.indexOf(null)
+    if (active >= 0) depth = null
     render()
+    // 누른 단추가 꺼지므로 다음에 쓸 곳으로 초점을 옮긴다
+    const next = active < 0 ? trialButtons[recorded] : depthRange
+    next.focus({ preventScroll: true })
   })
 
-  $('reset').addEventListener('click', () => {
+  reset.addEventListener('click', () => {
     startTrials()
     render()
+    $('gauge-title').focus()
   })
 
   // 손잡이는 누른 자리로 뛰지 않고 움직인 만큼만 선을 옮긴다
@@ -172,7 +194,7 @@ export function mountMeasure(root) {
   handle.addEventListener('lostpointercapture', () => { drag = undefined })
 
   addEventListener('resize', render)
-  matchMedia(`(-webkit-device-pixel-ratio: ${devicePixelRatio})`).addEventListener('change', render)
+  watchPixelRatio()
   visualViewport.addEventListener('resize', render)
   document.addEventListener('visibilitychange', render)
   render()
