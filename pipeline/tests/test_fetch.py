@@ -1,4 +1,5 @@
 import contextlib
+import gzip
 import io
 import json
 import os
@@ -58,7 +59,7 @@ class Fetch(unittest.TestCase):
             guard(same, same, [{}] * 47, [{}] * 44)
         guard(same, same, [{}] * 47, [{}] * 45)
 
-    def run_main(self, fetch, codes, regions):
+    def run_main(self, fetch, codes, regions, keco_down=False):
         """저장된 라벨 2개·지역 2곳에서 시작해 main을 돌리고 (멈췄는가, 전 파일들, 뒤 파일들)을 준다."""
         with tempfile.TemporaryDirectory() as root:
             raw, out = os.path.join(root, 'raw'), os.path.join(root, 'src', 'data')
@@ -73,14 +74,17 @@ class Fetch(unittest.TestCase):
             build.build(rows([10001, 10002]), results, [{'region': 0}, {'region': 1}], out)
 
             def files():
-                return {n: open(os.path.join(out, n), encoding='utf-8').read() for n in os.listdir(out)}
+                return {n: open(os.path.join(out, n), encoding='utf-8').read() for n in os.listdir(out) if not n.endswith('.gz')}
             before, stopped = files(), False
+            if keco_down == 'saved':
+                with gzip.open(os.path.join(out, build.SAVED_KECO), 'wt', encoding='utf-8') as f:
+                    json.dump(rows(codes), f)
             if not fetch:  # 실패한 수집이 raw/에 남긴 자료
                 for name, data in (('keco_rows', rows(codes)), ('shops', shops), ('genrank/2026-12-27.q1', results[0])):
                     with open(os.path.join(raw, name + '.json'), 'w', encoding='utf-8') as f:
                         json.dump(data, f)
             with mock.patch.dict(os.environ, {'DATA_GO_KR_KEY': 'K', 'GENRANK_API_KEY': 'K'}), \
-                    mock.patch('keco.collect', return_value=rows(codes)), \
+                    mock.patch('keco.collect', **({'side_effect': ValueError('공단 API 실패')} if keco_down else {'return_value': rows(codes)})), \
                     mock.patch('genrank.collect', return_value=(results, shops)), \
                     mock.patch('places.collect', side_effect=ValueError('상가정보 없음')), \
                     contextlib.redirect_stdout(io.StringIO()):
@@ -104,6 +108,17 @@ class Fetch(unittest.TestCase):
         self.assertIn('10003', after['tires.json'])
         self.assertEqual(len(json.loads(after['shops.json'])), 3)
 
+    def test_keco_down_uses_saved_rows(self):
+        stopped, _, after = self.run_main(True, [10001, 10002, 10003], 3, keco_down='saved')
+        self.assertFalse(stopped)
+        self.assertIn('10003', after['tires.json'])  # 저장해 둔 라벨
+        self.assertEqual(len(json.loads(after['shops.json'])), 3)  # 새로 받은 GenRank 답변
+
+    def test_keco_down_without_saved_rows_stops(self):
+        stopped, before, after = self.run_main(True, [10001, 10002], 2, keco_down=True)
+        self.assertTrue(stopped)
+        self.assertEqual(before, after)
+
     def test_keco_dedupes_repeated_pages(self):
         get = mock.Mock(return_value=keco_body(200, range(100)))
         self.assertEqual(len(keco.collect([{'q2': 'HP71'}], get)), 100)
@@ -126,20 +141,20 @@ class Fetch(unittest.TestCase):
 
     def test_keco_stops_early_when_everything_fails(self):
         get = mock.Mock(return_value=LIMITED)
-        with self.assertRaises(SystemExit):
+        with self.assertRaises(ValueError):
             keco.collect([{'q2': str(i)} for i in range(20)], get)
-        self.assertEqual(get.call_count, 6 * 6)
+        self.assertEqual(get.call_count, 3 * 6)
 
     def test_keco_gives_up_after_second_round(self):
         get = mock.Mock(return_value=LIMITED)
-        with self.assertRaises(SystemExit) as e:
+        with self.assertRaises(ValueError) as e:
             keco.collect([{'q2': 'HP71'}], get)
         self.assertEqual(get.call_count, 12)
         self.assertIn('LIMITED_NUMBER', str(e.exception))
 
     def test_error_hides_key(self):
         with mock.patch.dict(os.environ, {'DATA_GO_KR_KEY': 'SECRET%2Bx', 'GENRANK_API_KEY': 'SECRET'}):
-            with curl_says('bad key SECRET%2Bx SECRET+x') as run, self.assertRaises(SystemExit) as e:
+            with curl_says('bad key SECRET%2Bx SECRET+x') as run, self.assertRaises(ValueError) as e:
                 keco.collect([{'q2': 'HP71'}], keco.get)
             self.assertNotIn('SECRET', str(e.exception))
             self.assertNotIn('SECRET', str(run.call_args.args))  # 명령줄이 아니라 표준 입력으로 준다

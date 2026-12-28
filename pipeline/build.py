@@ -1,5 +1,6 @@
 """저장된 GenRank 응답과 공단 자료로 src/data/*.json 을 만든다. 답변 원문은 세기만 하고 쓰지 않는다."""
 import glob
+import gzip
 import json
 import os
 import re
@@ -145,7 +146,10 @@ def guard(old_tires, new_tires, old_shops=(), new_shops=()):
             raise SystemExit(f'{name} 수가 이전의 95%보다 적어 멈춥니다: {old} -> {new}')
 
 
-def collect_raw(raw):
+SAVED_KECO = 'keco_rows.json.gz'  # 마지막으로 끝까지 받은 공단 자료
+
+
+def collect_raw(raw, out):
     def save(name, data):
         with open(os.path.join(raw, name), 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False)
@@ -154,7 +158,16 @@ def collect_raw(raw):
         if not os.environ.get(name):
             raise SystemExit(f'환경 변수 {name}이(가) 없습니다')
     os.makedirs(os.path.join(raw, 'genrank'), exist_ok=True)
-    save('keco_rows.json', keco.collect(load(os.path.join(os.path.dirname(__file__), 'queries.json')), keco.get))
+    try:
+        rows = keco.collect(load(os.path.join(os.path.dirname(__file__), 'queries.json')), keco.get)
+    except ValueError as e:  # GitHub에서는 공단 서버에 연결되지 않는 날이 있다. AI 답변은 그래도 갱신한다
+        saved = os.path.join(out, SAVED_KECO)
+        if not os.path.exists(saved):
+            raise SystemExit(str(e))
+        print(f'{e}\n저장해 둔 공단 자료를 씁니다', file=sys.stderr)
+        with gzip.open(saved, 'rt', encoding='utf-8') as f:
+            rows = json.load(f)
+    save('keco_rows.json', rows)
     results, shops = genrank.collect(genrank.get)
     for d in results:
         save(os.path.join('genrank', f"{d['week_start']}.{d['question']['slug']}.json"), d)
@@ -169,7 +182,7 @@ def main(fetch, root=ROOT):
     """raw/로 src/data를 다시 만든다. fetch면 먼저 새로 받는다. 라벨이나 지역이 줄었으면 src/data를 그대로 두고 멈춘다."""
     raw, out = os.path.join(root, 'raw'), os.path.join(root, 'src', 'data')
     if fetch:
-        collect_raw(raw)
+        collect_raw(raw, out)
     shops = os.path.join(raw, 'shops.json')
     stores = os.path.join(raw, 'stores.json')
     with tempfile.TemporaryDirectory() as new:
@@ -179,6 +192,8 @@ def main(fetch, root=ROOT):
             with open(os.path.join(new, 'places.json'), 'w', encoding='utf-8') as f:
                 json.dump(places.match(load(os.path.join(new, 'shops.json')), load(stores)), f, ensure_ascii=False, separators=(',', ':'))
                 f.write('\n')
+        with open(os.path.join(new, SAVED_KECO), 'wb') as f:  # mtime=0: 자료가 같으면 파일도 같다
+            f.write(gzip.compress(json.dumps(load_raw(raw)[0], ensure_ascii=False, separators=(',', ':')).encode(), mtime=0))
         for name in os.listdir(new):
             shutil.copyfile(os.path.join(new, name), os.path.join(out, name))
     print(json.dumps(meta, ensure_ascii=False, indent=1))

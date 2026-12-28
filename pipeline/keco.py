@@ -10,7 +10,7 @@ from fetch import fetch
 URL = 'https://apis.data.go.kr/B553530/TIRE/TIRE_01_LIST'
 PER_PAGE = 100
 RETRIES = 5
-MAX_FAILED = 5
+MAX_FAILED = 2
 
 
 def get(params):
@@ -55,7 +55,7 @@ def read_query(query, get):
 
 
 def collect(queries, get):
-    """실패한 검색은 나머지를 다 받은 뒤 한 번 더 시도한다. 그래도 안 되면 빠진 채로 쓰지 않고 멈춘다."""
+    """실패한 검색은 나머지를 다 받은 뒤 한 번 더 시도한다. 그래도 안 되면 빠진 채로 돌려주지 않고 ValueError를 낸다."""
     rows, failed = {}, []
     for n, query in enumerate(queries, 1):
         try:
@@ -64,12 +64,12 @@ def collect(queries, get):
             print(e, file=sys.stderr, flush=True)
             failed.append(query)
             if len(failed) > MAX_FAILED:  # 한도 초과나 전체 장애다
-                raise SystemExit(str(e))
+                raise ValueError(str(e))
         if n % 20 == 0 or n == len(queries):
             print(f'공단 {n}/{len(queries)} 검색어, {len(rows)}행', file=sys.stderr, flush=True)
     for query in failed:
         try:
             rows.update(read_query(query, get))
         except PageError as e:
-            raise SystemExit(str(e))
+            raise ValueError(str(e))
     return list(rows.values())
