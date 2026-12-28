@@ -31,7 +31,8 @@ const branches = [...new Map((hero?.labels ?? []).map((l) => [`${l.wet}${l.fuel}
   .sort((a, b) => a.wet - b.wet || a.fuel - b.fuel)
 const sum = (key) => questions.reduce((total, q) => total + q[key], 0)
 const answers = sum('answers')
-const counts = [['젖은 노면을 말함', sum('wetWord')], ['빗길 등급을 숫자로 말함', sum('wetGrade')], ['규격마다 다르다고 말함', sum('sizeVaries')]]
+const varies = sum('sizeVaries')
+const counts = [['빗길 이야기를 한 답변', sum('wetWord')], ['등급 숫자까지 알려준 답변', sum('wetGrade')]]
 const fresh = tires.filter((t) => t.newThisWeek && t.labels.length)
 const [, month, day] = meta.weekStart.split('-').map(Number)
 const { title } = ogText('home', hero)
@@ -81,16 +82,19 @@ const models = groupCars(cars)
     </section>
     <section class="section proof">
       <div>
-        <h2>AI 답변 {answers}건을 세어 보니</h2>
+        <h2>AI는 이 말을 {varies ? '거의' : '한 번도'} 하지 않았습니다</h2>
+        <div class="proof-panel">
+          <p class="proof-zero"><b>{varies}<small>건</small></b><span><strong>“같은 타이어도 규격마다 등급이 다릅니다”</strong>AI 답변 {answers}건 중 이렇게 알려준 답변</span></p>
         <dl class="proof-counts">
           {counts.map(([label, n]) => <div style={`--share: ${n / answers}`}><dt>{label}</dt><dd>{n}<small>건</small></dd></div>)}
         </dl>
+        </div>
         <GenrankLink />
         <a class="sheet-link" href="/about/#questions">질문별로 보기</a>
       </div>
       {hero && (
         <div class="split">
-          <h2>이 타이어는 {splitText(hero.labels)}</h2>
+          <h2>그런데 이 타이어는 {splitText(hero.labels)}</h2>
           <a class="split-card" href={`/tire/${hero.tire.slug}/`}>
             <span class="split-name">{hero.tire.name}<b>{size}</b></span>
             <span class="split-grades">
@@ -99,7 +103,7 @@ const models = groupCars(cars)
               ))}
             </span>
           </a>
-          <p>이름도 크기도 같습니다. 살 때 등급 라벨을 확인하세요.</p>
+          <p>이름과 규격이 같아도 상품코드마다 다릅니다. 살 때 등급 라벨을 확인하세요.</p>
           <GenrankLink question={hero.tire.questions[0]} named />
         </div>
       )}
