@@ -52,7 +52,7 @@ export const compareText = (counts) => `추천 타이어 ${counts.reduce((a, b) 
 // ---- 숫자판 ----
 
 const PARTS = { width: 'widths', aspect: 'aspects', rim: 'rims' }
-export const show = (part, value) => (part === 'rim' ? `R${value}` : `${value}`)
+const show = (part, value) => (part === 'rim' ? `R${value}` : `${value}`)
 
 export function mountDial(root) {
   const link = root.querySelector('.dial-compare')

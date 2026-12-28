@@ -174,7 +174,8 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 /* 결과 뒤에는 다음 타이어로 넘어가는 단추가 가장 눈에 띈다 */
 .gauge > .button-ghost, .measure .compare { display: flex; align-items: center; justify-content: center; width: calc(100% - 2 * var(--screen-pad-x)); margin: var(--space-3) var(--screen-pad-x); }
 .measure .compare { border: 1px solid var(--grade-wet-dark); background: var(--surface-dark-raised); color: var(--text-dark); }
-.gauge > .reset[data-done] { border-color: var(--action); background: var(--action); color: #fff; }
+.gauge > .reset[data-done] { border-color: var(--text-dark); background: var(--text-dark); color: #fff; }
+.gauge > [data-ref="compare"] { border-color: var(--action); background: var(--action); color: #fff; }
 .save-note:not(:empty) { padding: 0 var(--screen-pad-x) var(--space-4); color: var(--grade-mid); }
 
 .button-ghost { min-height: var(--touch-min); padding: 0 var(--space-3); border: 1px solid var(--border-dark-strong); border-radius: var(--radius-md); background: var(--surface-dark-raised); font-weight: var(--weight-bold); text-decoration: none; }
