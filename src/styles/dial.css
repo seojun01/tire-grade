@@ -45,6 +45,7 @@
 .dist li:first-child { background: var(--tile-1); color: #fff; }
 .dist li:first-child strong { color: inherit; }
 
+.dial-winter { margin-top: var(--space-2); }
 .dial-missing { text-align: center; }
 
 /* JS가 없을 때의 규격 목록 */

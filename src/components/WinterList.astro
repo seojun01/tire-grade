@@ -1,0 +1,26 @@
+---
+import { winterInquiry } from '../lib/winter.js'
+import Inquiry from './Inquiry.astro'
+
+const { rows } = Astro.props
+---
+
+<ul class="tires">
+  {rows.map((t) => (
+    <li class="tire">
+      <details>
+        <summary class="tire-summary">
+          <span class="tire-name">{t.name}<small class="tire-mentions">AI 언급 {t.mentions4w}회</small></span>
+          <svg class="tire-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <div class="sheet">
+          <Inquiry text={winterInquiry(t.name)} />
+          <p class="sheet-links">
+            {t.slug && <a class="sheet-link" href={`/tire/${t.slug}/`}>빗길·연비 등급</a>}
+            <a class="sheet-link" href={t.source} target="_blank" rel="noopener">제조사 자료</a>
+          </p>
+        </div>
+      </details>
+    </li>
+  ))}
+</ul>

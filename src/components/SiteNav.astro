@@ -2,6 +2,7 @@
 import cars from '../data/cars.json'
 import shops from '../data/shops.json'
 import { groupCars } from '../lib/cars.js'
+import { sizeSlug } from '../lib/grade.js'
 
 const { home, size } = Astro.props
 ---
@@ -22,6 +23,7 @@ const { home, size } = Astro.props
       <a href="/#regions">지역 장착점</a>
     </>
   )}
+  <a href={size ? `/winter/#${sizeSlug(size)}` : '/winter/'}>겨울 타이어</a>
   <a href="/measure/">종이 마모 자</a>
   <a href={size ? `/notebook/#size=${size}` : '/notebook/'}>마모 수첩</a>
   <a href="/about/">측정 기준과 한계</a>

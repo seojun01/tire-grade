@@ -61,6 +61,10 @@
   text-underline-offset: 3px;
 }
 
+/* 겨울 타이어 */
+.section .tires { margin: 0; }
+.link-list + .button-outline { margin-top: var(--space-3); }
+
 /* 흰 판에 놓은 줄 목록 */
 .link-list, .counts, .shop-list, .checks { overflow: hidden; border-radius: var(--radius-lg); background: var(--surface-light-raised); }
 .link-list li + li, .counts div + div, .shop + .shop, .checks li + li { border-top: 1px solid var(--border-light); }

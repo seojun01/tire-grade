@@ -39,6 +39,7 @@ const parts = [['width', '폭'], ['aspect', '편평비'], ['rim', '휠']]
 
   <ul class="dist">{counts.map((n, i) => <li>빗길 {i + 1}등급<strong class="dist-count">{n}</strong></li>)}</ul>
   <a class="button-main dial-compare" href={`/size/${sizeSlug(size)}/`}>{compareText(counts)}</a>
+  <a class="button-outline dial-winter" href={`/winter/#${sizeSlug(size)}`}>겨울 타이어 보기</a>
   <details class="more dial-missing">
     <summary>내 숫자가 없나요?</summary>
     <p>공단 자료에서 확인 안 된 규격입니다. 비슷한 규격으로 대신 고르지 말고 장착점에 물어보세요.</p>

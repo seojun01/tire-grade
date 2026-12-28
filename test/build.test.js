@@ -4,13 +4,14 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { carLabel, groupCars } from '../src/lib/cars.js'
 import { sizeSlug } from '../src/lib/grade.js'
+import { winterTires } from '../src/lib/winter.js'
 import { splitShops } from '../src/lib/shops.js'
 
 const dist = new URL('../dist/', import.meta.url).pathname
 assert.ok(existsSync(dist), 'dist/가 없습니다. 먼저 npm run build를 돌리세요')
 
 const data = (name) => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)))
-const [cars, meta, questions, shops, tires] = ['cars', 'meta', 'questions', 'shops', 'tires'].map(data)
+const [cars, meta, questions, shops, tires, unmatched, winter] = ['cars', 'meta', 'questions', 'shops', 'tires', 'unmatched', 'winter'].map(data)
 const sizes = [...new Set(tires.flatMap((t) => t.labels.map((l) => l.size)))]
 
 const pages = readdirSync(dist, { recursive: true })
@@ -21,7 +22,7 @@ const localPath = (url) => decodeURIComponent(new URL(url, 'http://localhost').p
 
 test('데이터에 있는 만큼 페이지가 있다', () => {
   const expected = [
-    '/', '/about/', '/measure/', '/notebook/',
+    '/', '/about/', '/measure/', '/notebook/', '/winter/',
     ...sizes.map((s) => `/size/${sizeSlug(s)}/`),
     ...tires.map((t) => `/tire/${t.slug}/`),
     ...questions.map((q) => `/q/${q.slug}/`),
@@ -131,6 +132,18 @@ test('마모 수첩은 스크립트 없이도 계절 점검을 알려주고 타�
   assert.ok(html.length < 60000, `${html.length}`)
   assert.doesNotMatch(html, /<input[^>]* name=/) // 이름이 없으면 어떤 브라우저도 적은 값을 주소에 싣지 못한다
   for (const page of pages) assert.match(page.html, /href="\/notebook\/["#]/, page.path)
+})
+
+test('겨울 타이어 페이지는 언급된 타이어를 모두 제조사 자료와 함께 보여주고, 규격 페이지에서 그 규격으로 이어진다', () => {
+  const { html } = pages.find((p) => p.path === '/winter/')
+  const rows = winterTires(winter, tires, unmatched)
+  assert.equal(html.match(/<li class="tire"/g)?.length ?? 0, rows.length)
+  for (const { name, source } of rows) assert.ok(html.includes(name) && html.includes(`href="${source}"`), name)
+  assert.ok(html.includes('성능 순위가 아닙니다'))
+  for (const size of sizes) {
+    const page = pages.find((p) => p.path === `/size/${sizeSlug(size)}/`).html
+    assert.ok(page.includes('빗길 등급은 눈길 성능이 아닙니다') && page.includes(`href="/winter/#${sizeSlug(size)}"`), size)
+  }
 })
 
 test('쓰지 않기로 한 말이 없다', () => {

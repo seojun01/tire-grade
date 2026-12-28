@@ -30,6 +30,7 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
       <p class="intro-note">옆면 숫자와 같은지 확인하세요.</p>
     </div>
     {table && <Matrix rows={rows} />}
+    <p class="list-note">빗길 등급은 눈길 성능이 아닙니다. <a class="sheet-link" href={`/winter/#${sizeSlug(size)}`}>겨울 타이어 보기</a></p>
     <p class="list-now"><span role="status">전체 {rows.length}종</span><button type="button" class="list-all" hidden>전체 보기</button></p>
     <ul class="tires">{rows.map((row) => <TireRow row={row} size={size} />)}</ul>
     {split && <p class="list-note">2~4처럼 등급이 갈린 타이어는 나쁜 쪽으로 셉니다.</p>}
