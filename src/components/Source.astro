@@ -1,0 +1,11 @@
+---
+import meta from '../data/meta.json'
+
+const { href } = Astro.props
+---
+
+<p class="source">
+  <a href={href} target="_blank" rel="noopener">출처: GenRank.com</a>
+  <span><time datetime={meta.weekStart}>{meta.weekStart}</time> 주 측정</span>
+  <span>한국에너지공단 <time datetime={meta.kecoDate}>{meta.kecoDate}</time> 자료</span>
+</p>

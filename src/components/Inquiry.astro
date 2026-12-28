@@ -1,0 +1,37 @@
+---
+import { inquiry } from '../lib/grade.js'
+
+const { sizes, name } = Astro.props
+---
+
+<div class="inquiry">
+  <p class="inquiry-text">{inquiry(sizes, name)}</p>
+  <button type="button" class="button-copy needs-js">문의 문구 복사</button>
+  <textarea class="inquiry-box" rows="6" readonly hidden aria-label="문의 문구 직접 복사 상자"></textarea>
+  <p class="inquiry-status" role="status"></p>
+</div>
+
+<script>
+  document.querySelectorAll('.inquiry').forEach((root) => {
+    const button = root.querySelector('button')
+    const box = root.querySelector('textarea')
+    const status = root.querySelector('[role="status"]')
+
+    button.addEventListener('click', async () => {
+      box.value = root.querySelector('.inquiry-text').textContent
+      let copied = true
+      try {
+        await navigator.clipboard.writeText(box.value)
+      } catch {
+        box.hidden = false
+        box.focus()
+        box.select()
+        copied = document.execCommand('copy')
+        if (copied) button.focus()
+      }
+      box.hidden = copied
+      button.dataset.copied = copied
+      status.textContent = copied ? '문의 문구를 복사했습니다.' : '자동 복사가 막혀 있습니다. 선택된 문구를 직접 복사하세요.'
+    })
+  })
+</script>

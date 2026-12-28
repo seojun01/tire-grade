@@ -1,0 +1,37 @@
+---
+import Inquiry from './Inquiry.astro'
+import LabelBadge from './LabelBadge.astro'
+
+const { row, size } = Astro.props
+const codes = (label) => label.code.split(',').map((c) => c.trim()).filter(Boolean)
+---
+
+<li class="tire" data-wet={row.wet.join()} data-fuel={row.fuel.join()} data-mentions={row.mentions4w}>
+  <details>
+    <summary class="tire-summary">
+      <span class="tire-line">
+        <span class="tire-name">{row.name}</span>
+        <span class="tire-toggle"><span class="when-closed">라벨 {row.labels.length}개</span><span class="when-open">닫기</span></span>
+      </span>
+      <span class="tire-line">
+        <span class="grade-pair"><LabelBadge kind="wet" range={row.wet} /><LabelBadge kind="fuel" range={row.fuel} /></span>
+        <span class="tire-mentions">4주 언급 {row.mentions4w}회</span>
+      </span>
+    </summary>
+    <div class="sheet">
+      <ul class="labels">
+        {row.labels.map((label) => (
+          <li class="label">
+            <span class="grade-pair"><LabelBadge kind="wet" range={[label.wet, label.wet]} /><LabelBadge kind="fuel" range={[label.fuel, label.fuel]} /></span>
+            <span class="label-codes">
+              <span class="label-spec">{label.load}{label.speed}</span>
+              {codes(label).map((code) => <span class="code">{code}</span>)}
+              {!codes(label).length && <span class="code-missing">상품코드 표기 없음</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <Inquiry sizes={{ front: size }} name={row.name} />
+    </div>
+  </details>
+</li>
