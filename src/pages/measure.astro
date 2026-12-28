@@ -7,12 +7,17 @@ import { VERDICTS } from '../lib/measure.js'
 import { ogText } from '../lib/og.js'
 import { genrankUrl } from '../site.js'
 
+// 폰 화면에 다 들어오는 물건만 쓴다. 실제 크기(mm)는 measure.css의 .size-stage에 있다
+const SHAPES = [
+  { shape: 'coin', name: '100원 동전', hint: '폰을 눕히고 원 위에 동전을 올리세요. 빨간 선이 동전 둘레에 딱 붙게 맞추세요.' },
+  { shape: 'card', name: '카드 세로', hint: '카드를 세워서 올리세요. 양옆의 빨간 선이 카드에 딱 붙게 맞추세요.' },
+]
 const ticks = Array.from({ length: 31 }, (_, mm) => mm)
 ---
 
 <Base
   title={ogText('measure').title}
-  description="카드로 화면 크기를 맞춘 뒤 명함이나 이쑤시개로 타이어 홈 깊이를 세 번 재고, 100원 동전으로 한 번 더 확인합니다."
+  description="100원 동전으로 화면 크기를 맞춘 뒤 명함이나 이쑤시개로 타이어 홈 깊이를 세 번 잽니다."
   canonicalPath="/measure/"
 >
   <main class="measure">
@@ -30,18 +35,19 @@ const ticks = Array.from({ length: 31 }, (_, mm) => mm)
       <p class="notice" role="status" data-ref="notice"></p>
 
       <section class="calibrate" data-ref="calibrate" aria-labelledby="calibrate-title">
-        <h2 id="calibrate-title">카드로 화면 맞추기</h2>
-        <p class="card-hint" data-ref="card-hint"></p>
+        <h2 id="calibrate-title">화면 크기 맞추기</h2>
+        <div class="kinds" role="group" aria-label="맞출 물건">
+          {SHAPES.map(({ shape, name, hint }, i) => <button type="button" data-shape-pick={shape} data-hint={hint} aria-pressed={String(i === 0)}>{name}</button>)}
+        </div>
+        <p class="size-hint" role="status" data-ref="size-hint">{SHAPES[0].hint}</p>
         <div class="stepper">
-          <button type="button" class="step" data-card-step="-1" aria-label="카드 틀 줄이기">−</button>
-          <input type="range" min="240" max="700" value="300" aria-label="카드 틀 크기" data-ref="card-range" />
-          <button type="button" class="step" data-card-step="1" aria-label="카드 틀 키우기">+</button>
+          <button type="button" class="step" data-size-step="-0.02" aria-label="틀 줄이기">−</button>
+          <input type="range" min="2.8" max="8.2" step="0.02" value="3.5" aria-label="틀 크기" data-ref="size-range" />
+          <button type="button" class="step" data-size-step="0.02" aria-label="틀 키우기">+</button>
         </div>
-        <button type="button" class="button-copy" data-ref="confirm" disabled>카드와 딱 맞습니다</button>
+        <div class="size-stage" data-ref="stage" data-shape={SHAPES[0].shape} aria-hidden="true"><div class="size-frame"></div></div>
+        <button type="button" class="button-copy" data-ref="confirm" disabled>딱 맞습니다</button>
         <p class="hint">처음 틀은 실제 크기가 아닙니다. 맞춰야 누를 수 있습니다.</p>
-        <div class="card-stage" data-ref="stage">
-          <div class="card-frame"><span>카드 긴 변 85.6mm</span><span>짧은 변 53.98mm</span></div>
-        </div>
       </section>
 
       <section class="gauge" data-ref="gauge" aria-labelledby="gauge-title" hidden>
@@ -73,7 +79,7 @@ const ticks = Array.from({ length: 31 }, (_, mm) => mm)
             <button type="button" class="button-copy" data-ref="record" disabled>1회 값으로 적기</button>
           </div>
         </div>
-        <p class="gauge-note">빨간 점선은 마모 한계 1.6mm. 진짜 자와 20mm에서 1mm 넘게 다르면 카드를 다시 맞추세요.</p>
+        <p class="gauge-note">빨간 점선은 마모 한계 1.6mm. 진짜 자와 20mm에서 1mm 넘게 다르면 화면을 다시 맞추세요.</p>
         <div class="trials" role="group" aria-label="잴 회차 고르기">
           {[0, 1, 2].map((i) => (
             <button type="button" class="trial" data-trial={i} aria-pressed="false">
@@ -97,7 +103,7 @@ const ticks = Array.from({ length: 31 }, (_, mm) => mm)
         <button type="button" class="button-ghost reset" data-ref="reset">처음부터 재기</button>
         <a class="button-copy compare" href="/#dial" data-ref="compare" hidden>내 규격 비교하기</a>
         <a class="button-ghost" data-ref="notebook" hidden>마모 수첩에 적기</a>
-        <button type="button" class="button-ghost" data-ref="recalibrate">카드 다시 맞추기</button>
+        <button type="button" class="button-ghost" data-ref="recalibrate">화면 다시 맞추기</button>
         <p class="save-note" role="status" data-ref="save-note"></p>
       </section>
     </div>

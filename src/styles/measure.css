@@ -1,4 +1,4 @@
-/* 종이 마모 자. --card(px), --ppm(1mm의 px), --depth·--tread(mm)는 scripts/measure.js가 넣는다 */
+/* 종이 마모 자. --ppm(1mm의 px), --depth·--tread(mm)는 scripts/measure.js가 넣는다 */
 html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화면 폭이 바뀌지 않게 한다 */
 
 .measure {
@@ -46,10 +46,11 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 
 .no-script, .notice:not(:empty) { margin: 0 var(--screen-pad-x) var(--space-4); padding: var(--space-3); border: 1.5px solid var(--grade-mid-dark); border-radius: var(--radius-md); background: var(--surface-dark-raised); }
 
-/* 카드로 맞추기 */
+/* 동전이나 카드로 화면 맞추기 */
 .calibrate { padding: var(--space-5) var(--screen-pad-x); }
 .calibrate p { margin-top: var(--space-1); color: var(--text-dark-muted); }
-.calibrate .card-hint { min-height: calc(2em * var(--leading-body)); color: var(--text-dark); }
+.calibrate .kinds { margin: var(--space-3) 0; }
+.calibrate .size-hint { min-height: calc(2em * var(--leading-body)); color: var(--text-dark); }
 .stepper { display: grid; grid-template-columns: var(--touch-min) 1fr var(--touch-min); gap: var(--space-2); margin: var(--space-3) 0; }
 
 .step {
@@ -65,23 +66,16 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 .step:disabled { color: var(--text-dark-dim); cursor: default; }
 .measure .button-copy:disabled { background: var(--tile-3); color: var(--text-dark-muted); cursor: default; }
 
-/* 자리는 남겨서 카드를 대고 있을 때 틀이 움직이지 않게 한다 */
+/* 자리는 남겨서 동전을 올려 둔 동안 화면이 움직이지 않게 한다 */
 .calibrate button:not(:disabled) + .hint { visibility: hidden; }
 
-.card-stage { margin: var(--space-3) calc(-1 * var(--screen-pad-x)) 0; padding-left: var(--screen-pad-x); overflow: hidden; }
+/* 동전이 닿아도 화면이 밀리지 않게 한다. 높이는 가장 큰 동전 틀에 맞춘다 */
+.size-stage { --w: 24; --h: 24; --r: 12; display: grid; place-items: center; height: 212px; margin: 0 calc(-1 * var(--screen-pad-x)) var(--space-3); overflow: hidden; touch-action: none; }
+/* 카드는 폭만 맞춘다. 아래쪽은 잘려도 된다 */
+.size-stage[data-shape="card"] { --w: 53.98; --h: 85.6; --r: 3.18; align-items: start; padding-top: var(--space-2); }
 
-.card-frame {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: calc(var(--card, 300) * 1px);
-  height: calc(var(--card, 300) * 53.98px / 85.6);
-  padding: var(--space-3);
-  border: 1.5px solid var(--text-dark);
-  border-radius: calc(var(--card, 300) * 3.18px / 85.6);
-  background: var(--surface-dark);
-  color: var(--text-dark-muted);
-}
+/* 선은 실제 크기의 바깥에 그려서 물건을 올려도 보인다 */
+.size-frame { width: calc(var(--w) * var(--ppm, 3.5) * 1px); height: calc(var(--h) * var(--ppm, 3.5) * 1px); border-radius: calc(var(--r) * var(--ppm, 3.5) * 1px); background: var(--surface-light-raised); box-shadow: 0 0 0 3px var(--action); }
 
 /* 자와 조절 */
 .gauge-head { padding: var(--space-4) var(--screen-pad-x) var(--space-3); }

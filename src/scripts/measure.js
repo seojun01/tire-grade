@@ -1,4 +1,4 @@
-import { VERDICTS, judge, pxPerMm, startCardWidth } from '../lib/measure.js'
+import { VERDICTS, judge, startPpm } from '../lib/measure.js'
 
 const STORE = 'measure-calibration'
 
@@ -13,23 +13,24 @@ const screenKey = () => [document.documentElement.clientWidth, devicePixelRatio,
 
 export function mountMeasure(root) {
   const $ = (name) => root.querySelector(`[data-ref="${name}"]`)
-  const [notice, calibrate, cardRange, cardHint, stage, confirm, saveNote] =
-    ['notice', 'calibrate', 'card-range', 'card-hint', 'stage', 'confirm', 'save-note'].map($)
+  const [notice, calibrate, sizeRange, sizeHint, stage, confirm, saveNote] =
+    ['notice', 'calibrate', 'size-range', 'size-hint', 'stage', 'confirm', 'save-note'].map($)
   const [gauge, handle, depthRange, readout, record] = ['gauge', 'handle', 'depth-range', 'readout', 'record'].map($)
   const [left, result, median, medianNote, label, text, low, reset, compare, notebook] =
     ['left', 'result', 'median', 'median-note', 'label', 'text', 'low', 'reset', 'compare', 'notebook'].map($)
   const trialButtons = [...root.querySelectorAll('[data-trial]')]
   const bands = [...root.querySelectorAll('.band')]
-  const cardLimits = [Number(cardRange.min), Number(cardRange.max)]
+  const shapes = [...root.querySelectorAll('[data-shape-pick]')]
+  const limits = [Number(sizeRange.min), Number(sizeRange.max)]
   const maxDepth = Number(depthRange.max)
   const depthSteps = root.querySelectorAll('[data-depth-step]')
   // 폰을 눕혀도 짧은 쪽이 폰의 폭이다
   const shortSide = Math.min(document.documentElement.clientWidth, screen.width, screen.height)
 
-  let saved = load() // { card: 맞춘 카드 폭 px, screen: 맞출 때의 화면 }
-  let card = saved ? saved.card : startCardWidth(shortSide, matchMedia('(pointer: coarse)').matches)
+  let saved = load() // { ppm: 맞춘 1mm의 px, screen: 맞출 때의 화면 }
+  let ppm = saved ? saved.ppm : startPpm(shortSide, matchMedia('(pointer: coarse)').matches)
   let editing = false
-  let adjusted // 카드 틀을 움직였을 때의 화면. 움직이지 않은 크기는 확인할 수 없다
+  let adjusted // 틀을 움직였을 때의 화면. 움직이지 않은 크기는 확인할 수 없다
   let depth = null
   let trials = [null, null, null]
   let active = 0 // 적을 회차. 셋을 다 재면 -1이고, 회차를 직접 눌러야 고칠 수 있다
@@ -37,7 +38,7 @@ export function mountMeasure(root) {
   function load() {
     try {
       const value = JSON.parse(localStorage.getItem(STORE))
-      const ok = Number.isFinite(value.card) && value.card >= cardLimits[0] && value.card <= cardLimits[1]
+      const ok = Number.isFinite(value.ppm) && value.ppm >= limits[0] && value.ppm <= limits[1]
       return ok && typeof value.screen === 'string' ? value : null
     } catch {
       return null // 막힌 저장소이거나 깨진 값
@@ -52,22 +53,14 @@ export function mountMeasure(root) {
 
     say(notice, zoomed
       ? '화면을 확대해서 지금은 자가 맞지 않습니다. 확대를 풀고 재세요.'
-      : saved && !ready && !editing ? '화면 폭이나 확대 비율이 바뀌었습니다. 카드로 다시 맞춰 주세요.' : '')
+      : saved && !ready && !editing ? '화면 폭이나 확대 비율이 바뀌었습니다. 다시 맞춰 주세요.' : '')
     calibrate.hidden = ready
     gauge.hidden = !ready
 
-    if (ready) card = saved.card // 다시 맞추다 만 크기로 자를 그리지 않는다
-    root.style.setProperty('--card', card)
-    cardRange.value = card
+    if (ready) ppm = saved.ppm // 다시 맞추다 만 크기로 자를 그리지 않는다
+    sizeRange.value = ppm
     confirm.disabled = zoomed || adjusted !== screen
-    if (!ready) {
-      const fits = stage.clientWidth - parseFloat(getComputedStyle(stage).paddingLeft) >= card
-      cardHint.textContent = fits
-        ? '신용카드를 눕혀 대고, 틀을 카드 크기에 딱 맞추세요.'
-        : '틀 오른쪽이 화면 밖으로 나갔습니다. 카드 왼쪽 위를 맞추고 위아래 짧은 변(53.98mm)만 맞추세요.'
-    }
-
-    root.style.setProperty('--ppm', pxPerMm(card))
+    root.style.setProperty('--ppm', ppm)
     root.style.setProperty('--depth', depth ?? 0)
     depthRange.value = depth ?? 0
     depthRange.setAttribute('aria-valuetext', `${(depth ?? 0).toFixed(1)}mm`)
@@ -114,8 +107,8 @@ export function mountMeasure(root) {
     }, { once: true })
   }
 
-  function setCard(value) {
-    card = clamp(value, ...cardLimits)
+  function setPpm(value) {
+    ppm = clamp(Math.round(value * 100) / 100, ...limits)
     adjusted = screenKey()
     render()
   }
@@ -131,15 +124,20 @@ export function mountMeasure(root) {
     depth = null
   }
 
-  cardRange.addEventListener('input', () => setCard(Number(cardRange.value)))
+  sizeRange.addEventListener('input', () => setPpm(Number(sizeRange.value)))
   depthRange.addEventListener('input', () => setDepth(Number(depthRange.value)))
-  root.querySelectorAll('[data-card-step]').forEach((b) => b.addEventListener('click', () => setCard(card + Number(b.dataset.cardStep))))
+  root.querySelectorAll('[data-size-step]').forEach((b) => b.addEventListener('click', () => setPpm(ppm + Number(b.dataset.sizeStep))))
+  shapes.forEach((b) => b.addEventListener('click', () => {
+    shapes.forEach((other) => other.setAttribute('aria-pressed', other === b))
+    stage.dataset.shape = b.dataset.shapePick
+    sizeHint.textContent = b.dataset.hint
+  }))
   depthSteps.forEach((b) => b.addEventListener('click', () => setDepth((depth ?? 0) + Number(b.dataset.depthStep))))
 
   confirm.addEventListener('click', () => {
     if (adjusted !== screenKey()) return render()
-    if (saved?.card !== card) startTrials() // 다른 크기의 자로 잰 값은 섞지 않는다
-    saved = { card, screen: adjusted }
+    if (saved?.ppm !== ppm) startTrials() // 다른 크기의 자로 잰 값은 섞지 않는다
+    saved = { ppm, screen: adjusted }
     adjusted = undefined
     editing = false
     saveNote.textContent = ''
@@ -156,7 +154,7 @@ export function mountMeasure(root) {
     editing = true
     adjusted = screenKey()
     render()
-    cardRange.focus()
+    sizeRange.focus()
   })
 
   trialButtons.forEach((button, i) => button.addEventListener('click', () => {
@@ -190,7 +188,7 @@ export function mountMeasure(root) {
     handle.setPointerCapture(e.pointerId)
   })
   handle.addEventListener('pointermove', (e) => {
-    if (drag?.id === e.pointerId) setDepth(drag.depth + (e.clientY - drag.y) / pxPerMm(card))
+    if (drag?.id === e.pointerId) setDepth(drag.depth + (e.clientY - drag.y) / ppm)
   })
   handle.addEventListener('lostpointercapture', () => { drag = undefined })
 

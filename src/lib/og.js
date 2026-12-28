@@ -29,7 +29,7 @@ const TEXT = {
   r: ({ regionName, shops }) => ({ title: `${regionName} 타이어 장착점 ${splitShops(shops).stores.length}곳`, sub: 'AI 답변에 이름이 나온 장착점' }),
   car: ({ name, rims }) => ({ title: `${name} 타이어 규격, 연식과 인치로 찾기`, sub: `${rims.join('·')}인치, 제조사 취급설명서 기준` }),
   winter: () => ({ title: 'AI가 추천한 겨울 타이어와 올웨더 타이어', sub: '내 규격으로 장착점에 물어볼 문구까지' }),
-  measure: () => ({ title: '종이 한 장으로 타이어 홈 깊이 재기', sub: '카드로 화면을 맞추고 세 번 잽니다' }),
+  measure: () => ({ title: '종이 한 장으로 타이어 홈 깊이 재기', sub: '동전으로 화면을 맞추고 세 번 잽니다' }),
   notebook: () => ({ title: '내 타이어 마모 수첩', sub: '홈 깊이를 적고 점검 날짜를 캘린더로 받습니다' }),
   about: ({ families, splitFamilies }) => ({
     title: `타이어 ${families}종 중 ${splitFamilies}종은 같은 규격에서도 빗길 등급이 갈립니다`,

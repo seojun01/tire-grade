@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { judge, median3, pxPerMm, startCardWidth, verdict, zone } from '../src/lib/measure.js'
-
-test('카드 폭으로 1mm의 픽셀 수를 구한다', () => {
-  assert.equal(pxPerMm(428), 5)
-})
+import { judge, median3, startPpm, verdict, zone } from '../src/lib/measure.js'
 
 test('세 값의 가운데 값을 고르고 잰 순서는 그대로 둔다', () => {
   const trials = [2.9, 4.1, 3.8]
@@ -57,9 +53,9 @@ test('가운데 값이 교체 구간이면 벌어져도 교체다', () => {
   assert.equal(judge([0.8, 1.0, 5.0]).zone, 'replace')
 })
 
-test('카드 틀은 좁은 터치 화면에서만 폰 크기로 시작한다', () => {
-  assert.equal(startCardWidth(390, true), 470)
-  assert.equal(startCardWidth(320, true), 386)
-  assert.equal(startCardWidth(390, false), 300)
-  assert.equal(startCardWidth(1280, true), 300)
+test('맞추기 전의 1mm는 좁은 터치 화면에서만 폰 크기로 시작한다', () => {
+  assert.equal(startPpm(390, true), 5.49)
+  assert.equal(startPpm(320, true), 4.51)
+  assert.equal(startPpm(390, false), 3.5)
+  assert.equal(startPpm(1280, true), 3.5)
 })

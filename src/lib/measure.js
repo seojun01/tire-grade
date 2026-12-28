@@ -1,6 +1,4 @@
-const CARD_WIDTH = 85.6 // mm, 카드 긴 변
-
-const PHONE_WIDTH = 71 // mm, 흔한 폰 화면 폭. 카드로 맞추기 전의 시작 크기에만 쓴다
+const PHONE_WIDTH = 71 // mm, 흔한 폰 화면 폭. 화면을 맞추기 전의 시작 크기에만 쓴다
 const SPREAD_LIMIT = 10 // 0.1mm 단위. 세 값이 이만큼 벌어지면 판정하지 않는다
 
 const CHECK = '확인 필요. 100원 동전으로 다시 보거나 장착점에서 확인하세요'
@@ -14,14 +12,13 @@ export const VERDICTS = [
   { upTo: Infinity, zone: 'ok', label: '여유', range: '3.6~', text: '여유가 있습니다. 다음 계절이 바뀔 때 다시 재 보세요.' },
 ]
 
-export const pxPerMm = (cardWidthPx) => cardWidthPx / CARD_WIDTH
 export const median3 = (values) => [...values].sort((a, b) => a - b)[1]
 export const verdict = (mm) => VERDICTS.find((v) => Math.round(mm * 10) <= v.upTo)
 export const zone = (mm) => verdict(mm).zone
 
 // 시작 크기가 실제보다 작으면 홈이 깊게 읽혀 위험하다
-export const startCardWidth = (width, touch) =>
-  touch && width <= 480 ? Math.round((width / PHONE_WIDTH) * CARD_WIDTH) : 300
+export const startPpm = (width, touch) =>
+  touch && width <= 480 ? Math.round((width / PHONE_WIDTH) * 100) / 100 : 3.5
 
 export function judge(trials) {
   const mm = median3(trials)

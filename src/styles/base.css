@@ -140,7 +140,7 @@ h1 { font-size: var(--text-3xl); line-height: var(--leading-tight); letter-spaci
 }
 
 /* 비교 목록의 종류 고르기 */
-.kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: var(--space-4) var(--screen-pad-x) 0; padding: 4px; border-radius: 14px; background: var(--tile-3); }
+.kinds { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin: var(--space-4) var(--screen-pad-x) 0; padding: 4px; border-radius: 14px; background: var(--tile-3); }
 .kinds button { min-height: 46px; border-radius: 11px; font-weight: var(--weight-bold); color: var(--text-light-muted); }
 .kinds [aria-pressed="true"] { background: var(--surface-light-raised); color: var(--text-light); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2); }
 
