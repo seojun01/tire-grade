@@ -17,6 +17,7 @@ export function getStaticPaths() {
 const { tire: { slug, name, labels, questions: asked } } = Astro.props
 const sizeCount = sizesOf([{ labels }]).length
 const [wet, fuel] = [wetRange(labels), fuelRange(labels)]
+const rims = Object.entries(Object.groupBy(labels, ({ size }) => size.split('R')[1])) // 휠 인치마다
 const wetGrades = [...new Set(labels.map((l) => l.wet))].sort()
 ---
 
@@ -38,23 +39,34 @@ const wetGrades = [...new Set(labels.map((l) => l.wet))].sort()
       )}
     </div>
     <section class="lead section">
-      <h2>규격·상품코드별 등급표</h2>
-      <table class="grade-table">
-        <thead><tr><th scope="col">규격·하중</th><th scope="col">상품코드</th><th scope="col">빗길</th><th scope="col">연비</th></tr></thead>
-        <tbody>
-          {labels.map((label) => (
-            <tr data-wet={label.wet}>
-              <td><a class="size-link" href={`/size/${sizeSlug(label.size)}/`}>{label.size}</a> <span class="label-spec">{label.load}{label.speed}</span></td>
-              <td><span class="label-codes"><Codes labels={[label]} /></span></td>
-              <td><LabelBadge kind="wet" range={[label.wet, label.wet]} look="chip" /></td>
-              <td><LabelBadge kind="fuel" range={[label.fuel, label.fuel]} look="chip" /></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <h2>휠 크기별 등급표</h2>
+      <div class="rims">
+        {rims.map(([rim, own]) => (
+          <details class="rim" open={rims.length === 1 || labels.length <= 8}>
+            <summary>
+              <span class="rim-name">{rim}인치<small>라벨 {own.length}개</small></span>
+              <span class="grade-pair"><LabelBadge kind="wet" range={wetRange(own)} /><LabelBadge kind="fuel" range={fuelRange(own)} /></span>
+              <svg class="tire-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+          <table class="grade-table">
+                <thead><tr><th scope="col">규격·하중</th><th scope="col">상품코드</th><th scope="col">빗길</th><th scope="col">연비</th></tr></thead>
+                <tbody>
+                  {own.map((label) => (
+                    <tr data-wet={label.wet}>
+                      <td><a class="size-link" href={`/size/${sizeSlug(label.size)}/`}>{label.size}</a> <span class="label-spec">{label.load}{label.speed}</span></td>
+                      <td><span class="label-codes"><Codes labels={[label]} /></span></td>
+                      <td><LabelBadge kind="wet" range={[label.wet, label.wet]} look="chip" /></td>
+                      <td><LabelBadge kind="fuel" range={[label.fuel, label.fuel]} look="chip" /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+          </details>
+        ))}
+      </div>
       <Source href={genrankUrl(asked[0])} />
     </section>
-    <section class="section" id="questions">
+    <section class="follow section" id="questions">
       <h2>이 타이어를 추천한 질문</h2>
       <ul class="link-list">
         {questions.filter((q) => asked.includes(q.slug)).map((q) => <li><a href={`/q/${q.slug}/`}>{q.text}</a></li>)}
@@ -66,10 +78,16 @@ const wetGrades = [...new Set(labels.map((l) => l.wet))].sort()
 
 <script>
   const chips = document.querySelectorAll('[data-filter]')
-  const rows = document.querySelectorAll('tr[data-wet]')
+  const rims = document.querySelectorAll('.rim')
 
   chips.forEach((chip) => chip.addEventListener('click', () => {
     chips.forEach((c) => c.setAttribute('aria-pressed', c === chip))
-    rows.forEach((row) => { row.hidden = chip.dataset.filter && row.dataset.wet !== chip.dataset.filter })
+    rims.forEach((rim) => {
+      const rows = [...rim.querySelectorAll('tr[data-wet]')]
+      rows.forEach((row) => { row.hidden = chip.dataset.filter && row.dataset.wet !== chip.dataset.filter })
+      const shown = rows.filter((row) => !row.hidden).length
+      rim.hidden = !shown
+      rim.querySelector('small').textContent = `라벨 ${shown}개`
+    })
   }))
 </script>

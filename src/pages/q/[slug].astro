@@ -6,7 +6,7 @@ import Source from '../../components/Source.astro'
 import questions from '../../data/questions.json'
 import tires from '../../data/tires.json'
 import Base from '../../layouts/Base.astro'
-import { fuelRange, wetRange } from '../../lib/grade.js'
+import { bindName, fuelRange, wetRange } from '../../lib/grade.js'
 import { genrankUrl } from '../../site.js'
 
 export function getStaticPaths() {
@@ -33,7 +33,7 @@ const counts = [
     <div class="intro">
       <h1>{text}</h1>
     </div>
-    <section class="lead section">
+    <section class="lead follow section">
       <h2>최근 4주 AI 답변 {answers}건</h2>
       <dl class="counts">
         {counts.map(([label, n]) => <div><dt>{label}</dt><dd>{n}건</dd></div>)}
@@ -46,7 +46,7 @@ const counts = [
         {named.map((t) => (
           <li>
             <a href={`/tire/${t.slug}/`}>
-              <span class="tire-name">{t.name}<small class="tire-mentions">AI 언급 {t.mentions4w}회</small></span>
+              <span class="tire-name">{bindName(t.name)}<small class="tire-mentions">AI 언급 {t.mentions4w}회</small></span>
               <span class="grade-pair"><LabelBadge kind="wet" range={wetRange(t.labels)} /><LabelBadge kind="fuel" range={fuelRange(t.labels)} /></span>
             </a>
           </li>

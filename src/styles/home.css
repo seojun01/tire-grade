@@ -1,5 +1,7 @@
 /* 첫 화면 */
-.home-title { padding-bottom: var(--space-3); font-size: 25px; text-align: center; }
+.home-title { padding-bottom: var(--space-3); text-align: center; }
+.home-title h1 { font-size: 25px; }
+.home-title p { text-wrap: balance; font-weight: var(--weight-bold); color: var(--grade-wet-light); }
 
 /* 살피는 도구 카드 */
 .tools { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
@@ -59,9 +61,16 @@ a.tool .tool-art { width: 100%; margin-bottom: var(--space-3); }
 .car-picks circle { fill: var(--art-rubber); }
 .car-picks .car-hub { fill: var(--art-rim); }
 
-/* 한 타이어의 등급이 여러 개인 예 */
-.split h2 { margin-bottom: var(--space-1); }
-.split-card { display: block; margin-top: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-dark); color: var(--text-dark); text-decoration: none; }
+/* AI 답변을 센 수와, 한 타이어의 등급이 여러 개인 예 */
+.proof { display: grid; gap: var(--space-5); }
+.proof-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: 0; }
+.proof-counts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; padding: var(--space-3) 10px; border-radius: var(--radius-md); background: var(--surface-light-raised); }
+.proof-counts dt { font-size: var(--text-sm); line-height: 1.35; color: var(--text-light-muted); }
+.proof-counts dd { margin: 0; font-family: var(--font-num); font-size: 44px; font-weight: 800; line-height: 1; }
+.proof-counts small { margin-left: 2px; font-family: var(--font-body); font-size: var(--text-sm); }
+.proof-counts div:last-child dd { color: var(--action); }
+.split p { margin-top: var(--space-2); color: var(--text-light-muted); }
+.split-card { display: block; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-dark); color: var(--text-dark); text-decoration: none; }
 .split-name { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); font-size: var(--text-lg); font-weight: var(--weight-bold); }
 .split-name b { font-family: var(--font-num); font-size: 24px; font-weight: 800; white-space: nowrap; }
 .split-grades { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: var(--space-2); margin-top: var(--space-3); }

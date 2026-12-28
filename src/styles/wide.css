@@ -27,7 +27,14 @@
   /* 첫 화면: 왼쪽 타이어, 오른쪽 숫자판 */
   .page .dial { display: grid; grid-template-columns: minmax(0, 1fr) 460px; grid-template-rows: 1fr repeat(6, auto) 1fr; column-gap: 56px; padding-top: var(--space-3); }
   .page .dial > * { grid-column: 2; }
-  .page .dial > .home-title { align-self: end; padding-bottom: var(--space-4); font-size: 36px; }
+  .page .dial > .home-title { align-self: end; padding-bottom: var(--space-4); }
+  .page .home-title h1 { font-size: 36px; }
+  .page .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  .page .proof > div { display: flex; flex-direction: column; }
+  .page .proof-counts { flex: 1; }
+  .page .proof-counts div { padding: 44px var(--space-4) var(--space-4); }
+  .page .proof-counts dt { font-size: var(--text-base); }
+  .page .proof-counts dd { font-size: 84px; }
   .page .dial > .tire-art { grid-column: 1; grid-row: 1 / -1; align-self: center; height: auto; margin: 0; }
   .page .tire-art svg { position: static; display: block; width: 100%; max-width: 560px; margin: 0 auto; }
   .page .wheels { margin-top: 0; }
@@ -58,6 +65,8 @@
   .page .two > .lead { grid-column: 1; grid-row: 2 / -1; }
   .page .two > .section { padding-left: var(--space-4); }
   .page .two > .lead.section { padding-right: var(--space-4); padding-left: var(--screen-pad-x); }
+  /* 짧은 쪽은 긴 쪽을 따라 내려온다 */
+  .page .two > .follow { grid-row: 2 / -1; position: sticky; top: var(--space-5); align-self: start; }
   .page .two-table { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 
   /* 규격 비교: 등급표가 목록 옆에 따라온다 */

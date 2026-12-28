@@ -8,6 +8,7 @@ import LabelBadge from '../components/LabelBadge.astro'
 import SiteNav from '../components/SiteNav.astro'
 import Source from '../components/Source.astro'
 import cars from '../data/cars.json'
+import questions from '../data/questions.json'
 import shops from '../data/shops.json'
 import tires from '../data/tires.json'
 import Base from '../layouts/Base.astro'
@@ -26,6 +27,9 @@ const size = hero?.size ?? sizes.reduce((best, s) => (count(s) > count(best) ? s
 
 const branches = [...new Map((hero?.labels ?? []).map((l) => [`${l.wet}${l.fuel}`, l])).values()]
   .sort((a, b) => a.wet - b.wet || a.fuel - b.fuel)
+const sum = (key) => questions.reduce((total, q) => total + q[key], 0)
+const answers = sum('answers')
+const counts = [['젖은 노면을 말함', sum('wetWord')], ['빗길 등급을 숫자로 말함', sum('wetGrade')], ['규격마다 다르다고 말함', sum('sizeVaries')]]
 const { title } = ogText('home', hero)
 
 // 차체 모양만 나눈 그림 [차체, 창문]. 특정 차의 실제 모습은 아니다
@@ -45,7 +49,12 @@ const models = groupCars(cars)
   home
 >
   <main class="home">
-    <Dial tires={tires} sizes={sizes} size={size}><h1 class="home-title">타이어 옆면 숫자를 맞추세요</h1></Dial>
+    <Dial tires={tires} sizes={sizes} size={size}>
+      <div class="home-title">
+        <p>AI가 추천한 타이어 {tires.length}종을 공식 등급으로 비교</p>
+        <h1>타이어 옆면 숫자를 맞추세요</h1>
+      </div>
+    </Dial>
     <section class="section">
       <h2>숫자를 모르면 차종으로</h2>
       <ul class="car-picks">
@@ -65,6 +74,29 @@ const models = groupCars(cars)
         <summary>차종 {models.length}개 모두 보기</summary>
         <CarList />
       </details>
+    </section>
+    <section class="section proof">
+      <div>
+        <h2>AI 답변 {answers}건을 세어 보니</h2>
+        <dl class="proof-counts">
+          {counts.map(([label, n]) => <div><dt>{label}</dt><dd>{n}<small>건</small></dd></div>)}
+        </dl>
+        <a class="sheet-link" href="/about/#questions">질문별로 보기</a>
+      </div>
+      {hero && (
+        <div class="split">
+          <h2>이 타이어는 {splitText(hero.labels)}</h2>
+          <a class="split-card" href={`/tire/${hero.tire.slug}/`}>
+            <span class="split-name">{hero.tire.name}<b>{size}</b></span>
+            <span class="split-grades">
+              {branches.map(({ wet, fuel }) => (
+                <span class="split-grade"><LabelBadge kind="wet" range={[wet, wet]} look="card" /><LabelBadge kind="fuel" range={[fuel, fuel]} look="card" /></span>
+              ))}
+            </span>
+          </a>
+          <p>이름도 크기도 같습니다. 살 때 등급 라벨을 확인하세요.</p>
+        </div>
+      )}
     </section>
     <section class="section">
       <h2>내 타이어 살피기</h2>
@@ -103,20 +135,6 @@ const models = groupCars(cars)
         </details>
       </div>
     </section>
-    {hero && (
-      <section class="section split">
-        <h2>이 타이어는 {splitText(hero.labels)}</h2>
-        <p>이름도 크기도 같습니다. 살 때 등급 라벨을 확인하세요.</p>
-        <a class="split-card" href={`/tire/${hero.tire.slug}/`}>
-          <span class="split-name">{hero.tire.name}<b>{size}</b></span>
-          <span class="split-grades">
-            {branches.map(({ wet, fuel }) => (
-              <span class="split-grade"><LabelBadge kind="wet" range={[wet, wet]} look="card" /><LabelBadge kind="fuel" range={[fuel, fuel]} look="card" /></span>
-            ))}
-          </span>
-        </a>
-      </section>
-    )}
   </main>
   <footer><SiteNav home /><Source href={genrankUrl()} /></footer>
 </Base>

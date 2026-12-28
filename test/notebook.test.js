@@ -63,7 +63,7 @@ test('앞뒤 차이가 2mm 이상이면 위치교환 때다', () => {
 test('오래된 기록은 여유와 주의만 다시 재게 하고, 교체와 확인 필요는 남긴다', () => {
   const show = (mm, old) => { const { zone, label } = depthZone(mm, old); return [zone, label] }
   const again = ['', '다시 재세요']
-  assert.deepEqual([6, 2.3, 3, 1.5, 1].map((mm) => show(mm, true)), [again, again, ['check', '확인 필요'], ['check', '확인 필요'], ['replace', '교체']])
+  assert.deepEqual([6, 2.3, 3, 1.7, 1.6].map((mm) => show(mm, true)), [again, again, ['check', '확인 필요'], ['check', '확인 필요'], ['replace', '교체']])
   assert.deepEqual([6, 2.3, 3, 1].map((mm) => show(mm, false)), [['ok', '여유'], ['caution', '주의'], ['check', '확인 필요'], ['replace', '교체']])
 })
 

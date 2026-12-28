@@ -109,21 +109,21 @@ const checks = [
         )
         return i ? <details class="more"><summary>{pinned.length ? `위치를 찾지 못한 ${list.length}곳` : `${list.length}곳 더 보기`}</summary>{cards}</details> : cards
       })}
+      {services.length > 0 && (
+        <div class="shops-other">
+          <h2>장착점이 아닌 이름</h2>
+          <p class="section-note">앱이나 온라인 서비스처럼 찾아가서 장착하는 곳이 아닙니다.</p>
+          <ul class="shop-list">
+            {services.map(({ name, mentions }) => (
+              <li class="shop shop-plain">
+                <span class="shop-name">{name}</span>
+                <span class="shop-mentions">답변 {mentions}건</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
-    {services.length > 0 && (
-      <section class="section">
-        <h2>장착점이 아닌 이름</h2>
-        <p class="section-note">앱이나 온라인 서비스처럼 찾아가서 장착하는 곳이 아닙니다.</p>
-        <ul class="shop-list">
-          {services.map(({ name, mentions }) => (
-            <li class="shop shop-plain">
-              <span class="shop-name">{name}</span>
-              <span class="shop-mentions">답변 {mentions}건</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
     <section class="section">
       <h2>장착 전 확인 <output class="check-count needs-js">0/{checks.length} 확인됨</output></h2>
       <ul class="checks">

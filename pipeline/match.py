@@ -153,6 +153,28 @@ def name_forms(name):  # 괄호 안을 뺀 것, 포함한 것
     return [re.sub(r'\([^)]*\)', '', a), re.sub(r'[()]', '', a)]
 
 
+MAKERS = {'한국': '한국타이어', '금호': '금호타이어', '넥센': '넥센타이어', 'GREENTRAC': '그린트랙', '파이어': '파이어스톤'}
+MAKER_WORD = re.compile(r'^(한국타이어|한국|금호타이어|금호|넥센타이어|넥센|미쉐린|콘티넨탈|컨티넨탈|피렐리|브리지스톤|굿이어|사일룬|그린트랙|파이어스톤|'
+                        r'hankook|kumho|nexen|michelin|continental|pirelli|bridgestone|goodyear|sailun|firestone)\s+[-\s]*', re.I)
+# 영어로 온 모델명을 국내에서 쓰는 표기로 바꾼다
+KOREAN = [(r'pilot sport', '파일럿 스포츠'), (r'primacy', '프라이머시'), (r'kinergy', '키너지'), (r'dynapro', '다이나프로'), (r'ventus', '벤투스'),
+          (r'\bion\b', '아이온'), (r'\bevo(?=\d|\b)', '에보'), (r'flexclimate', '플렉스클라이밋'), (r'^i\*cept', '윈터 아이셉트'), (r'solus', '솔루스'),
+          (r"n['’]?priz", '엔프리즈'), (r"n['’]fera", '엔페라'), (r'potenza sport', '포텐자 스포츠'), (r'quiettrack', '콰이어트트랙'),
+          (r'ecocontact', '에코콘택트'), (r'procontact', '프로콘택트'), (r'컨택트', '콘택트'), (r'프로 콘택트', '프로콘택트'),
+          (r'\benergy\b', '에너지'), (r'\bev\b', 'EV')]
+
+
+def display_name(name, maker):
+    '''화면에 쓰는 이름. 제조사를 한글로 앞에 붙이고, 괄호 속 영어 이름은 빼고 모델 코드(TA91)는 남긴다.'''
+    if name.startswith('BFGoodrich'):  # 미쉐린이 만들지만 다른 브랜드다
+        return name
+    name = re.sub(r'\s*\(([^)]*)\)', lambda m: '' if re.search('[a-z]{2}', m[1]) else ' ' + m[1], name)
+    name = MAKER_WORD.sub('', name)
+    for pattern, korean in KOREAN:
+        name = re.sub(pattern, korean, name, flags=re.I)
+    return f'{MAKERS.get(maker, maker)} {name}'
+
+
 def match_all(rows, results):
     '''GenRank entity마다 추천 기록(seen: (주, 질문))과 이어진 공단 행(rows)을 만든다.'''
     found = {}

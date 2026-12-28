@@ -10,7 +10,7 @@ import tempfile
 import genrank
 import keco
 import places
-from match import match_all, parse_spec, tire_results
+from match import display_name, match_all, parse_spec, tire_results
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 COMMON_SIZES = ('205/55R16', '225/55R17', '235/55R19')
@@ -56,12 +56,13 @@ def build_tires(entries, latest, old_questions):
     tires = []
     for members in families.values():
         head = members[0]
+        name = display_name(head['name'], head['maker'])
         seen = [s for e in members for s in e['seen']]
         # 질문 자체가 이번 주에 생겼으면 비교할 수 없으므로 새 타이어로 치지 않는다
         new = all(week == latest for week, _ in seen) and any(q in old_questions for _, q in seen)
         tires.append({
-            'slug': head['slug'], 'name': head['name'],
-            'aliases': sorted({e['name'] for e in members} - {head['name']}),
+            'slug': head['slug'], 'name': name,
+            'aliases': sorted({e['name'] for e in members} - {name}),
             'mentions4w': len(seen), 'newThisWeek': new,
             'questions': sorted({q for _, q in seen}),
             'labels': labels_of(head['rows']),

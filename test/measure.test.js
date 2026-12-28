@@ -11,7 +11,7 @@ test('세 값의 가운데 값을 고르고 잰 순서는 그대로 둔다', () 
 
 test('0.1mm로 반올림한 뒤 구간을 정한다', () => {
   const cases = [
-    [0, 'replace'], [1.0, 'replace'], [1.04, 'replace'], [1.1, 'check'], [2.1, 'check'], [2.2, 'caution'], [2.3, 'caution'],
+    [0, 'replace'], [1.0, 'replace'], [1.04, 'replace'], [1.6, 'replace'], [1.64, 'replace'], [1.7, 'check'], [2.1, 'check'], [2.2, 'caution'], [2.3, 'caution'],
     [2.4, 'caution'], [2.5, 'check'], [3.5, 'check'], [3.54, 'check'], [3.6, 'ok'], [12, 'ok'],
   ]
   for (const [mm, z] of cases) assert.equal(zone(mm), z, `${mm}`)

@@ -10,7 +10,7 @@ import unittest
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'pipeline'))
 from build import build, load_raw  # noqa: E402
-from match import match_all, parse_spec  # noqa: E402
+from match import display_name, match_all, parse_spec  # noqa: E402
 
 RAW = os.path.join(ROOT, 'raw', 'snapshot-2026-12-28')  # raw/는 매주 바뀌므로 고정본을 쓴다
 
@@ -94,7 +94,7 @@ class Synthetic(unittest.TestCase):
         data, text = self.run_build(results, rows + [row('PILOTSPORT4S', '225/40R19 93Y', maker='미쉐린타이어')])
         s, gtx = data['tires']
         self.assertEqual((s['name'], s['slug'], s['aliases'], s['mentions4w']),
-                         ('NPriz S', 's-NPriz S', ['엔프리즈 NPriz S'], 3))
+                         ('넥센타이어 엔프리즈 S', 's-NPriz S', ['NPriz S', '엔프리즈 NPriz S'], 3))
         self.assertEqual(s['questions'], ['q1'])
         self.assertEqual([(l['code'], l['wet'], l['fuel']) for l in s['labels']], [('10001', 1, 4), ('10002', 4, 2)])
         self.assertEqual((s['newThisWeek'], gtx['newThisWeek']), (False, True))
@@ -129,7 +129,7 @@ class Synthetic(unittest.TestCase):
         with contextlib.redirect_stderr(err):
             data, _ = self.run_build([result('2026-12-27', 'q1', ['NPriz S', '로디안 GTX'])], rows)
         self.assertEqual([(t['name'], [(l['load'], l['wet'], l['fuel']) for l in t['labels']]) for t in data['tires']],
-                         [('NPriz S', [('91', 2, 3)])])
+                         [('넥센타이어 엔프리즈 S', [('91', 2, 3)])])
         self.assertEqual([(u['name'], u['reason']) for u in data['unmatched']], [('로디안 GTX', 'none')])
         self.assertIn('등급이 1~4가 아니어서 뺀 공단 자료: 5행', err.getvalue())
 
@@ -141,7 +141,7 @@ class Synthetic(unittest.TestCase):
         data, _ = self.run_build(results, [row('NPRIZ S', '205/55R16 91V'), row('ROADIAN GTX', '235/65R17 104H')])
         self.assertEqual(data['meta']['weeks'], weeks[1:] + ['2026-12-27'])
         self.assertEqual({t['name']: (t['mentions4w'], t['newThisWeek']) for t in data['tires']},
-                         {'NPriz S': (4, False), '로디안 GTX': (1, False)})
+                         {'넥센타이어 엔프리즈 S': (4, False), '넥센타이어 로디안 GTX': (1, False)})
 
 
 @unittest.skipUnless(os.path.isdir(RAW), '고정본 없음')
@@ -195,6 +195,14 @@ class SavedData(unittest.TestCase):
         # 따옴표와 줄바꿈은 JSON에서 이스케이프되므로 같은 꼴로 비교한다
         self.assertFalse([a for a in self.answers if json.dumps(a[:30], ensure_ascii=False)[1:-1] in self.text])
 
+
+class DisplayName(unittest.TestCase):
+    def test_korean_maker_first_and_model_code_kept(self):
+        for name, maker, shown in (
+                ('Hankook iON evo AS', '한국', '한국타이어 아이온 에보 AS'), ('금호 크루젠 (HP51)', '금호', '금호타이어 크루젠 HP51'),
+                ('파일럿 스포츠 5 (Pilot Sport 5)', '미쉐린', '미쉐린 파일럿 스포츠 5'), ('BFGoodrich KO2', '미쉐린', 'BFGoodrich KO2'),
+                ('콘티넨탈 - 컴포트콘택트 CC7', '콘티넨탈', '콘티넨탈 컴포트콘택트 CC7'), ('넥센타이어 로디안 GTX', '넥센', '넥센타이어 로디안 GTX')):
+            self.assertEqual(display_name(name, maker), shown)
 
 if __name__ == '__main__':
     unittest.main()

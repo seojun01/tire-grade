@@ -1,7 +1,7 @@
 ---
-import { splitName } from '../lib/grade.js'
+import { bindName, splitName } from '../lib/grade.js'
 
 const { brand, model, note } = splitName(Astro.props.name)
 ---
 
-<span class="tire-name">{brand && <><small>{brand}</small>{' '}</>}{model}{note && <>{' '}<small>{note}</small></>}</span>
+<span class="tire-name">{brand && <><small>{brand}</small>{' '}</>}{bindName(model)}{note && <>{' '}<small>{note}</small></>}</span>

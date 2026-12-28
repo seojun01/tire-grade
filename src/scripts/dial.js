@@ -47,7 +47,7 @@ export function changeSize(sizes, from, part, value) {
   return size
 }
 
-export const compareText = (counts) => `추천 타이어 ${counts.reduce((a, b) => a + b)}종 비교하기`
+export const compareText = (counts) => `AI 추천 타이어 ${counts.reduce((a, b) => a + b)}종 비교하기`
 
 // ---- 숫자판 ----
 

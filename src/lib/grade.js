@@ -46,8 +46,11 @@ export function inquiry({ front, rear }, name) {
   return `${order} 문의드립니다. 하중지수와 상품코드, 라벨의 연비·빗길 등급이 어떻게 되나요? 최근 6개월 이내 DOT 재고와 공임·얼라인먼트 포함 총액도 부탁드립니다`
 }
 
+// 끝의 짧은 숫자만 다음 줄로 떨어지지 않게 묶고, 긴 이름은 낱말 사이에서 끊는다
+export const bindName = (name) => name.replace(/ (?=\S{1,2}$)/, '\u00a0').replace('크로스클라이밋', '크로스\u200b클라이밋')
+
 // 카드에서 모델명을 크게 쓰려고 이름을 나눈다. 모르는 브랜드는 나누지 않는다
-const BRANDS = /^(한국타이어|한국|넥센타이어|넥센|금호타이어|금호|미쉐린|콘티넨탈|굿이어|피렐리|브리지스톤|사일룬|파이어스톤|노키안|요코하마|던롭|토요|Michelin|Hankook|Pirelli|BFGoodrich|Bridgestone|Continental|Goodyear|Kumho|Nexen|Nokian)\s+(?=\S)/i
+const BRANDS = /^(한국타이어|한국|넥센타이어|넥센|금호타이어|금호|미쉐린|콘티넨탈|굿이어|피렐리|브리지스톤|사일룬|그린트랙|파이어스톤|노키안|요코하마|던롭|토요|Michelin|Hankook|Pirelli|BFGoodrich|Bridgestone|Continental|Goodyear|Kumho|Nexen|Nokian)\s+(?=\S)/i
 
 export function splitName(name) {
   const [, brand = ''] = name.match(BRANDS) ?? []

@@ -61,6 +61,18 @@
   text-underline-offset: 3px;
 }
 
+/* 휠 크기별로 접은 등급표 */
+.rims { overflow: hidden; border-radius: var(--radius-lg); background: var(--surface-light-raised); }
+.rim + .rim { border-top: 1px solid var(--border-light); }
+.rim summary { display: flex; align-items: center; gap: var(--space-2); min-height: 62px; padding: var(--space-2) var(--space-3); list-style: none; cursor: pointer; }
+.rim summary::-webkit-details-marker { display: none; }
+.rim summary:focus-visible { outline-offset: -3px; border-radius: var(--radius-lg); }
+.rim-name { flex: 1; font-size: var(--text-lg); font-weight: var(--weight-bold); }
+.rim-name small { margin-left: 6px; font-size: var(--text-sm); font-weight: var(--weight-regular); color: var(--text-light-muted); }
+.rim[open] .tire-chevron { transform: rotate(180deg); }
+.rim .grade-table { border-top: 1px solid var(--border-light); border-radius: 0; table-layout: fixed; }
+.rims + .source { margin-top: var(--space-4); }
+
 /* 겨울 타이어 */
 .section .tires { margin: 0; }
 .link-list + .button-outline { margin-top: var(--space-3); }
@@ -118,6 +130,8 @@
 .checks label { display: flex; gap: 10px; min-height: var(--touch-min); align-items: center; padding: 10px var(--space-4); line-height: var(--leading-snug); cursor: pointer; }
 .checks input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--surface-dark); }
 
+.shops-other { margin-top: var(--space-6); }
+
 /* 설명 */
 .prose { padding-left: var(--space-5); list-style: disc; }
 ol.prose { margin: 0; list-style: decimal; }
@@ -126,7 +140,7 @@ ol.prose { margin: 0; list-style: decimal; }
 
 /* 내 차 */
 .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); margin-bottom: var(--space-4); }
-.choices-wide { grid-template-columns: repeat(2, 1fr); }
+.trim { margin-top: 0; color: var(--text-light-muted); }
 
 .choice {
   display: flex;
