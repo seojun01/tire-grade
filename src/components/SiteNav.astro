@@ -8,7 +8,7 @@ const { home, size } = Astro.props
 
 <nav class="site-nav" aria-label="다른 페이지">
   {home ? (
-    <details>
+    <details id="regions">
       <summary>지역별 장착점</summary>
       <ul>{shops.map((s) => <li><a href={`/r/${s.region}/`}>{s.regionName}</a></li>)}</ul>
     </details>
@@ -19,9 +19,15 @@ const { home, size } = Astro.props
         <summary>내 차로 찾기</summary>
         <ul>{groupCars(cars).map((car) => <li><a href={`/car/${car.slug}/`}>{car.name}</a></li>)}</ul>
       </details>
+      <a href="/#regions">지역 장착점</a>
     </>
   )}
   <a href="/measure/">종이 마모 자</a>
   <a href={size ? `/notebook/#size=${size}` : '/notebook/'}>마모 수첩</a>
   <a href="/about/">측정 기준과 한계</a>
 </nav>
+
+<script>
+  // 다른 페이지의 "지역 장착점"에서 왔으면 목록을 펼쳐 둔다
+  if (location.hash === '#regions') document.querySelector('#regions')?.setAttribute('open', '')
+</script>

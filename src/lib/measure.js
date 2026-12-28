@@ -28,10 +28,12 @@ export function judge(trials) {
   const lowest = Math.min(...trials)
   const spread = Math.round(Math.max(...trials) * 10) - Math.round(lowest * 10)
   const found = verdict(mm)
-  if (spread < SPREAD_LIMIT || found.zone === 'replace') return { ...found, mm }
-  const low = verdict(lowest)
-  const warning = low.zone !== 'ok'
-    ? ` 가장 낮은 값 ${lowest.toFixed(1)}mm는 ${low.label} 구간입니다. 그 자리부터 재세요.` : ''
+  const lowZone = verdict(lowest)
+  const low = `가장 낮은 값 ${lowest.toFixed(1)}mm는 ${lowZone.label} 구간입니다.`
+  if (spread < SPREAD_LIMIT || found.zone === 'replace') {
+    return { ...found, mm, low: lowZone.upTo < found.upTo ? `${low} 그 자리를 다시 확인하세요.` : '' }
+  }
+  const warning = lowZone.zone !== 'ok' ? ` ${low} 그 자리부터 재세요.` : ''
   return {
     zone: 'again',
     label: '다시 재기',

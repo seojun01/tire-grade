@@ -32,12 +32,17 @@ def load_raw(raw):
             [load(p) for p in sorted(glob.glob(os.path.join(raw, 'genrank', '*.json')))])
 
 
+def grades_of(row):
+    grades = row['WET_FURA_EXEMP_POWER_GRD'], row['RTAT_REGIS_GRD']
+    return tuple(map(int, grades)) if set(grades) <= {'1', '2', '3', '4'} else None
+
+
 def labels_of(rows):
     labels = set()
     for r in rows:
-        spec = parse_spec(r['TIRE_SPEC'])
-        if spec:
-            labels.add((*spec.values(), int(r['WET_FURA_EXEMP_POWER_GRD']), int(r['RTAT_REGIS_GRD'])))
+        spec, grades = parse_spec(r['TIRE_SPEC']), grades_of(r)
+        if spec and grades:
+            labels.add((*spec.values(), *grades))
     return [dict(zip(('size', 'load', 'speed', 'code', 'wet', 'fuel'), v)) for v in sorted(labels)]
 
 
@@ -108,6 +113,12 @@ def build(rows, results, shops, out_dir):
     unreadable = {id(r) for e in entries for r in e['rows'] if not parse_spec(r['TIRE_SPEC'])}
     if unreadable:
         print(f'규격을 읽지 못해 뺀 공단 자료: {len(unreadable)}행', file=sys.stderr)
+    ungraded = {id(r) for e in entries for r in e['rows'] if not grades_of(r)}
+    if ungraded:
+        print(f'등급이 1~4가 아니어서 뺀 공단 자료: {len(ungraded)}행', file=sys.stderr)
+    for e in entries:
+        if e['rows'] and not labels_of(e['rows']):  # 보여줄 등급이 하나도 없는 타이어
+            e.update(rows=[], status='none')
     tires = build_tires(entries, latest, {d['question']['slug'] for d in results if d['week_start'] != latest})
     meta = {'weekStart': latest, 'weeks': weeks, 'kecoDate': max(r['DATA_REG_DT'] for r in rows)[:10],
             'stats': build_stats(tires)}

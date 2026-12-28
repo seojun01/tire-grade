@@ -86,6 +86,7 @@ const ticks = Array.from({ length: 31 }, (_, mm) => mm)
             <p class="result-mm" data-ref="median"></p>
             <p class="result-label" data-ref="label"></p>
             <p data-ref="text"></p>
+            <p class="result-low" data-ref="low"></p>
             <ul class="bands" aria-hidden="true">
               {VERDICTS.map(({ label, range }) => <li class="band">{label}<span>{range}</span></li>)}
             </ul>
@@ -127,7 +128,7 @@ const ticks = Array.from({ length: 31 }, (_, mm) => mm)
   <footer>
     <SiteNav />
     <p class="own-source">마모 자는 GenRank 자료를 쓰지 않습니다. 아래는 타이어 비교 페이지의 출처입니다.</p>
-    <Source href={genrankUrl('category')} />
+    <Source href={genrankUrl()} />
   </footer>
 </Base>
 

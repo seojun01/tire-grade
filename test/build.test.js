@@ -70,16 +70,36 @@ test('질문 페이지는 그 질문이 데이터에 적힌 타이어만 모두 
   }
 })
 
-test('지역 페이지는 앱과 온라인 서비스를 장착점과 나누고 지도에 잇지 않는다', () => {
+test('지역 페이지는 장착점이 아닌 이름을 나누고 지도에 잇지 않는다', () => {
   for (const { region, regionName, shops: named } of shops) {
     const { html } = pages.find((p) => p.path === `/r/${region}/`)
     const { stores, services } = splitShops(named)
     const maps = [...html.matchAll(/href="https:\/\/map\.naver\.com\/p\/search\/([^"]+)"/g)].map(([, query]) => decodeURIComponent(query))
     assert.deepEqual(maps, stores.map((s) => `${regionName} ${s.name}`), region)
     assert.ok(html.includes(`장착점 ${stores.length}곳</h2>`), region)
-    assert.equal(html.includes('앱·온라인 서비스'), services.length > 0, region)
+    assert.equal(html.includes('장착점이 아닌 이름</h2>'), services.length > 0, region)
     assert.equal(html.match(/AI 답변 \d+건에 언급/g).length, named.length, region)
   }
+})
+
+test('모든 페이지에서 지역 목록으로 가고, 47개 목록은 첫 화면에만 있다', () => {
+  const regionLinks = (html) => new Set([...html.matchAll(/href="(\/r\/[^"]+)"/g)].map(([, href]) => href)).size
+  for (const { path, html } of pages) {
+    if (path === '/') assert.match(html, /id="regions"/)
+    else assert.match(html, /<nav[\s\S]*href="\/#regions"[\s\S]*<\/nav>/, path)
+    assert.equal(regionLinks(html), path === '/' ? shops.length : 0, path)
+  }
+})
+
+test('타이어 페이지의 출처는 그 타이어가 나온 질문이다', () => {
+  for (const { slug, questions: asked } of tires) {
+    const { html } = pages.find((p) => p.path === `/tire/${slug}/`.normalize())
+    assert.ok(asked.includes(pick(html, /href="https:\/\/www\.genrank\.com\/ko-kr\/q\/([^"]+)"/)), slug)
+  }
+})
+
+test('규격 페이지는 모두 옆면 숫자를 확인하라고 알려준다', () => {
+  for (const size of sizes) assert.ok(pages.find((p) => p.path === `/size/${sizeSlug(size)}/`).html.includes(`타이어 옆면 숫자가 ${size}인지 확인하세요`), size)
 })
 
 test('차 페이지의 첫 HTML에 모든 연식과 규격, 제조사 출처가 있다', () => {

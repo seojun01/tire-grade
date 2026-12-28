@@ -32,6 +32,7 @@ const checks = [
       <p class="page-bar"><span>지역 장착점</span><span class="page-size">{regionName}</span></p>
       <h1>{regionName} 장착점</h1>
       <p class="intro-note">방문 전에 상품코드와 최근 6개월 이내 DOT 재고를 확인하세요.</p>
+      <a class="intro-link" href="/#regions">다른 지역 보기</a>
     </div>
     <section class="section">
       <h2>AI 답변에 나온 장착점 {stores.length}곳</h2>
@@ -51,8 +52,8 @@ const checks = [
     </section>
     {services.length > 0 && (
       <section class="section">
-        <h2>앱·온라인 서비스</h2>
-        <p class="section-note">AI 답변에 함께 나왔지만 직접 찾아가는 장착점이 아닙니다.</p>
+        <h2>장착점이 아닌 이름</h2>
+        <p class="section-note">AI 답변에 함께 나온 앱, 온라인 서비스 같은 이름입니다. 찾아가서 장착하는 곳이 아닙니다.</p>
         <ul class="shop-list">
           {services.map(({ name, mentions }) => (
             <li class="shop">
@@ -75,7 +76,7 @@ const checks = [
       <Inquiry sizes={{ front: '[규격]' }} name="[타이어 이름]" />
     </section>
   </main>
-  <footer><SiteNav /><Source href={genrankUrl('question', questionSlug)} week={weekStart} keco={false} /></footer>
+  <footer><SiteNav /><Source href={genrankUrl(questionSlug)} week={weekStart} keco={false} /></footer>
 </Base>
 
 <script>

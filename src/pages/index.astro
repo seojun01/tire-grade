@@ -46,7 +46,7 @@ const title = hero ? ogText('home', hero).title : headline(size, rows)
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><circle cx="12" cy="12" r="4" /></svg>
           {SITE_NAME}
         </span>
-        <span class="page-size" data-dial-size>{size}</span>
+        <span class="page-size">{size}</span>
       </p>
       <h1 class="home-title">{title}</h1>
       <p class="fork-root">{hero ? <a href={`/tire/${hero.tire.slug}/`}>{hero.tire.name}</a> : <span>AI 추천 타이어</span>} <span class="fork-size">{size}</span></p>
@@ -93,5 +93,5 @@ const title = hero ? ogText('home', hero).title : headline(size, rows)
       <ul><li><a href="/measure/">종이 한 장으로 홈 깊이 재기</a></li></ul>
     </section>
   </main>
-  <footer><SiteNav home /><Source href={genrankUrl('category')} /></footer>
+  <footer><SiteNav home /><Source href={genrankUrl()} /></footer>
 </Base>

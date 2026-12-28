@@ -28,9 +28,18 @@ test('확인 필요 안내는 2.1mm 이하에서만 교체 가능성을 덧붙�
 })
 
 test('세 값이 비슷하면 가운데 값으로 판정한다', () => {
-  assert.deepEqual(judge([2.6, 2.0, 2.3]), { ...verdict(2.3), mm: 2.3 })
+  assert.deepEqual(judge([2.6, 2.5, 2.7]), { ...verdict(2.6), mm: 2.6, low: '' })
   assert.equal(judge([4.0, 4.9, 4.5]).zone, 'ok') // 차이 0.9
   assert.equal(judge([3.6, 3.5, 4.4]).mm, 3.6)
+})
+
+test('가장 낮은 값이 더 나쁜 구간이면 판정은 두고 그 값을 알려준다', () => {
+  const found = judge([2.7, 3.6, 3.6])
+  assert.deepEqual([found.zone, found.mm], ['ok', 3.6])
+  assert.equal(found.low, '가장 낮은 값 2.7mm는 확인 필요 구간입니다. 그 자리를 다시 확인하세요.')
+  assert.match(judge([2.6, 2.0, 2.3]).low, /^가장 낮은 값 2\.0mm는 확인 필요 구간/)
+  assert.match(judge([2.5, 2.4, 2.6]).low, /^가장 낮은 값 2\.4mm는 주의 구간/)
+  for (const trials of [[3.6, 3.7, 4.4], [2.2, 2.4, 3.0], [0.4, 0.9, 5]]) assert.equal(judge(trials).low, '', `${trials}`)
 })
 
 test('세 값이 1.0mm 이상 벌어지면 여유나 주의 대신 다시 재게 한다', () => {

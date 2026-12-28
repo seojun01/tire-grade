@@ -121,6 +121,18 @@ class Synthetic(unittest.TestCase):
         self.assertEqual(len(data['tires'][0]['labels']), 1)
         self.assertIn('1행', err.getvalue())
 
+    def test_drops_rows_with_grades_outside_1_to_4(self):
+        err = io.StringIO()
+        rows = [row('NPRIZ S', '205/55R16 91V'), row('NPRIZ S', '205/55R16 94V', wet='5'),
+                row('NPRIZ S', '225/45R17 91W', fuel='0'), row('NPRIZ S', '225/45R18 91W', wet=''),
+                row('NPRIZ S', '225/45R19 91W', fuel=None), row('ROADIAN GTX', '235/65R17 104H', wet='5')]
+        with contextlib.redirect_stderr(err):
+            data, _ = self.run_build([result('2026-12-27', 'q1', ['NPriz S', '로디안 GTX'])], rows)
+        self.assertEqual([(t['name'], [(l['load'], l['wet'], l['fuel']) for l in t['labels']]) for t in data['tires']],
+                         [('NPriz S', [('91', 2, 3)])])
+        self.assertEqual([(u['name'], u['reason']) for u in data['unmatched']], [('로디안 GTX', 'none')])
+        self.assertIn('등급이 1~4가 아니어서 뺀 공단 자료: 5행', err.getvalue())
+
     def test_new_question_is_not_new_tire_and_window_is_4_weeks(self):
         weeks = ['2026-11-29', '2026-12-06', '2026-12-13', '2026-12-20']
         results = [result(w, 'q1', ['NPriz S']) for w in weeks]

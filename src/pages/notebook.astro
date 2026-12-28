@@ -29,6 +29,7 @@ const sides = [['front', '앞'], ['rear', '뒤']]
           <div class="depth" data-side={side}>
             <p>{name} 타이어</p>
             <p class="depth-mm">기록 없음</p>
+            <p class="depth-date"></p>
             <p class="depth-zone"></p>
             <p class="depth-wear"></p>
           </div>
@@ -59,12 +60,13 @@ const sides = [['front', '앞'], ['rear', '뒤']]
       </div>
 
       <h2>오늘 잰 깊이</h2>
-      <form class="card" data-ref="depth-form" novalidate>
+      <form class="card" data-ref="depth-form" method="dialog" novalidate>
+        <p class="hint" id="depth-hint">왼쪽과 오른쪽 중 더 닳은 값을 적으세요.</p>
         <div class="pair">
           {sides.map(([side, name]) => (
             <div class="field">
               <label for={side}>{name} 깊이 (mm)</label>
-              <input id={side} name={side} type="text" inputmode="decimal" autocomplete="off" aria-describedby="depth-error" />
+              <input id={side} name={side} type="text" inputmode="decimal" autocomplete="off" aria-describedby="depth-hint depth-error" />
             </div>
           ))}
         </div>
@@ -75,7 +77,7 @@ const sides = [['front', '앞'], ['rear', '뒤']]
       <p class="after"><a class="intro-link" href="/measure/">종이 마모 자로 재기</a></p>
 
       <h2>내 타이어</h2>
-      <form class="card" data-ref="tire-form" data-sizes={sizesOf(tires).join(' ')} novalidate>
+      <form class="card" data-ref="tire-form" data-sizes={sizesOf(tires).join(' ')} method="dialog" novalidate>
         <div class="field">
           <label for="dot">DOT 생산 주차 (끝 4자리)</label>
           <input id="dot" name="dot" type="text" inputmode="numeric" autocomplete="off" aria-describedby="dot-hint dot-error" />
@@ -120,7 +122,7 @@ const sides = [['front', '앞'], ['rear', '뒤']]
 
     <section class="section needs-js">
       <h2 tabindex="-1" data-ref="history-title">지난 기록</h2>
-      <p class="section-note">기록은 이 브라우저에만 있고, 브라우저 데이터를 지우면 함께 사라집니다. Safari는 한동안 열지 않은 사이트의 기록을 스스로 지울 수 있습니다. 일정 파일을 받으면 위치교환 일정에 마지막 기록이 함께 적힙니다.</p>
+      <p class="section-note">기록은 이 브라우저에만 있고, 브라우저 데이터를 지우면 함께 사라집니다. Safari는 한동안 열지 않은 사이트의 기록을 스스로 지울 수 있습니다. 마지막 기록이 6개월을 넘지 않았으면 일정 파일의 위치교환 일정에 그 기록이 함께 적힙니다.</p>
       <p data-ref="empty">아직 기록이 없습니다.</p>
       <ul class="history" data-ref="history"></ul>
       <div data-ref="clear-box"><button type="button" class="button-outline" data-ref="clear">기록 모두 지우기</button></div>
@@ -136,7 +138,7 @@ const sides = [['front', '앞'], ['rear', '뒤']]
   <footer>
     <SiteNav />
     <p class="own-source">수첩의 기록과 일정은 GenRank 자료를 쓰지 않습니다. 아래는 새로 나온 타이어와 규격 비교의 출처입니다.</p>
-    <Source href={genrankUrl('category')} />
+    <Source href={genrankUrl()} />
   </footer>
 </Base>
 

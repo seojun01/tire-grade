@@ -150,6 +150,7 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 .result { padding: var(--space-4) var(--screen-pad-x) 0; }
 .result .result-mm { color: var(--text-dark); }
 .result .result-label { font-family: var(--font-serif); font-size: var(--text-3xl); font-weight: var(--weight-bold); line-height: var(--leading-snug); color: var(--grade-mid); }
+.result .result-low { font-weight: var(--weight-bold); color: var(--text-dark); }
 .result[data-zone="replace"] .result-label { color: var(--grade-low); }
 .result[data-zone="caution"] .result-label { color: var(--grade-wet); }
 .result[data-zone="ok"] .result-label { color: var(--grade-fuel); }

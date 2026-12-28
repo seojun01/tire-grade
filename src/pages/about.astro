@@ -29,6 +29,7 @@ const names = (reason) => unmatched.filter((u) => u.reason === reason)
       <h2>측정 기준</h2>
       <ul class="prose">
         <li>GenRank.com이 모은 AI 답변에서 {weeks[0]} 주부터 {weeks.at(-1)} 주까지 타이어 이름을 셌습니다.</li>
+        <li>이 사이트에서 추천은 AI 답변에 이름이 나왔다는 뜻입니다. 비교하려고 말한 이름도 들어갈 수 있습니다.</li>
         <li>등급은 한국에너지공단 {kecoDate} 자료입니다. 빗길은 젖은 노면 제동력, 연비는 회전저항 등급이고 1등급이 가장 좋습니다.</li>
         <li>한 규격에서 상품코드마다 등급이 다르면 범위로 쓰고, 나쁜 등급으로 묶고 셉니다.</li>
         <li>지역 장착점은 각 지역 질문의 AI 답변에 이름이 나온 곳입니다.</li>
@@ -49,7 +50,7 @@ const names = (reason) => unmatched.filter((u) => u.reason === reason)
       <h2>한계</h2>
       <ul class="prose">
         <li>같은 이름과 크기에서 등급이 갈리는 이유는 이 자료로 알 수 없습니다.</li>
-        <li>등급이 갈리는 크기는 약 {splitPercent}%입니다. 나머지는 상품코드가 달라도 빗길 등급이 같습니다.</li>
+        <li>등급이 갈리는 크기는 약 {splitPercent}%입니다. 나머지는 상품코드가 여럿이어도 빗길 등급이 모두 같거나, 공단 자료에 상품코드가 하나뿐이거나 없습니다.</li>
         <li>단종된 제품이 들어 있을 수 있습니다. 지금 살 수 있는지는 장착점에 확인하세요.</li>
         <li>‘공단 자료에서 확인 안 됨’은 등록되지 않았다는 뜻이 아닙니다. 공개 자료에 빠진 행이 있을 수 있고, 던롭과 일부 소규모 수입 브랜드는 검색 대상에 넣지 못했습니다.</li>
         <li>답변에 관한 수는 정해 둔 표현을 찾아 센 것이라, 다르게 쓴 답변은 빠질 수 있습니다.</li>
@@ -65,5 +66,5 @@ const names = (reason) => unmatched.filter((u) => u.reason === reason)
       <ul class="names">{names('none').map((u) => <li>{u.name} ({u.mentions4w})</li>)}</ul>
     </section>
   </main>
-  <footer><SiteNav /><Source href={genrankUrl('category')} /></footer>
+  <footer><SiteNav /><Source href={genrankUrl()} /></footer>
 </Base>

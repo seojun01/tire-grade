@@ -138,6 +138,8 @@
   color: var(--text-dark-muted);
 }
 
+.dial-check { padding: 0 var(--screen-pad-x); line-height: var(--leading-snug); }
+
 .dial .dial-compare { width: auto; margin: 0 var(--screen-pad-x); }
 
 /* JS가 없을 때의 규격 목록 */

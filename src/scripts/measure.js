@@ -16,8 +16,8 @@ export function mountMeasure(root) {
   const [notice, calibrate, cardRange, cardHint, stage, confirm, saveNote] =
     ['notice', 'calibrate', 'card-range', 'card-hint', 'stage', 'confirm', 'save-note'].map($)
   const [gauge, handle, depthRange, readout, record] = ['gauge', 'handle', 'depth-range', 'readout', 'record'].map($)
-  const [left, result, median, medianNote, label, text, reset, compare, notebook] =
-    ['left', 'result', 'median', 'median-note', 'label', 'text', 'reset', 'compare', 'notebook'].map($)
+  const [left, result, median, medianNote, label, text, low, reset, compare, notebook] =
+    ['left', 'result', 'median', 'median-note', 'label', 'text', 'low', 'reset', 'compare', 'notebook'].map($)
   const trialButtons = [...root.querySelectorAll('[data-trial]')]
   const bands = [...root.querySelectorAll('.band')]
   const cardLimits = [Number(cardRange.min), Number(cardRange.max)]
@@ -98,6 +98,7 @@ export function mountMeasure(root) {
     say(median, again ? '' : `${mm.toFixed(1)}mm`)
     say(label, found.label)
     say(text, found.text)
+    say(low, found.low ?? '')
     bands.forEach((band, i) => band.toggleAttribute('data-active', VERDICTS[i].upTo === found.upTo))
     compare.hidden = again || found.zone === 'ok'
     notebook.hidden = again

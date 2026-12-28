@@ -76,6 +76,7 @@ const linkSizes = (w) => sizes.filter((s) => s.startsWith(`${w}/`)).sort()
     <p class="dial-hint">좌우로 밀거나 옆 숫자를 눌러 단면폭을 맞추세요</p>
   </div>
 
+  <p class="dial-check">세 숫자가 모두 타이어 옆면과 같은지 확인하세요. 여기 없는 숫자는 공단 자료에서 확인 안 됨.</p>
   <a class="button-copy dial-compare" href={`/size/${sizeSlug(size)}/`}>이 규격 비교하기</a>
 
   <noscript>
@@ -87,7 +88,6 @@ const linkSizes = (w) => sizes.filter((s) => s.startsWith(`${w}/`)).sort()
           <ul>{linkSizes(w).map((s) => <li><a href={`/size/${sizeSlug(s)}/`}>{s}</a></li>)}</ul>
         </details>
       ))}
-      <p>목록에 없다면 이 규격은 공단 자료에서 확인 안 됨. 타이어 옆면을 다시 확인해 주세요</p>
     </div>
   </noscript>
 </section>

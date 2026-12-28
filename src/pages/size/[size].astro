@@ -26,9 +26,10 @@ const groups = groupRows(rows, 'wet')
     <div class="intro">
       <p class="page-bar"><span>규격 비교</span><span class="page-size">{size}</span></p>
       <h1>{summary}</h1>
+      <p class="intro-note">타이어 옆면 숫자가 {size}인지 확인하세요.</p>
       <p class="intro-note">등급이 갈린 타이어는 범위로 표기하고, 나쁜 등급 기준으로 묶었습니다.</p>
       {rows.length <= 1 && (
-        <p class="intro-warning">이 규격은 공단 자료에서 확인된 추천 타이어가 적습니다. 타이어 옆면의 규격을 다시 확인해 주세요</p>
+        <p class="intro-warning">이 규격은 공단 자료에서 확인된 추천 타이어가 적습니다.</p>
       )}
       <div class="dist-bar" aria-hidden="true">
         {groups.map((g) => <span class="dist-part" data-grade={g.grade} style={`flex-grow:${g.rows.length}`} hidden={!g.rows.length} />)}
@@ -50,7 +51,7 @@ const groups = groupRows(rows, 'wet')
       </section>
     ))}
   </main>
-  <footer><SiteNav size={size} /><Source href={genrankUrl('category')} /></footer>
+  <footer><SiteNav size={size} /><Source href={genrankUrl()} /></footer>
 </Base>
 
 <script>

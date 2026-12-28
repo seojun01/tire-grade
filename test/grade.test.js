@@ -67,9 +67,9 @@ test('문의 문구를 만든다', () => {
   assert.match(inquiry({ front: '245/45R19', rear: '275/40R19' }, 'OOO'), /^앞 2짝 245\/45R19, 뒤 2짝 275\/40R19 OOO 문의드립니다\. /)
 })
 
-test('확인 안 된 GenRank 주소는 질문 페이지로 잇는다', () => {
-  assert.equal(genrankUrl('question', 'tires-winter-driving-ko'), 'https://www.genrank.com/ko-kr/q/tires-winter-driving-ko')
-  assert.equal(genrankUrl('tire', '넥센타이어-로디안-gtx'), 'https://www.genrank.com/ko-kr/q/car-tires-ko')
+test('GenRank 질문 페이지로 잇고, 질문을 정하지 않으면 대표 질문을 쓴다', () => {
+  assert.equal(genrankUrl('tires-winter-driving-ko'), 'https://www.genrank.com/ko-kr/q/tires-winter-driving-ko')
+  assert.equal(genrankUrl(), 'https://www.genrank.com/ko-kr/q/car-tires-ko')
 })
 
 test('쉼표로 이어진 상품코드를 나누고, 없으면 없다고 쓴다', () => {
