@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { carLabel, groupCars, sourceName } from '../src/lib/cars.js'
 import { inquiry, parseSize } from '../src/lib/grade.js'
@@ -56,6 +56,22 @@ test('차종으로 묶으면 이름과 질문이 하나다', () => {
     ])[0].rims,
     [17, 18, 20],
   )
+})
+
+test('하이브리드가 따로 있는 차는 나머지 연식이 하이브리드가 아니라고 결과 옆에도 적는다', () => {
+  const models = groupCars(cars)
+  assert.deepEqual(models.filter((m) => !m.hasHybrid).map((m) => m.name), ['아이오닉 5'])
+  for (const { slug, name, entries, hasHybrid } of models) {
+    const file = new URL(`../dist/car/${slug}/index.html`, import.meta.url)
+    assert.ok(existsSync(file), 'dist/가 없습니다. 먼저 npm run build를 돌리세요')
+    const [pickers, result] = readFileSync(file, 'utf8').split('class="fit-check"')
+    const note = '하이브리드라고 적히지 않은 연식은 하이브리드가 아닌 모델의 규격입니다'
+    assert.equal(pickers.includes(note), hasHybrid, name)
+    assert.equal(result.includes(note), hasHybrid, name)
+    const plain = entries.filter((e) => !e.trim).flatMap((e) => e.options).length
+    assert.equal(result.split('하이브리드 아님').length - 1, hasHybrid ? plain : 0, name)
+    if (!hasHybrid) assert.ok(!(pickers + result).split('<footer')[0].includes('하이브리드'), name)
+  }
 })
 
 test('앞뒤 규격이 다르면 문의 문구에 둘 다 쓴다', () => {

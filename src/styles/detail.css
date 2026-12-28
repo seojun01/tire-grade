@@ -163,7 +163,9 @@ ol.prose { margin: 0; list-style: decimal; }
   font-weight: var(--weight-bold);
 }
 
-.fit-count { float: right; font-size: var(--text-sm); color: var(--grade-wet); }
+.fit-status { margin-bottom: var(--space-3); font-weight: var(--weight-bold); color: var(--grade-wet); }
+.fit-status:empty { margin: 0; }
+.fit-prompt { padding: var(--space-4); border: 1px dashed var(--border-light-strong); border-radius: var(--radius-lg); font-weight: var(--weight-bold); text-align: center; }
 .fit-check { margin-bottom: var(--space-3); padding: var(--space-2) 10px; border: 1px solid var(--border-light-strong); border-radius: var(--radius-sm); font-weight: var(--weight-bold); }
 .fits { display: grid; gap: var(--space-3); }
 .fit { padding: var(--space-4) var(--space-4) var(--space-1); border: 1.5px solid var(--surface-dark); border-radius: var(--radius-lg); background: var(--surface-light-raised); }

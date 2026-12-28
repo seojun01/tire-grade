@@ -15,10 +15,11 @@ export function getStaticPaths() {
   return groupCars(cars).map((car) => ({ params: { model: car.slug }, props: car }))
 }
 
-const { slug, name, question, rims, entries } = Astro.props
+const { slug, name, question, rims, entries, hasHybrid } = Astro.props
+const hybridNote = hasHybrid && '하이브리드라고 적히지 않은 연식은 하이브리드가 아닌 모델의 규격입니다. 내 하이브리드의 연식이 없으면 타이어 옆면 숫자로 찾으세요.'
 const knownSizes = new Set(sizesOf(tires))
 const fits = entries.flatMap((entry) =>
-  entry.options.map((option) => ({ ...option, years: carLabel(entry), source: entry.source, key: `${option.front} ${option.rear ?? ''}` })))
+  entry.options.map((option) => ({ ...option, years: carLabel(entry), notHybrid: hasHybrid && !entry.trim, source: entry.source, key: `${option.front} ${option.rear ?? ''}` })))
 const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
 ---
 
@@ -48,15 +49,19 @@ const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
           {rims.map((rim) => <button type="button" class="choice" data-pick="rim" data-value={rim} aria-pressed="false">{rim}인치</button>)}
         </div>
       </div>
-      <p class="section-note">하이브리드와 고성능 모델은 규격이 다를 수 있습니다. 연식 목록에 그 이름이 없으면 타이어 옆면 숫자로 찾으세요.</p>
+      <p class="fit-status needs-js" role="status"></p>
+      {hybridNote && <p class="section-note">{hybridNote}</p>}
+      <p class="section-note">고성능 모델은 규격이 다를 수 있습니다. 목록에 그 이름이 없으면 타이어 옆면 숫자로 찾으세요.</p>
     </section>
     <section class="section">
-      <h2>{name} 규격 <output class="fit-count needs-js">{fits.length}개</output></h2>
+      <h2>{name} 규격</h2>
       <p class="fit-check">타이어 옆면 숫자와 같은지 확인해 주세요</p>
+      {hybridNote && <p class="section-note">{hybridNote}</p>}
+      <p class="fit-prompt" hidden>연식을 고르세요</p>
       <ul class="fits">
-        {fits.map(({ years, rim, trim, front, rear, source, key }) => (
+        {fits.map(({ years, rim, trim, notHybrid, front, rear, source, key }) => (
           <li class="fit" data-years={years} data-rim={rim} data-key={key}>
-            <p class="fit-car">{years} · {rim}인치{trim && ` · ${trim}`}</p>
+            <p class="fit-car">{years} · {rim}인치{trim && ` · ${trim}`}{notHybrid && ' · 하이브리드 아님'}</p>
             {(rear ? [['앞 ', front], ['뒤 ', rear]] : [['', front]]).map(([position, size]) => (
               <>
                 <p class="fit-size">{position}{size}</p>
@@ -80,7 +85,7 @@ const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
       <p class="section-note">이 차를 두고 한 질문은 아닙니다.</p>
       <ul class="link-list"><li><a href={`/q/${question}/`}>{questions.find((q) => q.slug === question).text}</a></li></ul>
     </section>
-    <section class="sheet">
+    <section class="sheet fit-sheet">
       <h2>문의 문구</h2>
       <p>대괄호 자리에 타이어 이름을 넣어 보내세요.</p>
       {inquiries.map(({ key, front, rear }) => (
@@ -95,7 +100,9 @@ const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
   const buttons = [...document.querySelectorAll('[data-pick]')]
   const fits = [...document.querySelectorAll('.fit')]
   const inquiries = document.querySelectorAll('.fit-inquiry')
-  const count = document.querySelector('.fit-count')
+  const status = document.querySelector('.fit-status')
+  const prompt = document.querySelector('.fit-prompt')
+  const sheet = document.querySelector('.fit-sheet')
   const picked = {}
   const matches = (fit, { years, rim }) => (!years || fit.dataset.years === years) && (!rim || fit.dataset.rim === rim)
 
@@ -106,10 +113,12 @@ const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
       button.setAttribute('aria-pressed', picked[pick] === value)
       if (pick === 'rim') button.hidden = !fits.some((fit) => matches(fit, { years: picked.years, rim: value }))
     })
-    fits.forEach((fit) => { fit.hidden = !matches(fit, picked) })
+    fits.forEach((fit) => { fit.hidden = !picked.years || !matches(fit, picked) })
     const shown = fits.filter((fit) => !fit.hidden)
     inquiries.forEach((el) => { el.hidden = !shown.some((fit) => fit.dataset.key === el.dataset.key) })
-    count.textContent = `${shown.length}개`
+    prompt.hidden = shown.length > 0
+    sheet.hidden = !shown.length
+    status.textContent = shown.length ? `${picked.years}${picked.rim ? ` ${picked.rim}인치` : ''} 규격 ${shown.length}개를 찾았습니다` : ''
   }
 
   buttons.forEach((button) => button.addEventListener('click', () => {
@@ -117,4 +126,5 @@ const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
     picked[pick] = picked[pick] === value ? undefined : value
     narrow()
   }))
+  narrow()
 </script>
