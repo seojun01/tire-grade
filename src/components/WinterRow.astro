@@ -1,16 +1,17 @@
 ---
-import { winterInquiry } from '../lib/winter.js'
+import { KINDS, winterInquiry } from '../lib/winter.js'
 import Inquiry from './Inquiry.astro'
 import TireName from './TireName.astro'
 
-// size: 비교 화면의 규격. 공단 자료에 그 규격이 없는 타이어라, 겨울용·올웨더를 고를 때만 보인다
-const { tire, size } = Astro.props
+// size: 비교 화면의 규격. rest: 겨울용·올웨더를 고를 때만 보인다
+const { tire, size, rest } = Astro.props
 ---
 
-<li class="tire" data-kind={tire.kind} data-extra={size && true} hidden={Boolean(size)}>
+<li class="tire" data-kind={tire.kind} data-extra={size && true} data-rest={rest || undefined} hidden={rest}>
   <details>
     <summary class="tire-summary">
       <TireName name={tire.name} />
+      {size && <span class="tire-kind">{KINDS[tire.kind]}</span>}
       <span class="tire-panel tire-season">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5" /></svg>
         {tire.kind === 'allweather' && <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" /></svg>}

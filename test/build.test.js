@@ -153,7 +153,8 @@ test('겨울 타이어 페이지는 언급된 타이어를 모두 제조사 자�
     const graded = page.split('<li class="tire"').slice(1).filter((li) => !li.includes('data-extra'))
     const folded = graded.filter((li) => /^[^>]*data-more/.test(li)).length
     assert.equal(folded, graded.length > 8 ? graded.length - 6 : 0, size)
-    for (const li of extras) assert.ok(/^[^>]*hidden/.test(li) && li.includes('규격 확인 필요') && li.includes(`>${size} `), size)
+    assert.ok(extras.some((li) => !/^[^>]*hidden/.test(li)), size)
+    for (const li of extras) assert.ok(/^[^>]*hidden/.test(li) === /^[^>]*data-rest/.test(li) && li.includes('규격 확인 필요') && li.includes(`>${size} `), size)
   }
 })
 

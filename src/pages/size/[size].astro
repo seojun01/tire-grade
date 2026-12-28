@@ -20,10 +20,11 @@ const { size } = Astro.props
 const rows = sortRows(compareSize(tires, size))
 const split = rows.some(({ wet, fuel }) => wet[0] !== wet[1] || fuel[0] !== fuel[1])
 const TOP = 6 // 등급이 없는 겨울 타이어는 묶음마다 많이 언급된 것만. 나머지는 겨울 타이어 화면에 있다
+const FIRST = 3 // 전체에서 묶음마다 보여줄 수
 const seasonal = winterTires(winter, tires, unmatched)
 const kindOf = new Map(seasonal.map(({ slug, kind }) => [slug, kind]))
 const extras = Object.keys(KINDS).flatMap((kind) =>
-  seasonal.filter((t) => t.kind === kind && !rows.some((row) => row.slug === t.slug)).slice(0, TOP))
+  seasonal.filter((t) => t.kind === kind && !rows.some((row) => row.slug === t.slug)).slice(0, TOP).map((tire, i) => ({ tire, rest: i >= FIRST })))
 const SHOW = rows.length > 8 ? 6 : rows.length // 처음에 보여줄 수. 한두 종 때문에 접지는 않는다
 const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만 보여준다
 ---
@@ -47,11 +48,17 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
         {Object.entries(KINDS).map(([kind, name]) => <button type="button" data-kind={kind} aria-pressed="false">{name}</button>)}
       </div>
     )}
-    <p class="list-now"><span role="status">전체 {rows.length}종</span><span class="list-order">빗길 등급순</span><button type="button" class="list-all" hidden>전체 보기</button></p>
-    <ul class="tires cards">{rows.map((row, i) => <TireRow row={row} size={size} kind={kindOf.get(row.slug)} more={i >= SHOW} />)}{extras.map((tire) => <WinterRow tire={tire} size={size} />)}</ul>
+    <p class="list-now"><span role="status">등급 있는 타이어 {rows.length}종</span><span class="list-order">빗길 등급순</span><button type="button" class="list-all" hidden>전체 보기</button></p>
+    <ul class="tires cards">{rows.map((row, i) => <TireRow row={row} size={size} kind={kindOf.get(row.slug)} more={i >= SHOW} />)}</ul>
     {rows.length > SHOW && <button type="button" class="button-outline list-more needs-js">{rows.length - SHOW}종 더 보기</button>}
     {split && <p class="list-note">2~4처럼 등급이 갈린 타이어는 나쁜 쪽으로 셉니다.</p>}
-    <p class="list-note">빗길 등급은 눈길 성능이 아닙니다. <a class="sheet-link" href={`/winter/#${sizeSlug(size)}`}>겨울 타이어 모두 보기</a></p>
+    <section class="season" aria-labelledby="season-title">
+      <h2 id="season-title">겨울용·올웨더</h2>
+      <p>이 규격의 공단 등급이 없습니다. 규격이 나오는지 장착점에 물어보세요.</p>
+      <ul class="tires cards">{extras.map(({ tire, rest }) => <WinterRow tire={tire} size={size} rest={rest} />)}</ul>
+      <a class="button-outline" href={`/winter/#${sizeSlug(size)}`}>겨울 타이어 모두 보기</a>
+      <p>빗길 등급은 눈길 성능이 아닙니다.</p>
+    </section>
   </main>
   <footer><SiteNav /><Source href={genrankUrl()} /></footer>
 </Base>
@@ -67,10 +74,12 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
   const order = document.querySelector('.list-order')
   const list = document.querySelector('.tires')
   const more = document.querySelector('.list-more')
+  const season = document.querySelector('.season')
+  const note = document.querySelector('.list-note')
   let opened = !more // 더 보기를 눌렀으면 전체로 돌아와도 펼쳐 둔다
   const inside = (el, { wet, fuel }) => (!wet || el.dataset.wet === wet) && (!fuel || el.dataset.fuel === fuel)
 
-  // 등급(wet, fuel)이나 종류(kind) 가운데 하나로 거른다. 고른 것이 없으면 등급이 있는 타이어를 모두 보여준다
+  // 등급(wet, fuel)이나 종류(kind) 가운데 하나로 거른다. 등급을 고르면 등급이 없는 겨울 타이어는 빠진다
   function filter({ wet, fuel, kind }) {
     cells.forEach((b) => {
       b.setAttribute('aria-pressed', Boolean(wet || fuel) && b.dataset.wet === wet && b.dataset.fuel === fuel)
@@ -78,10 +87,12 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
     })
     kinds.forEach((b) => b.setAttribute('aria-pressed', b.dataset.kind === (kind ?? '')))
     items.forEach((item) => {
-      item.hidden = kind ? item.dataset.kind !== kind : 'extra' in item.dataset || !inside(item, { wet, fuel })
+      item.hidden = kind ? item.dataset.kind !== kind : 'extra' in item.dataset ? 'rest' in item.dataset : !inside(item, { wet, fuel })
     })
-    const name = KINDS[kind] ?? ([wet && `빗길 ${wet}등급`, fuel && `연비 ${fuel}등급`].filter(Boolean).join(', ') || '전체')
-    now.textContent = `${name} ${items.filter((item) => !item.hidden).length}종`
+    season.hidden = Boolean(wet || fuel)
+    if (note) note.hidden = Boolean(kind)
+    const name = KINDS[kind] ?? ([wet && `빗길 ${wet}등급`, fuel && `연비 ${fuel}등급`].filter(Boolean).join(', ') || '등급 있는 타이어')
+    now.textContent = `${name} ${items.filter((item) => !item.hidden && (kind || !('extra' in item.dataset))).length}종`
     all.hidden = !wet && !fuel
     order.hidden = Boolean(wet || fuel || kind)
     unfold(opened || Boolean(wet || fuel || kind))
