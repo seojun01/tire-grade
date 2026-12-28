@@ -15,7 +15,7 @@ import shops from '../data/shops.json'
 import tires from '../data/tires.json'
 import Base from '../layouts/Base.astro'
 import { groupCars } from '../lib/cars.js'
-import { bindName, compareSize, fuelRange, sizesOf, wetRange } from '../lib/grade.js'
+import { bindName, compareSize, fuelRange, productCodes, sizesOf, wetRange } from '../lib/grade.js'
 import { ogText, splitText } from '../lib/og.js'
 import { pickHero } from '../scripts/dial.js'
 import { genrankUrl } from '../site.js'
@@ -27,8 +27,8 @@ const hero = pickHero(tires)
 const count = (size) => compareSize(tires, size).length
 const size = hero?.size ?? sizes.reduce((best, s) => (count(s) > count(best) ? s : best))
 
-const branches = [...new Map((hero?.labels ?? []).map((l) => [`${l.wet}${l.fuel}`, l])).values()]
-  .sort((a, b) => a.wet - b.wet || a.fuel - b.fuel)
+// 빗길 등급마다 [등급, 그 등급인 상품코드들]
+const branches = Object.entries(Object.groupBy(hero?.labels ?? [], (l) => l.wet)).map(([wet, own]) => [Number(wet), [...new Set(own.flatMap(productCodes))]])
 const sum = (key) => questions.reduce((total, q) => total + q[key], 0)
 const answers = sum('answers')
 const varies = sum('sizeVaries')
@@ -94,16 +94,20 @@ const models = groupCars(cars)
       </div>
       {hero && (
         <div class="split">
-          <h2>그런데 이 타이어는 {splitText(hero.labels)}</h2>
+          <h2>그런데 똑같아 보여도 {splitText(hero.labels)}</h2>
           <a class="split-card" href={`/tire/${hero.tire.slug}/`}>
             <span class="split-name">{hero.tire.name}<b>{size}</b></span>
             <span class="split-grades">
-              {branches.map(({ wet, fuel }) => (
-                <span class="split-grade"><LabelBadge kind="wet" range={[wet, wet]} look="card" /><LabelBadge kind="fuel" range={[fuel, fuel]} look="card" /></span>
+              {branches.map(([wet, codes]) => (
+                <span class="split-grade">
+                  <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="split-tread" cx="32" cy="32" r="28" /><circle class="split-rim" cx="32" cy="32" r="17" /><path d="M32 32V17M32 32l14-5M32 32l9 12M32 32l-9 12M32 32l-14-5" /></svg>
+                  <span class="split-code"><small>상품코드</small>{codes[0]}{codes.length > 1 && ` 외 ${codes.length - 1}개`}</span>
+                  <LabelBadge kind="wet" range={[wet, wet]} look="card" />
+                </span>
               ))}
             </span>
           </a>
-          <p>이름과 규격이 같아도 상품코드마다 다릅니다. 살 때 등급 라벨을 확인하세요.</p>
+          <p>이름과 규격만 말하고 주문하면 {branches.at(-1)[0]}등급을 받을 수도 있습니다. 상품코드까지 확인하세요.</p>
           <GenrankLink question={hero.tire.questions[0]} named />
         </div>
       )}

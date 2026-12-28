@@ -43,7 +43,7 @@
   .page .home > .dial, .page .home > .section { grid-column: 1 / -1; }
   .page .split-grade .grade { min-height: 84px; font-size: 34px; }
   .page .split-grade .grade-word { font-size: var(--text-base); }
-  .page .split-grade svg { width: 22px; height: 22px; }
+  .page .split-grade .grade svg { width: 22px; height: 22px; }
   .page .home .car-all .choices { grid-template-columns: repeat(6, 1fr); }
   .page .car-picks { flex-wrap: nowrap; gap: var(--space-3); }
   .page .car-picks li { flex: 1 1 0; }

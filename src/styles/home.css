@@ -79,9 +79,14 @@ a.tool .tool-art { width: 100%; margin-bottom: var(--space-3); }
 .split-card { display: block; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-dark); color: var(--text-dark); text-decoration: none; }
 .split-name { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); font-size: var(--text-lg); font-weight: var(--weight-bold); }
 .split-name b { font-family: var(--font-num); font-size: 24px; font-weight: 800; white-space: nowrap; }
-.split-grades { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: var(--space-2); margin-top: var(--space-3); }
-.split-grade { display: grid; gap: 6px; }
-.split-grade .grade { min-height: 72px; }
+.split-grades { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-2); margin-top: var(--space-4); }
+.split-grade { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
+.split-grade > svg { width: 62px; fill: none; stroke: var(--art-dish); stroke-width: 4; stroke-linecap: round; }
+.split-tread { fill: #05080f; stroke: var(--art-tread); stroke-width: 5; stroke-dasharray: 6 2.8; }
+.split-rim { fill: var(--art-rubber); stroke: var(--art-rim); stroke-width: 3; }
+.split-code { margin-bottom: auto; font-weight: var(--weight-bold); line-height: 1.35; }
+.split-code small { display: block; font-size: var(--text-xs); font-weight: var(--weight-regular); color: var(--text-dark-muted); }
+.split-grade .grade { width: 100%; min-height: 62px; }
 
 /* 브레이크 체험 카드: 폰에서는 한 줄을 다 쓴다 */
 .tool-night { background: var(--surface-dark); }
