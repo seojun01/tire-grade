@@ -33,7 +33,14 @@
   .page .wheels { margin-top: 0; }
 
   .page .home { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .page .home > .dial, .page .home > .section:not(.half) { grid-column: 1 / -1; }
+  .page .home > .dial, .page .home > .section { grid-column: 1 / -1; }
+  .page .split-grade .grade { min-height: 84px; font-size: 34px; }
+  .page .split-grade .grade-word { font-size: var(--text-base); }
+  .page .split-grade svg { width: 22px; height: 22px; }
+  .page .car-picks { flex-wrap: nowrap; gap: var(--space-3); }
+  .page .car-picks li { flex: 1 1 0; }
+  .page .car-picks a { font-size: var(--text-base); }
+  .page .car-picks a:hover { box-shadow: var(--shadow-card); }
   .page .tools { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
   .page .tool-wide:not([open]) { grid-column: auto; }
   .page .tool-wide:not([open]) summary { flex-direction: column; align-items: stretch; height: 100%; padding: 0 0 var(--space-3); }

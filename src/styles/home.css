@@ -48,29 +48,22 @@ a.tool .tool-art { width: 100%; margin-bottom: var(--space-3); }
 .region-lists h3 { margin-bottom: var(--space-2); font-size: var(--text-base); }
 .region-lists ul { padding: 0 0 var(--space-3); }
 
-/* 한 타이어가 등급별로 갈라지는 장면 */
-.split h2 { font-size: var(--text-xl); line-height: var(--leading-snug); }
+/* 차종으로 찾기 */
+.car-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.car-picks li { flex: 0 0 calc((100% - 3 * var(--space-2)) / 4); }
+.car-picks a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 2px 10px; border-radius: var(--radius-md); background: var(--surface-light-raised); font-weight: var(--weight-bold); font-size: var(--text-sm); letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+.car-picks a:active { background: var(--tile-empty); }
+.car-picks svg { width: 80%; }
+.car-body { fill: var(--tile-1); }
+.car-glass { fill: var(--tile-3); }
+.car-picks circle { fill: var(--art-rubber); }
+.car-picks .car-hub { fill: var(--art-rim); }
 
-.fork-root {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  min-height: 56px;
-  padding: var(--space-2) var(--space-4);
-  border-radius: 14px;
-  background: var(--surface-dark);
-  color: var(--text-dark);
-  font-weight: var(--weight-bold);
-  text-decoration: none;
-}
-
-.fork-size { font-family: var(--font-num); font-size: 24px; font-weight: 800; white-space: nowrap; }
-
-/* 줄기와 가지 */
-.fork-branch { position: relative; padding: var(--space-2) 0 0 34px; }
-.fork-branch::before, .fork-branch::after { content: ''; position: absolute; left: 18px; border: 0 solid var(--border-light-strong); }
-.fork-branch::before { top: 0; bottom: 0; border-left-width: 2px; }
-.fork-branch:last-child::before { bottom: calc(50% - 5px); }
-.fork-branch::after { top: calc(50% + 3px); width: 16px; border-top-width: 2px; }
-.fork-card { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 10px var(--space-3); border-radius: 14px; background: var(--surface-light-raised); }
+/* 한 타이어의 등급이 여러 개인 예 */
+.split h2 { margin-bottom: var(--space-1); }
+.split-card { display: block; margin-top: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-dark); color: var(--text-dark); text-decoration: none; }
+.split-name { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); font-size: var(--text-lg); font-weight: var(--weight-bold); }
+.split-name b { font-family: var(--font-num); font-size: 24px; font-weight: 800; white-space: nowrap; }
+.split-grades { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: var(--space-2); margin-top: var(--space-3); }
+.split-grade { display: grid; gap: 6px; }
+.split-grade .grade { min-height: 72px; }

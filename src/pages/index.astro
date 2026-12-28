@@ -12,7 +12,7 @@ import tires from '../data/tires.json'
 import Base from '../layouts/Base.astro'
 import { groupCars } from '../lib/cars.js'
 import { compareSize, sizesOf } from '../lib/grade.js'
-import { ogText } from '../lib/og.js'
+import { ogText, splitText } from '../lib/og.js'
 import { pickHero } from '../scripts/dial.js'
 import { genrankUrl } from '../site.js'
 
@@ -26,6 +26,13 @@ const size = hero?.size ?? sizes.reduce((best, s) => (count(s) > count(best) ? s
 const branches = [...new Map((hero?.labels ?? []).map((l) => [`${l.wet}${l.fuel}`, l])).values()]
   .sort((a, b) => a.wet - b.wet || a.fuel - b.fuel)
 const { title } = ogText('home', hero)
+
+// 차체 모양만 나눈 그림 [차체, 창문]. 특정 차의 실제 모습은 아니다
+const SEDAN = ['M4 31v-8q0-4 5-5l16-2q9-9 17-10h15q9 1 17 10l12 2q6 1 6 6v7z', 'M31 16q6-6 12-7h4v7zM51 9h5q7 1 12 7H51z']
+const SUV = ['M4 31V20q0-4 4-5l14-2q6-9 13-10h34q9 1 15 10l4 3q4 2 4 6v9z', 'M28 13q5-6 9-7h9v7zM50 6h18q6 1 9 7H50z']
+const VAN = ['M4 31V21q0-4 5-6l9-3Q27 3 37 2h42q9 0 11 10l2 8v11z', 'M23 13q7-7 14-8h6v8zM47 5h14v8H47zM65 5h13q5 1 7 8H65z']
+const HATCH = ['M4 31V20q0-3 4-4l17-3Q35 5 43 4h27q6 1 13 9l8 4q1 2 1 6v8z', 'M31 13q7-5 13-6h5v6zM53 7h15q5 1 9 6H53z']
+const BODIES = { sorento: SUV, sportage: SUV, carnival: VAN, 'ioniq-5': HATCH }
 ---
 
 <Base
@@ -36,6 +43,22 @@ const { title } = ogText('home', hero)
 >
   <main class="home">
     <Dial tires={tires} sizes={sizes} size={size}><h1 class="home-title">타이어 옆면 숫자를 맞추세요</h1></Dial>
+    <section class="section">
+      <h2>숫자를 모르면 차종으로</h2>
+      <ul class="car-picks">
+        {groupCars(cars).map(({ slug, name }) => (
+          <li><a href={`/car/${slug}/`}>
+            <svg viewBox="0 0 96 40" aria-hidden="true">
+              <path class="car-body" d={BODIES[slug]?.[0] ?? SEDAN[0]} />
+              <path class="car-glass" d={BODIES[slug]?.[1] ?? SEDAN[1]} />
+              <circle cx="23" cy="31" r="7.5" /><circle cx="74" cy="31" r="7.5" />
+              <circle class="car-hub" cx="23" cy="31" r="3" /><circle class="car-hub" cx="74" cy="31" r="3" />
+            </svg>
+            {name}
+          </a></li>
+        ))}
+      </ul>
+    </section>
     <section class="section">
       <h2>내 타이어 살피기</h2>
       <div class="tools">
@@ -73,23 +96,18 @@ const { title } = ogText('home', hero)
         </details>
       </div>
     </section>
-    <section class="section half">
-      <h2>차종으로 찾기</h2>
-      <ul class="choices">
-        {groupCars(cars).map(({ slug, name }) => <li><a class="choice" href={`/car/${slug}/`}>{name}</a></li>)}
-      </ul>
-    </section>
     {hero && (
-      <section class="section split half">
-        <h2>{title}</h2>
-        <a class="fork-root" href={`/tire/${hero.tire.slug}/`}><span>{hero.tire.name}</span> <span class="fork-size">{size}</span></a>
-        <ul class="fork">
-          {branches.map(({ wet, fuel }) => (
-            <li class="fork-branch">
-              <span class="fork-card"><LabelBadge kind="wet" range={[wet, wet]} look="full" /><LabelBadge kind="fuel" range={[fuel, fuel]} look="full" /></span>
-            </li>
-          ))}
-        </ul>
+      <section class="section split">
+        <h2>이 타이어는 {splitText(hero.labels)}</h2>
+        <p>이름도 크기도 같습니다. 살 때 등급 라벨을 확인하세요.</p>
+        <a class="split-card" href={`/tire/${hero.tire.slug}/`}>
+          <span class="split-name">{hero.tire.name}<b>{size}</b></span>
+          <span class="split-grades">
+            {branches.map(({ wet, fuel }) => (
+              <span class="split-grade"><LabelBadge kind="wet" range={[wet, wet]} look="card" /><LabelBadge kind="fuel" range={[fuel, fuel]} look="card" /></span>
+            ))}
+          </span>
+        </a>
       </section>
     )}
   </main>

@@ -11,7 +11,7 @@ const WIDTH = 1200
 const HEIGHT = 630
 const COLORS = { background: '#0f172a', line: '#334155', text: '#f8fafc', muted: '#cbd5e1', accent: '#93b8fb' }
 
-const splitText = (labels) => `빗길 등급이 ${['둘', '셋', '넷'][new Set(labels.map((l) => l.wet)).size - 2]}입니다`
+export const splitText = (labels) => `빗길 등급이 ${['둘', '셋', '넷'][new Set(labels.map((l) => l.wet)).size - 2]}입니다`
 
 const TEXT = {
   home: (hero) => hero
