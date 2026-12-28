@@ -3,7 +3,12 @@ import glob
 import json
 import os
 import re
+import shutil
+import sys
+import tempfile
 
+import genrank
+import keco
 from match import match_all, parse_spec, tire_results
 
 COMMON_SIZES = ('205/55R16', '225/55R17', '235/55R19')
@@ -16,10 +21,12 @@ ANSWER_TERMS = {
 }
 
 
+def load(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
 def load_raw(raw):
-    def load(path):
-        with open(path, encoding='utf-8') as f:
-            return json.load(f)
     return (load(os.path.join(raw, 'keco_rows.json')),
             [load(p) for p in sorted(glob.glob(os.path.join(raw, 'genrank', '*.json')))])
 
@@ -97,6 +104,9 @@ def build(rows, results, shops, out_dir):
     latest = weeks[-1]
 
     entries = match_all(rows, results)
+    unreadable = {id(r) for e in entries for r in e['rows'] if not parse_spec(r['TIRE_SPEC'])}
+    if unreadable:
+        print(f'규격을 읽지 못해 뺀 공단 자료: {len(unreadable)}행', file=sys.stderr)
     tires = build_tires(entries, latest, {d['question']['slug'] for d in results if d['week_start'] != latest})
     meta = {'weekStart': latest, 'weeks': weeks, 'kecoDate': max(r['DATA_REG_DT'] for r in rows)[:10],
             'stats': build_stats(tires)}
@@ -113,7 +123,44 @@ def build(rows, results, shops, out_dir):
     return meta
 
 
-if __name__ == '__main__':
+def guard(old_tires, new_tires):
+    old, new = (sum(len(t['labels']) for t in tires) for tires in (old_tires, new_tires))
+    print(f'라벨 수 {old} -> {new}', file=sys.stderr)
+    if new * 100 < old * 95:
+        raise SystemExit(f'라벨 수가 지난주의 95%보다 적어 멈춥니다: {old} -> {new}')
+
+
+def collect_raw(raw):
+    def save(name, data):
+        with open(os.path.join(raw, name), 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False)
+
+    for name in ('DATA_GO_KR_KEY', 'GENRANK_API_KEY'):  # 몇 분 받은 뒤에 실패하지 않게 먼저 본다
+        if not os.environ.get(name):
+            raise SystemExit(f'환경 변수 {name}이(가) 없습니다')
+    os.makedirs(os.path.join(raw, 'genrank'), exist_ok=True)
+    save('keco_rows.json', keco.collect(load(os.path.join(os.path.dirname(__file__), 'queries.json')), keco.get))
+    results, shops = genrank.collect(genrank.get)
+    for d in results:
+        save(os.path.join('genrank', f"{d['week_start']}.{d['question']['slug']}.json"), d)
+    save('shops.json', shops)
+
+
+def main(fetch):
+    """raw/로 src/data를 다시 만든다. fetch면 먼저 새로 받고, 라벨이 줄었으면 src/data를 그대로 두고 멈춘다."""
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-    print(json.dumps(build(*load_raw(os.path.join(root, 'raw')), [], os.path.join(root, 'src', 'data')),
-                     ensure_ascii=False, indent=1))
+    raw, out = os.path.join(root, 'raw'), os.path.join(root, 'src', 'data')
+    if fetch:
+        collect_raw(raw)
+    shops = os.path.join(raw, 'shops.json')
+    with tempfile.TemporaryDirectory() as new:
+        meta = build(*load_raw(raw), load(shops) if os.path.exists(shops) else [], new)
+        if fetch:
+            guard(load(os.path.join(out, 'tires.json')), load(os.path.join(new, 'tires.json')))
+        for name in os.listdir(new):
+            shutil.copyfile(os.path.join(new, name), os.path.join(out, name))
+    print(json.dumps(meta, ensure_ascii=False, indent=1))
+
+
+if __name__ == '__main__':
+    main('--fetch' in sys.argv[1:])

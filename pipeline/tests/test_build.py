@@ -1,4 +1,6 @@
+import contextlib
 import glob
+import io
 import json
 import os
 import sys
@@ -10,7 +12,7 @@ sys.path.insert(0, os.path.join(ROOT, 'pipeline'))
 from build import build, load_raw  # noqa: E402
 from match import match_all, parse_spec  # noqa: E402
 
-RAW = os.path.join(ROOT, 'raw')
+RAW = os.path.join(ROOT, 'raw', 'snapshot-2026-12-28')  # raw/는 매주 바뀌므로 고정본을 쓴다
 
 
 def slurp(path):
@@ -111,6 +113,14 @@ class Synthetic(unittest.TestCase):
         self.assertNotIn('비밀 답변', text)
         self.assertNotIn('규격에 따라', text)
 
+    def test_counts_rows_with_unreadable_size(self):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            data, _ = self.run_build([result('2026-12-27', 'q1', ['NPriz S', '엔프리즈 NPriz S'])],
+                                     [row('NPRIZ S', '규격 없음'), row('NPRIZ S', '205/55R16 91V')])
+        self.assertEqual(len(data['tires'][0]['labels']), 1)
+        self.assertIn('1행', err.getvalue())
+
     def test_new_question_is_not_new_tire_and_window_is_4_weeks(self):
         weeks = ['2026-11-29', '2026-12-06', '2026-12-13', '2026-12-20']
         results = [result(w, 'q1', ['NPriz S']) for w in weeks]
@@ -122,9 +132,9 @@ class Synthetic(unittest.TestCase):
                          {'NPriz S': (4, False), '로디안 GTX': (1, False)})
 
 
-@unittest.skipUnless(os.path.isdir(RAW), 'raw/ 없음')
+@unittest.skipUnless(os.path.isdir(RAW), '고정본 없음')
 class SavedData(unittest.TestCase):
-    """raw/의 2026-12-28 데이터 기준."""
+    """2026-12-28 고정본 기준."""
 
     @classmethod
     def setUpClass(cls):
@@ -170,7 +180,8 @@ class SavedData(unittest.TestCase):
 
     def test_no_raw_answers(self):
         self.assertNotIn('response_text', self.text)
-        self.assertFalse([a for a in self.answers if a[:30] in self.text])
+        # 따옴표와 줄바꿈은 JSON에서 이스케이프되므로 같은 꼴로 비교한다
+        self.assertFalse([a for a in self.answers if json.dumps(a[:30], ensure_ascii=False)[1:-1] in self.text])
 
 
 if __name__ == '__main__':
