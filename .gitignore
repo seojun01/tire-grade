@@ -1,0 +1,17 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+*key*
+*.pem
+
+# AI 답변 원문과 공단 원본
+raw/
+
+node_modules/
+dist/
+.astro/
+.vercel/
+.superpowers/
+__pycache__/
+.DS_Store
