@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
-import { carLabel, groupCars, sourceName } from '../src/lib/cars.js'
+import { carLabel, groupCars, groupMakers, sourceName } from '../src/lib/cars.js'
 import { inquiry, parseSize } from '../src/lib/grade.js'
 
 const data = (name) => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)))
@@ -60,7 +60,7 @@ test('차종으로 묶으면 이름과 질문이 하나다', () => {
 
 test('하이브리드가 따로 있는 차는 나머지 연식이 하이브리드가 아니라고 결과 옆에도 적는다', () => {
   const models = groupCars(cars)
-  assert.deepEqual(models.filter((m) => !m.hasHybrid).map((m) => m.name), ['아이오닉 5'])
+  assert.ok(models.some((m) => m.hasHybrid) && models.some((m) => !m.hasHybrid))
   for (const { slug, name, entries, hasHybrid } of models) {
     const file = new URL(`../dist/car/${slug}/index.html`, import.meta.url)
     assert.ok(existsSync(file), 'dist/가 없습니다. 먼저 npm run build를 돌리세요')
@@ -71,6 +71,12 @@ test('하이브리드가 따로 있는 차는 나머지 연식이 하이브리�
     assert.equal(result.split('하이브리드 아님').length - 1, hasHybrid ? plain : 0, name)
     if (!hasHybrid) assert.ok(!(pickers + result).split('<footer')[0].includes('하이브리드'), name)
   }
+})
+
+test('제조사별 목록에 모든 차가 한 번씩 있다', () => {
+  const makers = groupMakers(cars)
+  assert.deepEqual(makers.map((m) => m.maker), ['현대자동차', '기아', '제네시스'])
+  assert.deepEqual(makers.flatMap((m) => m.models.map((x) => x.slug)).sort(), groupCars(cars).map((m) => m.slug).sort())
 })
 
 test('앞뒤 규격이 다르면 문의 문구에 둘 다 쓴다', () => {

@@ -163,3 +163,9 @@ ol.prose { margin: 0; list-style: decimal; }
 .fit-source { display: inline-flex; align-items: center; min-height: var(--touch-min); font-size: var(--text-sm); color: var(--text-light-muted); text-underline-offset: 3px; }
 
 .fit .button-solid { margin: var(--space-2) 0; }
+
+/* 제조사별 차 목록 */
+.car-all h3 { margin: var(--space-3) 0 var(--space-2); font-size: var(--text-base); }
+.car-all .choices { margin-bottom: 0; }
+.more.car-all { margin-bottom: var(--space-4); }
+.more.car-all summary { margin-top: var(--space-2); border-radius: var(--radius-md); background: var(--surface-light-raised); font-weight: var(--weight-bold); color: var(--text-light); text-align: center; text-decoration: none; }

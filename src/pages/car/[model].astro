@@ -1,5 +1,6 @@
 ---
 import '../../styles/detail.css'
+import CarList from '../../components/CarList.astro'
 import Inquiry from '../../components/Inquiry.astro'
 import SiteNav from '../../components/SiteNav.astro'
 import Source from '../../components/Source.astro'
@@ -32,10 +33,10 @@ const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
       <h1>{name} 타이어 규격</h1>
     </div>
     <section class="lead section">
-      <h2>차종</h2>
-      <ul class="choices">
-        {groupCars(cars).map((car) => <li><a class="choice" href={`/car/${car.slug}/`} aria-current={car.slug === slug ? 'page' : undefined}>{car.name}</a></li>)}
-      </ul>
+      <details class="more car-all">
+        <summary>다른 차종 보기</summary>
+        <CarList current={slug} />
+      </details>
       <div class="needs-js">
         <h2 id="pick-years">연식</h2>
         <div class="choices choices-wide" role="group" aria-labelledby="pick-years">

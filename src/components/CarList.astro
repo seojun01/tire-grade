@@ -1,0 +1,15 @@
+---
+import cars from '../data/cars.json'
+import { groupMakers } from '../lib/cars.js'
+
+const { current } = Astro.props // 지금 보는 차의 slug
+---
+
+{groupMakers(cars).map(({ maker, models }) => (
+  <>
+    <h3>{maker}</h3>
+    <ul class="choices">
+      {models.map(({ slug, name }) => <li><a class="choice" href={`/car/${slug}/`} aria-current={slug === current ? 'page' : undefined}>{name}</a></li>)}
+    </ul>
+  </>
+))}

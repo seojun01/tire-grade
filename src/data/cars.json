@@ -610,5 +610,1196 @@
       {"rim":19,"front":"235/55R19","rear":null},
       {"rim":20,"front":"255/45R20","rear":null}
     ]
+  },
+  {
+    "slug":"santafe","name":"싼타페","years":"2026년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/MX5/2026/ko_KR/id235QD0C045Z.html",
+    "options": [
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null},
+      {"rim":21,"front":"245/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"santafe","name":"싼타페","years":"2026년형","trim":"하이브리드","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/MX5HEV/2026/ko_KR/id235QD0C045Z.html",
+    "options": [
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null}
+    ]
+  },
+  {
+    "slug":"santafe","name":"싼타페","years":"2025년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/MX5/2025/ko_KR/id235QD0C045Z.html",
+    "options": [
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null},
+      {"rim":21,"front":"245/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"santafe","name":"싼타페","years":"2025년형","trim":"하이브리드","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/MX5HEV/2025/ko_KR/id235QD0C045Z.html",
+    "options": [
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null}
+    ]
+  },
+  {
+    "slug":"santafe","name":"싼타페","years":"2024년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/MX5/2024/ko_KR/id235QD0C045Z.html",
+    "options": [
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null},
+      {"rim":21,"front":"245/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"santafe","name":"싼타페","years":"2024년형","trim":"하이브리드","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/MX5HEV/2024/ko_KR/id235QD0C045Z.html",
+    "options": [
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null}
+    ]
+  },
+  {
+    "slug":"tucson","name":"투싼","years":"2026년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/NX4/2026/ko_KR/vehicle_information_tires_and_wheels.html",
+    "options": [
+      {"rim":17,"front":"235/65R17","rear":null},
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":19,"front":"235/55R19","rear":null}
+    ]
+  },
+  {
+    "slug":"tucson","name":"투싼","years":"2026년형","trim":"하이브리드","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/NX4HEV/2026/ko_KR/vehicle_information_tires_and_wheels.html",
+    "options": [
+      {"rim":17,"front":"235/65R17","rear":null},
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":19,"front":"235/55R19","rear":null}
+    ]
+  },
+  {
+    "slug":"tucson","name":"투싼","years":"2025년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/ko_KR/vehicle_information_tires_and_wheels.html",
+    "options": [
+      {"rim":17,"front":"235/65R17","rear":null},
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":19,"front":"235/55R19","rear":null}
+    ]
+  },
+  {
+    "slug":"tucson","name":"투싼","years":"2025년형","trim":"하이브리드","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/NX4HEV/2025/ko_KR/vehicle_information_tires_and_wheels.html",
+    "options": [
+      {"rim":17,"front":"235/65R17","rear":null},
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":19,"front":"235/55R19","rear":null}
+    ]
+  },
+  {
+    "slug":"tucson","name":"투싼","years":"2024년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/NX4/2024/ko_KR/vehicle_information_tires_and_wheels.html",
+    "options": [
+      {"rim":17,"front":"235/65R17","rear":null},
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":19,"front":"235/55R19","rear":null}
+    ]
+  },
+  {
+    "slug":"tucson","name":"투싼","years":"2024년형","trim":"하이브리드","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/NX4HEV/2024/ko_KR/vehicle_information_tires_and_wheels.html",
+    "options": [
+      {"rim":17,"front":"235/65R17","rear":null},
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":19,"front":"235/55R19","rear":null}
+    ]
+  },
+  {
+    "slug":"palisade","name":"팰리세이드","years":"2027년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/LX3/2027/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":18,"front":"235/65R18","rear":null},
+      {"rim":20,"front":"255/50R20","rear":null},
+      {"rim":21,"front":"265/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"palisade","name":"팰리세이드","years":"2027년형","trim":"하이브리드","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/LX3HEV/2027/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":18,"front":"235/65R18","rear":null},
+      {"rim":20,"front":"255/50R20","rear":null},
+      {"rim":21,"front":"265/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"palisade","name":"팰리세이드","years":"2026년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/LX3/2026/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":18,"front":"235/65R18","rear":null},
+      {"rim":20,"front":"255/50R20","rear":null},
+      {"rim":21,"front":"265/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"palisade","name":"팰리세이드","years":"2026년형","trim":"하이브리드","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/LX3HEV/2026/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":18,"front":"235/65R18","rear":null},
+      {"rim":20,"front":"255/50R20","rear":null},
+      {"rim":21,"front":"265/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"palisade","name":"팰리세이드","years":"2025년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/LX3/2025/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":18,"front":"235/65R18","rear":null},
+      {"rim":20,"front":"255/50R20","rear":null},
+      {"rim":21,"front":"265/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"palisade","name":"팰리세이드","years":"2024년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/LX2/2024/ko_KR/id531de68aedd.html",
+    "options": [
+      {"rim":18,"front":"245/60R18","rear":null},
+      {"rim":20,"front":"245/50R20","rear":null}
+    ]
+  },
+  {
+    "slug":"palisade","name":"팰리세이드","years":"2023년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/LX2/2023/ko_KR/id531de68aedd.html",
+    "options": [
+      {"rim":18,"front":"245/60R18","rear":null},
+      {"rim":20,"front":"245/50R20","rear":null}
+    ]
+  },
+  {
+    "slug":"kona","name":"코나","years":"2027년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/SX2/2027/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":18,"front":"215/55R18","rear":null},
+      {"rim":19,"front":"235/45R19","rear":null}
+    ]
+  },
+  {
+    "slug":"kona","name":"코나","years":"2027년형","trim":"하이브리드","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2027/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":18,"front":"215/55R18","rear":null}
+    ]
+  },
+  {
+    "slug":"kona","name":"코나","years":"2025년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/SX2/2025/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":18,"front":"215/55R18","rear":null},
+      {"rim":19,"front":"235/45R19","rear":null}
+    ]
+  },
+  {
+    "slug":"kona","name":"코나","years":"2025년형","trim":"일렉트릭","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/SX2EV/2025/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":19,"front":"235/45R19","rear":null}
+    ]
+  },
+  {
+    "slug":"kona","name":"코나","years":"2025년형","trim":"하이브리드","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2025/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":18,"front":"215/55R18","rear":null}
+    ]
+  },
+  {
+    "slug":"kona","name":"코나","years":"2024년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/SX2/2024/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":18,"front":"215/55R18","rear":null},
+      {"rim":19,"front":"235/45R19","rear":null}
+    ]
+  },
+  {
+    "slug":"kona","name":"코나","years":"2024년형","trim":"일렉트릭","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/SX2EV/2024/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":19,"front":"235/45R19","rear":null}
+    ]
+  },
+  {
+    "slug":"kona","name":"코나","years":"2024년형","trim":"하이브리드","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2024/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":18,"front":"215/55R18","rear":null}
+    ]
+  },
+  {
+    "slug":"kona","name":"코나","years":"2023년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/SX2/2023/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":18,"front":"215/55R18","rear":null},
+      {"rim":19,"front":"235/45R19","rear":null}
+    ]
+  },
+  {
+    "slug":"kona","name":"코나","years":"2023년형","trim":"일렉트릭","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/SX2EV/2023/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":19,"front":"235/45R19","rear":null}
+    ]
+  },
+  {
+    "slug":"kona","name":"코나","years":"2023년형","trim":"하이브리드","question":"vehicles-tires-best-general","source":"https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2023/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":18,"front":"215/55R18","rear":null}
+    ]
+  },
+  {
+    "slug":"casper","name":"캐스퍼","years":"2027년형","question":"car-tires-ko","source":"https://ownersmanual.hyundai.com/full_webhelp/AX/2027/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":15,"front":"185/65R15","rear":null},
+      {"rim":17,"front":"205/45R17","rear":null}
+    ]
+  },
+  {
+    "slug":"casper","name":"캐스퍼","years":"2027년형","trim":"일렉트릭","question":"car-tires-ko","source":"https://ownersmanual.hyundai.com/full_webhelp/AXEV/2027/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":15,"front":"185/65R15","rear":null},
+      {"rim":17,"front":"205/45R17","rear":null}
+    ]
+  },
+  {
+    "slug":"casper","name":"캐스퍼","years":"2026년형","question":"car-tires-ko","source":"https://ownersmanual.hyundai.com/full_webhelp/AX/2026/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":15,"front":"185/65R15","rear":null},
+      {"rim":17,"front":"205/45R17","rear":null}
+    ]
+  },
+  {
+    "slug":"casper","name":"캐스퍼","years":"2026년형","trim":"일렉트릭","question":"car-tires-ko","source":"https://ownersmanual.hyundai.com/full_webhelp/AXEV/2026/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":15,"front":"185/65R15","rear":null},
+      {"rim":17,"front":"205/45R17","rear":null}
+    ]
+  },
+  {
+    "slug":"casper","name":"캐스퍼","years":"2025년형","question":"car-tires-ko","source":"https://ownersmanual.hyundai.com/full_webhelp/AX/2025/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":15,"front":"185/65R15","rear":null},
+      {"rim":17,"front":"205/45R17","rear":null}
+    ]
+  },
+  {
+    "slug":"casper","name":"캐스퍼","years":"2025년형","trim":"일렉트릭","question":"car-tires-ko","source":"https://ownersmanual.hyundai.com/full_webhelp/AXEV/2025/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":15,"front":"185/65R15","rear":null},
+      {"rim":17,"front":"205/45R17","rear":null}
+    ]
+  },
+  {
+    "slug":"ioniq-6","name":"아이오닉 6","years":"2025년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.hyundai.com/full_webhelp/CE1/2025/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":18,"front":"225/55R18","rear":null},
+      {"rim":20,"front":"245/40R20","rear":null}
+    ]
+  },
+  {
+    "slug":"ioniq-6","name":"아이오닉 6","years":"2024년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.hyundai.com/full_webhelp/CE1/2024/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":18,"front":"225/55R18","rear":null},
+      {"rim":20,"front":"245/40R20","rear":null}
+    ]
+  },
+  {
+    "slug":"ioniq-6","name":"아이오닉 6","years":"2023년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.hyundai.com/full_webhelp/CE1/2023/ko_KR/idfbf2c9f9b43.html",
+    "options": [
+      {"rim":18,"front":"225/55R18","rear":null},
+      {"rim":20,"front":"245/40R20","rear":null}
+    ]
+  },
+  {
+    "slug":"ioniq-9","name":"아이오닉 9","years":"2027년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.hyundai.com/full_webhelp/ME/2027/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":19,"front":"255/60R19","rear":null},
+      {"rim":21,"front":"285/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"ioniq-9","name":"아이오닉 9","years":"2025년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.hyundai.com/full_webhelp/ME/2025/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":19,"front":"255/60R19","rear":null},
+      {"rim":21,"front":"285/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2027년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3/2027/ko_KR/topics/t00051.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2027년형","trim":"하이브리드","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3KH/2027/ko_KR/topics/t00047.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2026년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3/2026/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2026년형","trim":"하이브리드","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3KH/2026/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2025년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3/2025/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2025년형","trim":"하이브리드","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3KH/2025/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2024년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3/2024/ko_KR/topics/t01100.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2024년형","trim":"하이브리드","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3KH/2024/ko_KR/topics/t01035.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2023년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3/2023/ko_KR/topics/t01039.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2023년형","trim":"하이브리드","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3KH/2023/ko_KR/topics/t01004.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2022년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3/2022/ko_KR/topics/t00807.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2022년형","trim":"하이브리드","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3KH/2022/ko_KR/topics/t00992.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"k5","name":"K5","years":"2021년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/DL3/2021/ko_KR/topics/t00794.html",
+    "options": [
+      {"rim":16,"front":"205/65R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k8","name":"K8","years":"2027년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/GL3/2027/ko_KR/topics/t00885.html",
+    "options": [
+      {"rim":17,"front":"225/55R17","rear":null},
+      {"rim":18,"front":"245/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null},
+      {"rim":20,"front":"245/40R20","rear":null}
+    ]
+  },
+  {
+    "slug":"k8","name":"K8","years":"2027년형","trim":"하이브리드","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/GL3KH/2027/ko_KR/topics/t00882.html",
+    "options": [
+      {"rim":17,"front":"225/55R17","rear":null},
+      {"rim":18,"front":"245/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k8","name":"K8","years":"2026년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/GL3/2026/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":17,"front":"225/55R17","rear":null},
+      {"rim":18,"front":"245/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null},
+      {"rim":20,"front":"245/40R20","rear":null}
+    ]
+  },
+  {
+    "slug":"k8","name":"K8","years":"2026년형","trim":"하이브리드","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/GL3KH/2026/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":17,"front":"225/55R17","rear":null},
+      {"rim":18,"front":"245/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k8","name":"K8","years":"2025년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/GL3/2025/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":17,"front":"225/55R17","rear":null},
+      {"rim":18,"front":"245/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null},
+      {"rim":20,"front":"245/40R20","rear":null}
+    ]
+  },
+  {
+    "slug":"k8","name":"K8","years":"2025년형","trim":"하이브리드","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/GL3KH/2025/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":17,"front":"225/55R17","rear":null},
+      {"rim":18,"front":"245/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k8","name":"K8","years":"2024년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/GL3/2024/ko_KR/topics/t01092.html",
+    "options": [
+      {"rim":17,"front":"225/55R17","rear":null},
+      {"rim":18,"front":"245/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k8","name":"K8","years":"2024년형","trim":"하이브리드","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/GL3KH/2024/ko_KR/topics/t01084.html",
+    "options": [
+      {"rim":17,"front":"225/55R17","rear":null},
+      {"rim":18,"front":"245/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"k8","name":"K8","years":"2023년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/GL3/2023/ko_KR/topics/t01097.html",
+    "options": [
+      {"rim":17,"front":"225/55R17","rear":null},
+      {"rim":18,"front":"245/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k8","name":"K8","years":"2023년형","trim":"하이브리드","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/GL3KH/2023/ko_KR/topics/t01084.html",
+    "options": [
+      {"rim":17,"front":"225/55R17","rear":null},
+      {"rim":18,"front":"245/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"k8","name":"K8","years":"2022년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/GL3/2022/ko_KR/topics/t01082.html",
+    "options": [
+      {"rim":17,"front":"225/55R17","rear":null},
+      {"rim":18,"front":"245/45R18","rear":null},
+      {"rim":19,"front":"245/40R19","rear":null}
+    ]
+  },
+  {
+    "slug":"k8","name":"K8","years":"2022년형","trim":"하이브리드","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/GL3KH/2022/ko_KR/topics/t01082.html",
+    "options": [
+      {"rim":17,"front":"225/55R17","rear":null},
+      {"rim":18,"front":"245/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"k3","name":"K3","years":"2024년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/BD/2024/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":15,"front":"195/65R15","rear":null},
+      {"rim":16,"front":"205/55R16","rear":null},
+      {"rim":17,"front":"225/45R17","rear":null},
+      {"rim":18,"front":"225/40R18","rear":null,"trim":"GT"}
+    ]
+  },
+  {
+    "slug":"k3","name":"K3","years":"2023년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/BD/2023/ko_KR/topics/t00947.html",
+    "options": [
+      {"rim":15,"front":"195/65R15","rear":null},
+      {"rim":16,"front":"205/55R16","rear":null},
+      {"rim":17,"front":"225/45R17","rear":null},
+      {"rim":18,"front":"225/40R18","rear":null,"trim":"GT"}
+    ]
+  },
+  {
+    "slug":"k3","name":"K3","years":"2022년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/BD/2022/ko_KR/topics/t00947.html",
+    "options": [
+      {"rim":15,"front":"195/65R15","rear":null},
+      {"rim":16,"front":"205/55R16","rear":null},
+      {"rim":17,"front":"225/45R17","rear":null},
+      {"rim":18,"front":"225/40R18","rear":null,"trim":"GT"}
+    ]
+  },
+  {
+    "slug":"k9","name":"K9","years":"2027년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/RJ/2027/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":18,"front":"245/50R18","rear":null},
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"}
+    ]
+  },
+  {
+    "slug":"k9","name":"K9","years":"2026년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/RJ/2026/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":18,"front":"245/50R18","rear":null},
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"}
+    ]
+  },
+  {
+    "slug":"k9","name":"K9","years":"2025년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/RJ/2025/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":18,"front":"245/50R18","rear":null},
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"}
+    ]
+  },
+  {
+    "slug":"k9","name":"K9","years":"2024년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/RJ/2024/ko_KR/topics/t01207.html",
+    "options": [
+      {"rim":18,"front":"245/50R18","rear":null},
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"}
+    ]
+  },
+  {
+    "slug":"k9","name":"K9","years":"2023년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/RJ/2023/ko_KR/topics/t01203.html",
+    "options": [
+      {"rim":18,"front":"245/50R18","rear":null},
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"}
+    ]
+  },
+  {
+    "slug":"k9","name":"K9","years":"2022년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.kia.com/full_webhelp/RJ/2022/ko_KR/topics/t01083.html",
+    "options": [
+      {"rim":18,"front":"245/50R18","rear":null},
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"}
+    ]
+  },
+  {
+    "slug":"morning","name":"모닝","years":"2027년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/JA/2027/ko_KR/topics/t00242.html",
+    "options": [
+      {"rim":14,"front":"175/65R14","rear":null},
+      {"rim":16,"front":"195/45R16","rear":null}
+    ]
+  },
+  {
+    "slug":"morning","name":"모닝","years":"2026년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/JA/2026/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":14,"front":"175/65R14","rear":null},
+      {"rim":16,"front":"195/45R16","rear":null}
+    ]
+  },
+  {
+    "slug":"morning","name":"모닝","years":"2025년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/JA/2025/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":14,"front":"175/65R14","rear":null},
+      {"rim":16,"front":"195/45R16","rear":null}
+    ]
+  },
+  {
+    "slug":"morning","name":"모닝","years":"2024년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/JA/2024/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":14,"front":"175/65R14","rear":null},
+      {"rim":16,"front":"195/45R16","rear":null}
+    ]
+  },
+  {
+    "slug":"morning","name":"모닝","years":"2023년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/JA/2023/ko_KR/topics/t00789.html",
+    "options": [
+      {"rim":14,"front":"175/65R14","rear":null},
+      {"rim":16,"front":"195/45R16","rear":null}
+    ]
+  },
+  {
+    "slug":"morning","name":"모닝","years":"2022년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/JA/2022/ko_KR/topics/t00784.html",
+    "options": [
+      {"rim":14,"front":"175/65R14","rear":null},
+      {"rim":16,"front":"195/45R16","rear":null}
+    ]
+  },
+  {
+    "slug":"ray","name":"레이","years":"2027년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/TAM/2027/ko_KR/topics/t00050.html",
+    "options": [
+      {"rim":14,"front":"165/60R14","rear":null},
+      {"rim":15,"front":"175/50R15","rear":null}
+    ]
+  },
+  {
+    "slug":"ray","name":"레이","years":"2027년형","trim":"EV","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/TAMEV/2027/ko_KR/topics/t00045.html",
+    "options": [
+      {"rim":14,"front":"175/60R14","rear":null}
+    ]
+  },
+  {
+    "slug":"ray","name":"레이","years":"2026년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/TAM/2026/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":14,"front":"165/60R14","rear":null},
+      {"rim":15,"front":"175/50R15","rear":null}
+    ]
+  },
+  {
+    "slug":"ray","name":"레이","years":"2026년형","trim":"EV","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/TAMEV/2026/ko_KR/topics/chapter9_3.html",
+    "options": [
+      {"rim":14,"front":"175/60R14","rear":null}
+    ]
+  },
+  {
+    "slug":"ray","name":"레이","years":"2025년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/TAM/2025/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":14,"front":"165/60R14","rear":null},
+      {"rim":15,"front":"175/50R15","rear":null}
+    ]
+  },
+  {
+    "slug":"ray","name":"레이","years":"2025년형","trim":"EV","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/TAMEV/2025/ko_KR/topics/chapter9_3.html",
+    "options": [
+      {"rim":14,"front":"175/60R14","rear":null}
+    ]
+  },
+  {
+    "slug":"ray","name":"레이","years":"2024년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/TAM/2024/ko_KR/topics/t00715.html",
+    "options": [
+      {"rim":14,"front":"165/60R14","rear":null},
+      {"rim":15,"front":"175/50R15","rear":null}
+    ]
+  },
+  {
+    "slug":"ray","name":"레이","years":"2024년형","trim":"EV","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/TAMEV/2024/ko_KR/topics/t00785.html",
+    "options": [
+      {"rim":14,"front":"175/60R14","rear":null}
+    ]
+  },
+  {
+    "slug":"ray","name":"레이","years":"2023년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/TAM/2023/ko_KR/topics/t00713.html",
+    "options": [
+      {"rim":14,"front":"165/60R14","rear":null},
+      {"rim":15,"front":"175/50R15","rear":null}
+    ]
+  },
+  {
+    "slug":"ray","name":"레이","years":"2022년형","question":"car-tires-ko","source":"https://ownersmanual.kia.com/full_webhelp/TAM/2022/ko_KR/topics/t00590.html",
+    "options": [
+      {"rim":14,"front":"165/60R14","rear":null},
+      {"rim":15,"front":"175/50R15","rear":null}
+    ]
+  },
+  {
+    "slug":"seltos","name":"셀토스","years":"2025년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SP2/2025/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":16,"front":"205/60R16","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"seltos","name":"셀토스","years":"2024년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SP2/2024/ko_KR/topics/t00937.html",
+    "options": [
+      {"rim":16,"front":"205/60R16","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"seltos","name":"셀토스","years":"2023년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SP2/2023/ko_KR/topics/t00934.html",
+    "options": [
+      {"rim":16,"front":"205/60R16","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"seltos","name":"셀토스","years":"2022년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SP2/2022/ko_KR/topics/t00606.html",
+    "options": [
+      {"rim":16,"front":"205/60R16","rear":null},
+      {"rim":17,"front":"215/55R17","rear":null},
+      {"rim":18,"front":"235/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"niro","name":"니로","years":"2027년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SG2/2027/ko_KR/topics/t00244.html",
+    "options": [
+      {"rim":16,"front":"205/60R16","rear":null},
+      {"rim":18,"front":"225/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"niro","name":"니로","years":"2026년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SG2/2026/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":16,"front":"205/60R16","rear":null},
+      {"rim":18,"front":"225/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"niro","name":"니로","years":"2026년형","trim":"EV","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SG2KV/2026/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":17,"front":"215/55R17","rear":null}
+    ]
+  },
+  {
+    "slug":"niro","name":"니로","years":"2025년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SG2/2025/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":16,"front":"205/60R16","rear":null},
+      {"rim":18,"front":"225/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"niro","name":"니로","years":"2025년형","trim":"EV","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SG2KV/2025/ko_KR/topics/chapter9_2.html",
+    "options": [
+      {"rim":17,"front":"215/55R17","rear":null}
+    ]
+  },
+  {
+    "slug":"niro","name":"니로","years":"2024년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SG2/2024/ko_KR/topics/t01122.html",
+    "options": [
+      {"rim":16,"front":"205/60R16","rear":null},
+      {"rim":18,"front":"225/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"niro","name":"니로","years":"2024년형","trim":"EV","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SG2KV/2024/ko_KR/topics/t01045.html",
+    "options": [
+      {"rim":17,"front":"215/55R17","rear":null}
+    ]
+  },
+  {
+    "slug":"niro","name":"니로","years":"2023년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SG2/2023/ko_KR/topics/t01121.html",
+    "options": [
+      {"rim":16,"front":"205/60R16","rear":null},
+      {"rim":18,"front":"225/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"niro","name":"니로","years":"2023년형","trim":"EV","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SG2KV/2023/ko_KR/topics/t01036.html",
+    "options": [
+      {"rim":17,"front":"215/55R17","rear":null}
+    ]
+  },
+  {
+    "slug":"niro","name":"니로","years":"2022년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SG2/2022/ko_KR/topics/t01121.html",
+    "options": [
+      {"rim":16,"front":"205/60R16","rear":null},
+      {"rim":18,"front":"225/45R18","rear":null}
+    ]
+  },
+  {
+    "slug":"niro","name":"니로","years":"2022년형","trim":"EV","question":"vehicles-tires-best-general","source":"https://ownersmanual.kia.com/full_webhelp/SG2KV/2022/ko_KR/topics/t01036.html",
+    "options": [
+      {"rim":17,"front":"215/55R17","rear":null}
+    ]
+  },
+  {
+    "slug":"ev3","name":"EV3","years":"2027년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/SV1/2027/ko_KR/topics/t00050.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":19,"front":"215/50R19","rear":null},
+      {"rim":20,"front":"245/40R20","rear":null}
+    ]
+  },
+  {
+    "slug":"ev3","name":"EV3","years":"2026년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/SV1/2026/ko_KR/topics/t01030.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":19,"front":"215/50R19","rear":null}
+    ]
+  },
+  {
+    "slug":"ev3","name":"EV3","years":"2025년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/SV1/2025/ko_KR/topics/t01022.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":19,"front":"215/50R19","rear":null}
+    ]
+  },
+  {
+    "slug":"ev4","name":"EV4","years":"2027년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/CT1/2027/ko_KR/topics/t01068.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":19,"front":"215/50R19","rear":null},
+      {"rim":20,"front":"245/40R20","rear":null}
+    ]
+  },
+  {
+    "slug":"ev4","name":"EV4","years":"2026년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/CT1/2026/ko_KR/topics/t01068.html",
+    "options": [
+      {"rim":17,"front":"215/60R17","rear":null},
+      {"rim":19,"front":"215/50R19","rear":null}
+    ]
+  },
+  {
+    "slug":"ev5","name":"EV5","years":"2027년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/OV1K/2027/ko_KR/topics/t00046.html",
+    "options": [
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null}
+    ]
+  },
+  {
+    "slug":"ev5","name":"EV5","years":"2026년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/OV1K/2026/ko_KR/topics/t01077.html",
+    "options": [
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null}
+    ]
+  },
+  {
+    "slug":"ev6","name":"EV6","years":"2027년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/CV1/2027/ko_KR/topics/t00230.html",
+    "options": [
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null},
+      {"rim":21,"front":"255/40R21","rear":null}
+    ]
+  },
+  {
+    "slug":"ev6","name":"EV6","years":"2026년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/CV1/2026/ko_KR/topics/chapter9_3.html",
+    "options": [
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null},
+      {"rim":21,"front":"255/40R21","rear":null}
+    ]
+  },
+  {
+    "slug":"ev6","name":"EV6","years":"2025년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/CV1/2025/ko_KR/topics/chapter9_3.html",
+    "options": [
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null},
+      {"rim":21,"front":"255/40R21","rear":null}
+    ]
+  },
+  {
+    "slug":"ev6","name":"EV6","years":"2024년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/CV1/2024/ko_KR/topics/t01030.html",
+    "options": [
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null},
+      {"rim":21,"front":"255/40R21","rear":null}
+    ]
+  },
+  {
+    "slug":"ev6","name":"EV6","years":"2023년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/CV1/2023/ko_KR/topics/t01029.html",
+    "options": [
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null},
+      {"rim":21,"front":"255/40R21","rear":null}
+    ]
+  },
+  {
+    "slug":"ev6","name":"EV6","years":"2022년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/CV1/2022/ko_KR/topics/t01020.html",
+    "options": [
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":20,"front":"255/45R20","rear":null}
+    ]
+  },
+  {
+    "slug":"ev9","name":"EV9","years":"2027년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/MV1/2027/ko_KR/topics/t01294.html",
+    "options": [
+      {"rim":19,"front":"255/60R19","rear":null},
+      {"rim":20,"front":"275/50R20","rear":null},
+      {"rim":21,"front":"285/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"ev9","name":"EV9","years":"2026년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/MV1/2026/ko_KR/topics/t01294.html",
+    "options": [
+      {"rim":19,"front":"255/60R19","rear":null},
+      {"rim":20,"front":"275/50R20","rear":null},
+      {"rim":21,"front":"285/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"ev9","name":"EV9","years":"2025년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/MV1/2025/ko_KR/topics/t01274.html",
+    "options": [
+      {"rim":19,"front":"255/60R19","rear":null},
+      {"rim":20,"front":"275/50R20","rear":null},
+      {"rim":21,"front":"285/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"ev9","name":"EV9","years":"2024년형","question":"vehicles-tires-best-general-3","source":"https://ownersmanual.kia.com/full_webhelp/MV1/2024/ko_KR/topics/t01278.html",
+    "options": [
+      {"rim":19,"front":"255/60R19","rear":null},
+      {"rim":20,"front":"275/50R20","rear":null},
+      {"rim":21,"front":"285/45R21","rear":null}
+    ]
+  },
+  {
+    "slug":"g70","name":"G70","years":"2026년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/IK/2026/ko_KR/id7ff8101ccd2.html",
+    "options": [
+      {"rim":18,"front":"225/45R18","rear":null},
+      {"rim":19,"front":"225/40R19","rear":"255/35R19"}
+    ]
+  },
+  {
+    "slug":"g70","name":"G70","years":"2025년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/IK/2025/ko_KR/id7ff8101ccd2.html",
+    "options": [
+      {"rim":18,"front":"225/45R18","rear":null},
+      {"rim":19,"front":"225/40R19","rear":"255/35R19"}
+    ]
+  },
+  {
+    "slug":"g70","name":"G70","years":"2024년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/IK/2024/ko_KR/id7ff8101ccd2.html",
+    "options": [
+      {"rim":18,"front":"225/45R18","rear":null},
+      {"rim":19,"front":"225/40R19","rear":"255/35R19"}
+    ]
+  },
+  {
+    "slug":"g70","name":"G70","years":"2023년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/IK/2023/ko_KR/id7ff8101ccd2.html",
+    "options": [
+      {"rim":17,"front":"225/50R17","rear":null},
+      {"rim":18,"front":"225/45R18","rear":null},
+      {"rim":19,"front":"225/40R19","rear":"255/35R19"}
+    ]
+  },
+  {
+    "slug":"g80","name":"G80","years":"2027년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RG3/2027/ko_KR/id0f7eaef1806.html",
+    "options": [
+      {"rim":18,"front":"245/50R18","rear":null},
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"},
+      {"rim":20,"front":"245/40R20","rear":"275/35R20"}
+    ]
+  },
+  {
+    "slug":"g80","name":"G80","years":"2027년형","trim":"전동화 모델","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RG3EV/2027/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"}
+    ]
+  },
+  {
+    "slug":"g80","name":"G80","years":"2026년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RG3/2026/ko_KR/id0f7eaef1806.html",
+    "options": [
+      {"rim":18,"front":"245/50R18","rear":null},
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"},
+      {"rim":20,"front":"245/40R20","rear":"275/35R20"}
+    ]
+  },
+  {
+    "slug":"g80","name":"G80","years":"2025년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RG3/2025/ko_KR/id0f7eaef1806.html",
+    "options": [
+      {"rim":18,"front":"245/50R18","rear":null},
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"},
+      {"rim":20,"front":"245/40R20","rear":"275/35R20"}
+    ]
+  },
+  {
+    "slug":"g80","name":"G80","years":"2025년형","trim":"전동화 모델","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RG3EV/2025/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"}
+    ]
+  },
+  {
+    "slug":"g80","name":"G80","years":"2024년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RG3/2024/ko_KR/id37b8fa8b52f.html",
+    "options": [
+      {"rim":18,"front":"245/50R18","rear":null},
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"},
+      {"rim":20,"front":"245/40R20","rear":"275/35R20"}
+    ]
+  },
+  {
+    "slug":"g80","name":"G80","years":"2024년형","trim":"전동화 모델","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RG3EV/2024/ko_KR/id17e8a73e022.html",
+    "options": [
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"}
+    ]
+  },
+  {
+    "slug":"g80","name":"G80","years":"2023년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RG3/2023/ko_KR/id37b8fa8b52f.html",
+    "options": [
+      {"rim":18,"front":"245/50R18","rear":null},
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"},
+      {"rim":20,"front":"245/40R20","rear":"275/35R20"}
+    ]
+  },
+  {
+    "slug":"g80","name":"G80","years":"2023년형","trim":"전동화 모델","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RG3EV/2023/ko_KR/id17e8a73e022.html",
+    "options": [
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"}
+    ]
+  },
+  {
+    "slug":"g80","name":"G80","years":"2022년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RG3/2022/ko_KR/id37b8fa8b52f.html",
+    "options": [
+      {"rim":18,"front":"245/50R18","rear":null},
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"},
+      {"rim":20,"front":"245/40R20","rear":"275/35R20"}
+    ]
+  },
+  {
+    "slug":"g80","name":"G80","years":"2022년형","trim":"전동화 모델","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RG3EV/2022/ko_KR/id17e8a73e022.html",
+    "options": [
+      {"rim":19,"front":"245/45R19","rear":"275/40R19"}
+    ]
+  },
+  {
+    "slug":"g90","name":"G90","years":"2027년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RS4/2027/ko_KR/id5b3b347306e.html",
+    "options": [
+      {"rim":19,"front":"245/50R19","rear":null},
+      {"rim":20,"front":"245/45R20","rear":"275/40R20"},
+      {"rim":21,"front":"245/40R21","rear":"275/35R21"}
+    ]
+  },
+  {
+    "slug":"g90","name":"G90","years":"2026년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RS4/2026/ko_KR/id5b3b347306e.html",
+    "options": [
+      {"rim":19,"front":"245/50R19","rear":null},
+      {"rim":20,"front":"245/45R20","rear":"275/40R20"},
+      {"rim":21,"front":"245/40R21","rear":"275/35R21"}
+    ]
+  },
+  {
+    "slug":"g90","name":"G90","years":"2025년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RS4/2025/ko_KR/id5b3b347306e.html",
+    "options": [
+      {"rim":19,"front":"245/50R19","rear":null},
+      {"rim":20,"front":"245/45R20","rear":"275/40R20"},
+      {"rim":21,"front":"245/40R21","rear":"275/35R21"}
+    ]
+  },
+  {
+    "slug":"g90","name":"G90","years":"2024년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RS4/2024/ko_KR/id5b3b347306e.html",
+    "options": [
+      {"rim":19,"front":"245/50R19","rear":null},
+      {"rim":20,"front":"245/45R20","rear":"275/40R20"},
+      {"rim":21,"front":"245/40R21","rear":"275/35R21"}
+    ]
+  },
+  {
+    "slug":"g90","name":"G90","years":"2023년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RS4/2023/ko_KR/id5b3b347306e.html",
+    "options": [
+      {"rim":19,"front":"245/50R19","rear":null},
+      {"rim":20,"front":"245/45R20","rear":"275/40R20"},
+      {"rim":21,"front":"245/40R21","rear":"275/35R21"}
+    ]
+  },
+  {
+    "slug":"g90","name":"G90","years":"2022년형","question":"vehicles-tires-best-general-2","source":"https://ownersmanual.genesis.com/full_webhelp/RS4/2022/ko_KR/id5b3b347306e.html",
+    "options": [
+      {"rim":19,"front":"245/50R19","rear":null},
+      {"rim":20,"front":"245/45R20","rear":"275/40R20"}
+    ]
+  },
+  {
+    "slug":"gv70","name":"GV70","years":"2027년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JK/2027/ko_KR/vehicle_information_tires_and_wheels.html",
+    "options": [
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":21,"front":"255/40R21","rear":null}
+    ]
+  },
+  {
+    "slug":"gv70","name":"GV70","years":"2027년형","trim":"전동화 모델","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JKEV/2027/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":20,"front":"265/45R20","rear":null}
+    ]
+  },
+  {
+    "slug":"gv70","name":"GV70","years":"2026년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JK/2026/ko_KR/vehicle_information_tires_and_wheels.html",
+    "options": [
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":21,"front":"255/40R21","rear":null}
+    ]
+  },
+  {
+    "slug":"gv70","name":"GV70","years":"2025년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JK/2025/ko_KR/vehicle_information_tires_and_wheels.html",
+    "options": [
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":21,"front":"255/40R21","rear":null}
+    ]
+  },
+  {
+    "slug":"gv70","name":"GV70","years":"2025년형","trim":"전동화 모델","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JKEV/2025/ko_KR/id23C3J0803HT.html",
+    "options": [
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":20,"front":"265/45R20","rear":null}
+    ]
+  },
+  {
+    "slug":"gv70","name":"GV70","years":"2024년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JK/2024/ko_KR/id531de68aedd.html",
+    "options": [
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":21,"front":"255/40R21","rear":null}
+    ]
+  },
+  {
+    "slug":"gv70","name":"GV70","years":"2024년형","trim":"전동화 모델","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JKEV/2024/ko_KR/id90e57000d18.html",
+    "options": [
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":20,"front":"265/45R20","rear":null}
+    ]
+  },
+  {
+    "slug":"gv70","name":"GV70","years":"2023년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JK/2023/ko_KR/id531de68aedd.html",
+    "options": [
+      {"rim":18,"front":"235/60R18","rear":null},
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":21,"front":"255/40R21","rear":null}
+    ]
+  },
+  {
+    "slug":"gv70","name":"GV70","years":"2023년형","trim":"전동화 모델","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JKEV/2023/ko_KR/id90e57000d18.html",
+    "options": [
+      {"rim":19,"front":"235/55R19","rear":null},
+      {"rim":20,"front":"265/45R20","rear":null}
+    ]
+  },
+  {
+    "slug":"gv80","name":"GV80","years":"2027년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JX/2027/ko_KR/id0f7eaef1806.html",
+    "options": [
+      {"rim":19,"front":"265/55R19","rear":null},
+      {"rim":20,"front":"265/50R20","rear":null},
+      {"rim":22,"front":"265/40R22","rear":null}
+    ]
+  },
+  {
+    "slug":"gv80","name":"GV80","years":"2026년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JX/2026/ko_KR/id0f7eaef1806.html",
+    "options": [
+      {"rim":19,"front":"265/55R19","rear":null},
+      {"rim":20,"front":"265/50R20","rear":null},
+      {"rim":22,"front":"265/40R22","rear":null}
+    ]
+  },
+  {
+    "slug":"gv80","name":"GV80","years":"2025년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JX/2025/ko_KR/id0f7eaef1806.html",
+    "options": [
+      {"rim":19,"front":"265/55R19","rear":null},
+      {"rim":20,"front":"265/50R20","rear":null},
+      {"rim":22,"front":"265/40R22","rear":null}
+    ]
+  },
+  {
+    "slug":"gv80","name":"GV80","years":"2024년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JX/2024/ko_KR/id0f7eaef1806.html",
+    "options": [
+      {"rim":19,"front":"265/55R19","rear":null},
+      {"rim":20,"front":"265/50R20","rear":null},
+      {"rim":22,"front":"265/40R22","rear":null}
+    ]
+  },
+  {
+    "slug":"gv80","name":"GV80","years":"2023년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JX/2023/ko_KR/id0f7eaef1806.html",
+    "options": [
+      {"rim":19,"front":"265/55R19","rear":null},
+      {"rim":20,"front":"265/50R20","rear":null},
+      {"rim":22,"front":"265/40R22","rear":null}
+    ]
+  },
+  {
+    "slug":"gv80","name":"GV80","years":"2022년형","question":"vehicles-tires-best-general","source":"https://ownersmanual.genesis.com/full_webhelp/JX/2022/ko_KR/id0f7eaef1806.html",
+    "options": [
+      {"rim":19,"front":"265/55R19","rear":null},
+      {"rim":20,"front":"265/50R20","rear":null},
+      {"rim":22,"front":"265/40R22","rear":null}
+    ]
   }
 ]
