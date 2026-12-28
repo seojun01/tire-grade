@@ -1,8 +1,10 @@
 ---
 import '../styles/detail.css'
 import '../styles/notebook.css'
+import GenrankLink from '../components/GenrankLink.astro'
 import SiteNav from '../components/SiteNav.astro'
 import Source from '../components/Source.astro'
+import meta from '../data/meta.json'
 import tires from '../data/tires.json'
 import Base from '../layouts/Base.astro'
 import { sizesOf } from '../lib/grade.js'
@@ -12,6 +14,7 @@ import { genrankUrl } from '../site.js'
 
 const { title } = ogText('notebook')
 const sides = [['front', '앞'], ['rear', '뒤']]
+const [, month, day] = meta.weekStart.split('-').map(Number)
 ---
 
 <Base
@@ -99,10 +102,10 @@ const sides = [['front', '앞'], ['rear', '뒤']]
     </section>
 
     <section class="section" data-ref="new" hidden>
-      <h2>이번 주 AI 추천에 새로 나온 타이어</h2>
+      <h2>{month}월 {day}일 주에 새로 추천된 타이어</h2>
       <ul class="link-list">
         {tires.filter((t) => t.newThisWeek && t.labels.length).map((t) => (
-          <li data-sizes={sizesOf([t]).join(' ')}><a href={`/tire/${t.slug}/`}>{t.name}</a></li>
+          <li data-sizes={sizesOf([t]).join(' ')}><a href={`/tire/${t.slug}/`}>{t.name}</a><GenrankLink question={t.questions[0]} named week={null} /></li>
         ))}
       </ul>
     </section>

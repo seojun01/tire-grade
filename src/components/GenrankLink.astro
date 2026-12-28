@@ -1,9 +1,12 @@
 ---
 // 데이터 바로 옆에 두는 링크. 맨 아래 출처(Source)와 따로, 그 수가 나온 질문으로 보낸다
 import meta from '../data/meta.json'
+import questions from '../data/questions.json'
 import { genrankUrl } from '../site.js'
 
-const { question, week = meta.weekStart } = Astro.props
+// named: 어느 질문의 답변인지 질문까지 쓴다. week={null}: 제목에 이미 측정 주가 있다
+const { question, named, week = meta.weekStart } = Astro.props
+const asked = named && questions.find((q) => q.slug === question)?.text
 ---
 
-<p class="genrank-link"><a href={genrankUrl(question)} target="_blank" rel="noopener">GenRank.com에서 답변 보기</a> <time datetime={week}>{week}</time> 주</p>
+<p class="genrank-link"><a href={genrankUrl(question)} target="_blank" rel="noopener">{asked ? `GenRank.com “${asked}”` : 'GenRank.com에서 답변 보기'}</a>{week && <>{' '}<span><time datetime={week}>{week}</time> 주</span></>}</p>

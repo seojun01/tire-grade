@@ -103,6 +103,21 @@ test('타이어 페이지의 출처는 그 타이어가 나온 질문이다', ()
   }
 })
 
+test('AI 추천을 보여주는 곳마다 그 답변이 나온 GenRank 질문으로 이어진다', () => {
+  const asks = (html) => [...html.matchAll(/genrank\.com\/ko-kr\/q\/([^"]+)"/g)].map(([, slug]) => slug)
+  const fresh = tires.filter((t) => t.newThisWeek && t.labels.length)
+  const slugs = new Set(fresh.map((t) => `/tire/${t.slug}/`.normalize()))
+  for (const path of ['/', '/notebook/']) {
+    const rows = pages.find((p) => p.path === path).html.split('<li').filter((li) => slugs.has(localPath(li.match(/href="(\/tire\/[^"]+)"/)?.[1] ?? '/').normalize()))
+    assert.equal(rows.length, fresh.length, path)
+    for (const li of rows) assert.ok(asks(li.split('</li>')[0]).length, path)
+  }
+  for (const size of sizes) {
+    const season = pages.find((p) => p.path === `/size/${sizeSlug(size)}/`).html.split('class="season"')[1].split('</section>')[0]
+    assert.ok(asks(season).length, size)
+  }
+})
+
 test('규격 페이지는 모두 옆면 숫자를 확인하라고 알려준다', () => {
   for (const size of sizes) assert.ok(pages.find((p) => p.path === `/size/${sizeSlug(size)}/`).html.includes('옆면 숫자와 같은지 확인하세요'), size)
 })

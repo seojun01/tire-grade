@@ -1,4 +1,5 @@
 ---
+import GenrankLink from '../../components/GenrankLink.astro'
 import Matrix from '../../components/Matrix.astro'
 import SiteNav from '../../components/SiteNav.astro'
 import Source from '../../components/Source.astro'
@@ -9,7 +10,7 @@ import unmatched from '../../data/unmatched.json'
 import winter from '../../data/winter.json'
 import Base from '../../layouts/Base.astro'
 import { compareSize, headline, sizeSlug, sizesOf, sortRows } from '../../lib/grade.js'
-import { KINDS, winterTires } from '../../lib/winter.js'
+import { ASKED, KINDS, winterTires } from '../../lib/winter.js'
 import { genrankUrl } from '../../site.js'
 
 export function getStaticPaths() {
@@ -50,12 +51,14 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
       </div>
     )}
     <p class="list-now"><span role="status">등급 있는 타이어 {rows.length}종</span><span class="list-order">빗길 등급순</span><button type="button" class="list-all" hidden>전체 보기</button></p>
+    <GenrankLink />
     <ul class="tires cards">{rows.map((row, i) => <TireRow row={row} asked={asked.get(row.slug)} size={size} kind={kindOf.get(row.slug)} more={i >= SHOW} />)}</ul>
     {rows.length > SHOW && <button type="button" class="button-outline list-more needs-js">{rows.length - SHOW}종 더 보기</button>}
     {split && <p class="list-note">2~4처럼 등급이 갈린 타이어는 나쁜 쪽으로 셉니다.</p>}
     <section class="season" aria-labelledby="season-title">
       <h2 id="season-title">겨울용·올웨더</h2>
       <p>이 규격의 공단 등급이 없습니다. 규격이 나오는지 장착점에 물어보세요.</p>
+      {Object.entries(ASKED).map(([kind, question]) => extras.some(({ tire }) => tire.kind === kind) && <GenrankLink question={question} named />)}
       <ul class="tires cards">{extras.map(({ tire, rest }) => <WinterRow tire={tire} size={size} rest={rest} />)}</ul>
       <a class="button-outline" href={`/winter/#${sizeSlug(size)}`}>겨울 타이어 모두 보기</a>
       <p>빗길 등급은 눈길 성능이 아닙니다.</p>

@@ -48,14 +48,14 @@ const models = groupCars(cars)
 
 <Base
   title={title}
-  description="AI가 추천한 타이어를 규격별로 모아 한국에너지공단의 빗길·연비 등급으로 비교합니다."
+  description="타이어를 바꾸기 전에, AI가 추천한 타이어를 규격별로 모아 한국에너지공단의 빗길·연비 등급으로 비교합니다."
   canonicalPath="/"
   home
 >
   <main class="home">
     <Dial tires={tires} sizes={sizes} size={size}>
       <div class="home-title">
-        <p>AI가 추천한 타이어 {tires.length}종을 공식 등급으로 비교</p>
+        <p>타이어 바꾸기 전날, AI가 추천한 {tires.length}종을 공식 등급으로 비교</p>
         <h1>타이어 옆면 숫자를 맞추세요</h1>
       </div>
     </Dial>
@@ -100,6 +100,7 @@ const models = groupCars(cars)
             </span>
           </a>
           <p>이름도 크기도 같습니다. 살 때 등급 라벨을 확인하세요.</p>
+          <GenrankLink question={hero.tire.questions[0]} named />
         </div>
       )}
     </section>
@@ -113,6 +114,7 @@ const models = groupCars(cars)
                 <span class="tire-name">{bindName(t.name)}</span>
                 <span class="grade-pair"><LabelBadge kind="wet" range={wetRange(t.labels)} /><LabelBadge kind="fuel" range={fuelRange(t.labels)} /></span>
               </a>
+              <GenrankLink question={t.questions[0]} named week={null} />
             </li>
           ))}
         </ul>
