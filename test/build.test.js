@@ -143,6 +143,9 @@ test('겨울 타이어 페이지는 언급된 타이어를 모두 제조사 자�
   for (const size of sizes) {
     const page = pages.find((p) => p.path === `/size/${sizeSlug(size)}/`).html
     assert.ok(page.includes('빗길 등급은 눈길 성능이 아닙니다') && page.includes(`href="/winter/#${sizeSlug(size)}"`), size)
+    const extras = page.split('<li class="tire"').slice(1).filter((li) => li.includes('data-extra'))
+    assert.ok(extras.length > 0, size)
+    for (const li of extras) assert.ok(/^[^>]*hidden/.test(li) && li.includes('규격 확인 필요') && li.includes(`>${size} `), size)
   }
 })
 

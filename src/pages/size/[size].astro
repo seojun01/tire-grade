@@ -3,9 +3,13 @@ import Matrix from '../../components/Matrix.astro'
 import SiteNav from '../../components/SiteNav.astro'
 import Source from '../../components/Source.astro'
 import TireRow from '../../components/TireRow.astro'
+import WinterRow from '../../components/WinterRow.astro'
 import tires from '../../data/tires.json'
+import unmatched from '../../data/unmatched.json'
+import winter from '../../data/winter.json'
 import Base from '../../layouts/Base.astro'
 import { compareSize, headline, sizeSlug, sizesOf, sortRows } from '../../lib/grade.js'
+import { KINDS, winterTires } from '../../lib/winter.js'
 import { genrankUrl } from '../../site.js'
 
 export function getStaticPaths() {
@@ -15,6 +19,11 @@ export function getStaticPaths() {
 const { size } = Astro.props
 const rows = sortRows(compareSize(tires, size))
 const split = rows.some(({ wet, fuel }) => wet[0] !== wet[1] || fuel[0] !== fuel[1])
+const TOP = 6 // 등급이 없는 겨울 타이어는 묶음마다 많이 언급된 것만. 나머지는 겨울 타이어 화면에 있다
+const seasonal = winterTires(winter, tires, unmatched)
+const kindOf = new Map(seasonal.map(({ slug, kind }) => [slug, kind]))
+const extras = Object.keys(KINDS).flatMap((kind) =>
+  seasonal.filter((t) => t.kind === kind && !rows.some((row) => row.slug === t.slug)).slice(0, TOP))
 const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만 보여준다
 ---
 
@@ -31,39 +40,52 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
       <p class="intro-note">옆면 숫자와 같은지 확인하세요.</p>
     </div>
     {table && <Matrix rows={rows} />}
-    <p class="list-note">빗길 등급은 눈길 성능이 아닙니다. <a class="sheet-link" href={`/winter/#${sizeSlug(size)}`}>겨울 타이어 보기</a></p>
+    {extras.length > 0 && (
+      <div class="kinds needs-js" role="group" aria-label="타이어 종류">
+        <button type="button" data-kind="" aria-pressed="true">전체</button>
+        {Object.entries(KINDS).map(([kind, name]) => <button type="button" data-kind={kind} aria-pressed="false">{name}</button>)}
+      </div>
+    )}
     <p class="list-now"><span role="status">전체 {rows.length}종</span><button type="button" class="list-all" hidden>전체 보기</button></p>
-    <ul class="tires">{rows.map((row) => <TireRow row={row} size={size} />)}</ul>
+    <ul class="tires">{rows.map((row) => <TireRow row={row} size={size} kind={kindOf.get(row.slug)} />)}{extras.map((tire) => <WinterRow tire={tire} size={size} />)}</ul>
     {split && <p class="list-note">2~4처럼 등급이 갈린 타이어는 나쁜 쪽으로 셉니다.</p>}
+    <p class="list-note">빗길 등급은 눈길 성능이 아닙니다. <a class="sheet-link" href={`/winter/#${sizeSlug(size)}`}>겨울 타이어 모두 보기</a></p>
   </main>
   <footer><SiteNav /><Source href={genrankUrl()} /></footer>
 </Base>
 
 <script>
+  import { KINDS } from '../../lib/winter.js'
+
   const items = [...document.querySelectorAll('.tire')]
-  const buttons = [...document.querySelectorAll('.matrix button')]
+  const cells = [...document.querySelectorAll('.matrix button')]
+  const kinds = [...document.querySelectorAll('.kinds button')]
   const now = document.querySelector('.list-now [role="status"]')
   const all = document.querySelector('.list-all')
   const inside = (el, { wet, fuel }) => (!wet || el.dataset.wet === wet) && (!fuel || el.dataset.fuel === fuel)
 
-  // 고른 것이 없으면 { }: 모두 보여준다
-  function filter({ wet, fuel }) {
-    buttons.forEach((b) => {
+  // 등급(wet, fuel)이나 종류(kind) 가운데 하나로 거른다. 고른 것이 없으면 등급이 있는 타이어를 모두 보여준다
+  function filter({ wet, fuel, kind }) {
+    cells.forEach((b) => {
       b.setAttribute('aria-pressed', Boolean(wet || fuel) && b.dataset.wet === wet && b.dataset.fuel === fuel)
       b.classList.toggle('is-out', !inside(b, { wet, fuel }) && b.classList.contains('matrix-cell'))
     })
-    items.forEach((item) => { item.hidden = !inside(item, { wet, fuel }) })
-    const name = [wet && `빗길 ${wet}등급`, fuel && `연비 ${fuel}등급`].filter(Boolean).join(', ') || '전체'
+    kinds.forEach((b) => b.setAttribute('aria-pressed', b.dataset.kind === (kind ?? '')))
+    items.forEach((item) => {
+      item.hidden = kind ? item.dataset.kind !== kind : 'extra' in item.dataset || !inside(item, { wet, fuel })
+    })
+    const name = KINDS[kind] ?? ([wet && `빗길 ${wet}등급`, fuel && `연비 ${fuel}등급`].filter(Boolean).join(', ') || '전체')
     now.textContent = `${name} ${items.filter((item) => !item.hidden).length}종`
     all.hidden = !wet && !fuel
   }
 
-  buttons.forEach((b) => b.addEventListener('click', () => {
+  cells.forEach((b) => b.addEventListener('click', () => {
     const { wet, fuel } = b.dataset
     filter(b.getAttribute('aria-pressed') === 'true' ? {} : { wet, fuel })
   }))
+  kinds.forEach((b) => b.addEventListener('click', () => filter({ kind: b.dataset.kind || undefined })))
   all.addEventListener('click', () => {
     filter({})
-    buttons[0].focus({ preventScroll: true })
+    cells[0].focus({ preventScroll: true })
   })
 </script>

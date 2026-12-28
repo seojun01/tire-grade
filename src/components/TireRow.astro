@@ -1,15 +1,16 @@
 ---
+import { KINDS } from '../lib/winter.js'
 import Codes from './Codes.astro'
 import Inquiry from './Inquiry.astro'
 import LabelBadge from './LabelBadge.astro'
 
-const { row, size } = Astro.props
+const { row, size, kind } = Astro.props // kind: 겨울용·올웨더면 'winter' | 'allweather'
 ---
 
-<li class="tire" data-wet={row.wet[1]} data-fuel={row.fuel[1]}>
+<li class="tire" data-wet={row.wet[1]} data-fuel={row.fuel[1]} data-kind={kind}>
   <details>
     <summary class="tire-summary">
-      <span class="tire-name">{row.name}<small class="tire-mentions">AI 언급 {row.mentions4w}회</small></span>
+      <span class="tire-name">{row.name}<small class="tire-mentions">AI 언급 {row.mentions4w}회{kind && <b> {KINDS[kind]}</b>}</small></span>
       <span class="grade-pair"><LabelBadge kind="wet" range={row.wet} /><LabelBadge kind="fuel" range={row.fuel} /></span>
       <svg class="tire-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
     </summary>

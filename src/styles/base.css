@@ -139,7 +139,14 @@ h1 { font-size: var(--text-3xl); line-height: var(--leading-tight); letter-spaci
   .matrix { margin-right: var(--space-2); margin-left: var(--space-2); padding: var(--space-2); gap: var(--space-1); }
 }
 
+/* 비교 목록의 종류 고르기 */
+.kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: var(--space-4) var(--screen-pad-x) 0; padding: 4px; border-radius: 14px; background: var(--tile-3); }
+.kinds button { min-height: 46px; border-radius: 11px; font-weight: var(--weight-bold); color: var(--text-light-muted); }
+.kinds [aria-pressed="true"] { background: var(--surface-light-raised); color: var(--text-light); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2); }
+
 /* 타이어 목록 */
+.tire-mentions b { color: var(--grade-wet); }
+.tire-ask { flex: none; font-size: var(--text-sm); color: var(--text-light-muted); }
 .list-now { display: flex; align-items: center; justify-content: space-between; min-height: var(--touch-min); margin: var(--space-3) var(--screen-pad-x) var(--space-1); font-weight: var(--weight-bold); }
 .list-all { min-height: var(--touch-min); font-weight: var(--weight-bold); color: var(--grade-wet); text-decoration: underline; text-underline-offset: 3px; }
 .list-note { margin: var(--space-3) var(--screen-pad-x) 0; color: var(--text-light-muted); }

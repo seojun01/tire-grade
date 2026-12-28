@@ -18,5 +18,7 @@ export function winterTires(list, tires, unmatched) {
 
 export const SIZE_SLOT = '[타이어 규격]' // 규격을 고르고 왔으면 화면에서 그 규격으로 바꾼다
 
-export const winterInquiry = (name) =>
-  `${SIZE_SLOT} ${name} 4짝 문의드립니다. 이 규격이 있나요? 옆면에 눈길 인증(3PMSF) 표시가 있나요? 최근 6개월 이내 DOT 재고와 공임·얼라인먼트 포함 총액도 부탁드립니다`
+export const KINDS = { winter: '겨울용', allweather: '올웨더' }
+
+export const winterInquiry = (name, size = SIZE_SLOT) =>
+  `${size} ${name} 4짝 문의드립니다. 이 규격이 있나요? 옆면에 눈길 인증(3PMSF) 표시가 있나요? 최근 6개월 이내 DOT 재고와 공임·얼라인먼트 포함 총액도 부탁드립니다`
