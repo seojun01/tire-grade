@@ -25,7 +25,7 @@ const wetGrades = [...new Set(labels.map((l) => l.wet))].sort()
   description={`${name}의 규격 ${sizeCount}개, 라벨 ${labels.length}개를 상품코드별로 봅니다. ${rangeText('빗길', wet)}, ${rangeText('연비', fuel)}.`}
   canonicalPath={`/tire/${slug}/`}
 >
-  <main>
+  <main class="two two-table">
     <div class="intro">
       <h1>{name}</h1>
       <p class="detail-ranges"><LabelBadge kind="wet" range={wet} look="full" /><LabelBadge kind="fuel" range={fuel} look="full" /><span>규격 {sizeCount}개</span></p>
@@ -37,7 +37,7 @@ const wetGrades = [...new Set(labels.map((l) => l.wet))].sort()
         </div>
       )}
     </div>
-    <section class="section">
+    <section class="lead section">
       <h2>규격·상품코드별 등급표</h2>
       <table class="grade-table">
         <thead><tr><th scope="col">규격·하중</th><th scope="col">상품코드</th><th scope="col">빗길</th><th scope="col">연비</th></tr></thead>

@@ -23,7 +23,7 @@ const groups = [
   description={`AI 답변에 나온 겨울용·올웨더 타이어 ${all.length}종을 언급이 많은 순서로 보고, 내 규격으로 장착점에 물어볼 문구를 복사합니다.`}
   canonicalPath="/winter/"
 >
-  <main data-slot={SIZE_SLOT}>
+  <main class="two winter" data-slot={SIZE_SLOT}>
     <div class="intro">
       <h1>겨울 타이어</h1>
       <p class="page-size" data-size hidden></p>
@@ -31,7 +31,7 @@ const groups = [
       <a class="intro-link" href="/">내 규격 고르기</a>
     </div>
     {groups.map(({ kind, title, note, rows }) => (
-      <section class="section" data-kind={kind}>
+      <section class:list={['section', { lead: kind === 'winter' }]} data-kind={kind}>
         <h2>{title} {rows.length}종</h2>
         <p class="section-note">{note}</p>
         <WinterList rows={rows.slice(0, TOP)} />
@@ -43,7 +43,7 @@ const groups = [
         )}
       </section>
     ))}
-    <section class="section">
+    <section class="section full">
       <p class="section-note">내 규격이 나오는지와 국내에서 파는지는 장착점에 물어보세요. 눈길 인증은 타이어 옆면의 산과 눈송이 그림(3PMSF)으로 확인합니다.</p>
     </section>
   </main>

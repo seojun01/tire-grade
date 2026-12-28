@@ -1,5 +1,5 @@
 /* 첫 화면 */
-.home-title { padding: 0 var(--screen-pad-x) var(--space-3); font-size: 25px; text-align: center; }
+.home-title { padding-bottom: var(--space-3); font-size: 25px; text-align: center; }
 
 /* 살피는 도구 카드 */
 .tools { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }

@@ -27,12 +27,12 @@ const checks = [
   description={`AI 답변에 이름이 나온 ${regionName} 타이어 장착점 ${stores.length}곳과 장착 전 DOT 확인 목록, 문의 문구입니다.`}
   canonicalPath={`/r/${region}/`}
 >
-  <main>
+  <main class="two">
     <div class="intro">
       <h1>{regionName} 장착점</h1>
       <a class="intro-link" href="/#regions">다른 지역 보기</a>
     </div>
-    <section class="section">
+    <section class="lead section">
       <h2>AI 답변에 나온 장착점 {stores.length}곳</h2>
       <p class="section-note">추천이나 순위가 아닙니다. 실제로 있는 곳인지 지도에서 확인하세요.</p>
       <ul class="shop-list">

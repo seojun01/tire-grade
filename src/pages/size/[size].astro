@@ -33,7 +33,7 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
   canonicalPath={`/size/${sizeSlug(size)}/`}
   size={size}
 >
-  <main>
+  <main class:list={table ? 'two compare-main' : 'reading'}>
     <div class:list={['intro', { 'intro-deep': table }]}>
       <a class="intro-link" href={`/#${sizeSlug(size)}`}>← 규격 바꾸기</a>
       <h1 class="size-title">{size}</h1>
@@ -77,6 +77,7 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
     const name = KINDS[kind] ?? ([wet && `빗길 ${wet}등급`, fuel && `연비 ${fuel}등급`].filter(Boolean).join(', ') || '전체')
     now.textContent = `${name} ${items.filter((item) => !item.hidden).length}종`
     all.hidden = !wet && !fuel
+    if (now.getBoundingClientRect().top < 0) now.scrollIntoView() // 목록 중간에서 눌러도 결과를 처음부터 본다
   }
 
   cells.forEach((b) => b.addEventListener('click', () => {

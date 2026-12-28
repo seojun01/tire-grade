@@ -5,7 +5,7 @@ const { rows } = Astro.props
 const count = (w, f) => rows.filter((r) => r.wet[1] === w && r.fuel[1] === f).length
 ---
 
-<div class="matrix" role="group" aria-label="빗길과 연비 등급별 타이어 수. 누르면 그 타이어만 봅니다">
+<div class="matrix lead" role="group" aria-label="빗길과 연비 등급별 타이어 수. 누르면 그 타이어만 봅니다">
   <span class="matrix-fuel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3.5 20h12M5 10h9M14 12h2a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V9l-3-3" /></svg> 연비 등급</span>
   <span class="matrix-wet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3.4 4.7-6.2 8.2-6.2 11.6a6.2 6.2 0 0 0 12.4 0C18.2 11.2 15.4 7.7 12 3Z" /></svg> 빗길</span>
   {GRADES.map((f) => <button type="button" class="matrix-head" data-fuel={f} aria-pressed="false" aria-label={`연비 ${f}등급 모두`}>{f}</button>)}

@@ -27,11 +27,11 @@ const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
   description={`${name}의 연식과 휠 인치별 타이어 규격을 제조사 취급설명서에서 옮겨 적고, 규격마다 빗길·연비 등급 비교로 이었습니다.`}
   canonicalPath={`/car/${slug}/`}
 >
-  <main>
+  <main class="two">
     <div class="intro">
       <h1>{name} 타이어 규격</h1>
     </div>
-    <section class="section">
+    <section class="lead section">
       <h2>차종</h2>
       <ul class="choices">
         {groupCars(cars).map((car) => <li><a class="choice" href={`/car/${car.slug}/`} aria-current={car.slug === slug ? 'page' : undefined}>{car.name}</a></li>)}

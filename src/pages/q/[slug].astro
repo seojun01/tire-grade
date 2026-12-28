@@ -29,11 +29,11 @@ const counts = [
   description={`"${text}" 질문의 AI 답변 ${answers}건 중 빗길 등급을 숫자로 말한 답변은 ${question.wetGrade}건입니다. 추천 타이어 ${named.length}종의 등급을 봅니다.`}
   canonicalPath={`/q/${slug}/`}
 >
-  <main>
+  <main class="two">
     <div class="intro">
       <h1>{text}</h1>
     </div>
-    <section class="section">
+    <section class="lead section">
       <h2>최근 4주 AI 답변 {answers}건</h2>
       <dl class="counts">
         {counts.map(([label, n]) => <div><dt>{label}</dt><dd>{n}건</dd></div>)}

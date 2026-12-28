@@ -11,6 +11,7 @@ const parts = [['width', '폭'], ['aspect', '편평비'], ['rim', '휠']]
 ---
 
 <section class="dial" id="dial" data-sizes={sizes.join(' ')} data-counts={sizes.map((s) => countsOf(s).join()).join(' ')} data-size={size} aria-label="타이어 규격 고르기">
+  <slot />
   <div class="tire-art">
     <svg viewBox="0 0 400 400" aria-hidden="true">
       <defs><path id="side-arc" d="M52 200a148 148 0 0 1 296 0" /></defs>

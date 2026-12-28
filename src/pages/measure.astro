@@ -9,8 +9,8 @@ import { genrankUrl } from '../site.js'
 
 // 폰 화면에 다 들어오는 물건만 쓴다. 실제 크기(mm)는 measure.css의 .size-stage에 있다
 const SHAPES = [
-  { shape: 'coin', name: '100원 동전', hint: '폰을 눕히고 원 위에 동전을 올리세요. 빨간 선이 동전 둘레에 딱 붙게 맞추세요.' },
-  { shape: 'card', name: '카드 세로', hint: '카드를 세워서 올리세요. 양옆의 빨간 선이 카드에 딱 붙게 맞추세요.' },
+  { shape: 'coin', name: '100원 동전', hint: '원 위에 100원 동전을 대고, 빨간 선이 동전 둘레에 딱 붙게 맞추세요.' },
+  { shape: 'card', name: '카드 세로', hint: '카드를 세워서 대고, 양옆의 빨간 선이 카드에 딱 붙게 맞추세요.' },
 ]
 const ticks = Array.from({ length: 31 }, (_, mm) => mm)
 ---
@@ -20,7 +20,7 @@ const ticks = Array.from({ length: 31 }, (_, mm) => mm)
   description="100원 동전으로 화면 크기를 맞춘 뒤 명함이나 이쑤시개로 타이어 홈 깊이를 세 번 잽니다."
   canonicalPath="/measure/"
 >
-  <main class="measure">
+  <main class="measure two">
     <div class="film" aria-hidden="true"></div>
     <div class="intro">
       <h1>{ogText('measure').title}</h1>
@@ -31,7 +31,7 @@ const ticks = Array.from({ length: 31 }, (_, mm) => mm)
       <p class="no-script">화면 자는 자바스크립트가 켜져 있어야 쓸 수 있습니다. 아래 100원 동전으로 확인하거나 홈 안쪽의 마모 한계선을 보세요. 홈 깊이가 1.6mm까지 닳으면 한계선이 타이어 표면과 같은 높이가 됩니다.</p>
     </noscript>
 
-    <div class="needs-js">
+    <div class="needs-js lead">
       <p class="notice" role="status" data-ref="notice"></p>
 
       <section class="calibrate" data-ref="calibrate" aria-labelledby="calibrate-title">

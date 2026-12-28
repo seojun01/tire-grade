@@ -1,0 +1,71 @@
+/* PC처럼 넓은 화면의 배치. 폰 배치 위에 덮어쓰므로 선택자 앞에 .page를 붙인다 */
+@media (min-width: 900px) {
+  :root { --tab-bar: 0px; --screen-pad-x: 32px; }
+
+  .page { position: relative; max-width: 1160px; }
+
+  /* 어두운 머리는 창 끝까지 칠한다 */
+  .page .top-bar:not(.top-bar-home), .page .intro { border-radius: 0; box-shadow: 0 0 0 100vmax var(--surface-dark); clip-path: inset(0 -100vmax); }
+  .page .top-bar { align-items: center; height: 68px; }
+  .page .intro { padding-bottom: var(--space-6); }
+  .page .intro-deep { padding-bottom: 44px; }
+  .page h1 { font-size: 38px; }
+  .page .size-title { font-size: 76px; }
+  .page .section h2 { font-size: var(--text-xl); }
+
+  /* 주요 기능은 맨 위 오른쪽으로 */
+  .page .tab-bar { --focus: var(--focus-dark); position: absolute; top: 0; right: calc(var(--screen-pad-x) - var(--space-3)); bottom: auto; left: auto; display: flex; gap: var(--space-1); height: 68px; align-items: center; margin: 0; padding: 0; border: 0; background: none; }
+  .page .tab-bar a { flex-direction: row; gap: 6px; height: var(--touch-min); padding: 0 var(--space-3); border-radius: var(--radius-md); font-size: var(--text-base); color: var(--text-dark-muted); }
+  .page .tab-bar a:hover { background: var(--surface-dark-raised); }
+  .page .tab-bar svg { width: 22px; height: 22px; }
+  .page .tab-bar [aria-current] { background: var(--surface-dark-raised); color: var(--text-dark); }
+  .page .top-bar-home + .tab-bar { --focus: var(--focus-light); }
+  .page .top-bar-home + .tab-bar a { color: var(--text-light-muted); }
+  .page .top-bar-home + .tab-bar a:hover { background: var(--tile-3); }
+  .page .top-bar-home + .tab-bar [aria-current] { background: var(--surface-light-raised); color: var(--grade-wet-light); }
+
+  /* 첫 화면: 왼쪽 타이어, 오른쪽 숫자판 */
+  .page .dial { display: grid; grid-template-columns: minmax(0, 1fr) 460px; grid-template-rows: 1fr repeat(6, auto) 1fr; column-gap: 56px; padding-top: var(--space-3); }
+  .page .dial > * { grid-column: 2; }
+  .page .dial > .home-title { align-self: end; padding-bottom: var(--space-4); font-size: 36px; }
+  .page .dial > .tire-art { grid-column: 1; grid-row: 1 / -1; align-self: center; height: auto; margin: 0; }
+  .page .tire-art svg { position: static; display: block; width: 100%; max-width: 560px; margin: 0 auto; }
+  .page .wheels { margin-top: 0; }
+
+  .page .home { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page .home > .dial, .page .home > .section:not(.half) { grid-column: 1 / -1; }
+  .page .tools { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .page .tool-wide:not([open]) { grid-column: auto; }
+  .page .tool-wide:not([open]) summary { flex-direction: column; align-items: stretch; height: 100%; padding: 0 0 var(--space-3); }
+  .page .tool-wide:not([open]) .tool-art { width: 100%; aspect-ratio: 160 / 96; }
+  .page .tool-wide:not([open]) summary > span { padding: 0 var(--space-3); }
+  .page .tool-wide:not([open]) .tire-chevron { display: none; }
+  .page .tool:hover { box-shadow: var(--shadow-card); }
+
+  /* 두 단: 첫 구역은 왼쪽, 나머지는 오른쪽에 차례로. 남는 높이는 마지막 줄이 가져간다 */
+  .page .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(8, auto) 1fr; }
+  .page .two > * { grid-column: 2; }
+  .page .two > .intro, .page .two > .full { grid-column: 1 / -1; }
+  .page .two > .intro { grid-row: 1; }
+  .page .two > .lead { grid-column: 1; grid-row: 2 / -1; }
+  .page .two > .section { padding-left: var(--space-4); }
+  .page .two > .lead.section { padding-right: var(--space-4); padding-left: var(--screen-pad-x); }
+  .page .two-table { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+
+  /* 규격 비교: 등급표가 목록 옆에 따라온다 */
+  .page .compare-main { grid-template-columns: 460px minmax(0, 1fr); }
+  .page .compare-main > :not(.intro):not(.matrix) { margin-left: 0; }
+  .page .compare-main > .matrix { position: sticky; top: var(--space-5); align-self: start; }
+  .page .compare-main .matrix-cell { min-height: 64px; }
+
+  /* 겨울 타이어: 겨울용과 올웨더를 나란히 */
+  .page .winter > .lead { grid-row: 2; }
+  .page .winter > .full { padding-left: var(--screen-pad-x); }
+
+  .page .measure { clip-path: inset(0 -100vmax); }
+  .page .measure > .film { grid-column: 1; grid-row: 1; }
+  .page .measure > .coin { margin-left: var(--space-4); }
+  .page .measure > .rain { padding-left: var(--space-4); }
+
+  .page .reading .section { max-width: 800px; }
+}

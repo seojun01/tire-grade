@@ -33,9 +33,8 @@ const { title } = ogText('home', hero)
   canonicalPath="/"
   home
 >
-  <main>
-    <h1 class="home-title">타이어 옆면 숫자를 맞추세요</h1>
-    <Dial tires={tires} sizes={sizes} size={size} />
+  <main class="home">
+    <Dial tires={tires} sizes={sizes} size={size}><h1 class="home-title">타이어 옆면 숫자를 맞추세요</h1></Dial>
     <section class="section">
       <h2>내 타이어 살피기</h2>
       <div class="tools">
@@ -62,7 +61,7 @@ const { title } = ogText('home', hero)
         <details class="tool tool-wide" id="regions">
           <summary>
             <svg class="tool-art" viewBox="0 0 96 96" aria-hidden="true">
-              <path class="tool-road" d="M-4 70 44 54l14 46M44 54 34-4M44 54l56-20" />
+              <path class="tool-road" d="M-64 90 44 54l14 46M44 54 34-4M44 54 156 14" />
               <path class="tool-pin" d="M50 66S30 48 30 33a20 20 0 0 1 40 0c0 15-20 33-20 33z" />
               <path class="tool-hole" d="M50 33h.01" />
             </svg>
@@ -73,14 +72,14 @@ const { title } = ogText('home', hero)
         </details>
       </div>
     </section>
-    <section class="section">
+    <section class="section half">
       <h2>차종으로 찾기</h2>
       <ul class="choices">
         {groupCars(cars).map(({ slug, name }) => <li><a class="choice" href={`/car/${slug}/`}>{name}</a></li>)}
       </ul>
     </section>
     {hero && (
-      <section class="section split">
+      <section class="section split half">
         <h2>{title}</h2>
         <a class="fork-root" href={`/tire/${hero.tire.slug}/`}><span>{hero.tire.name}</span> <span class="fork-size">{size}</span></a>
         <ul class="fork">

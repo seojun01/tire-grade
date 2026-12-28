@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css'
 import '../styles/base.css'
+import '../styles/wide.css'
 import TabBar from '../components/TabBar.astro'
 import { SITE_NAME } from '../site.js'
 
@@ -52,8 +53,8 @@ const fonts = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@40
           {SITE_NAME}
         </a>
       </header>
+      <TabBar path={canonicalPath} size={size} />
       <slot />
     </div>
-    <TabBar path={canonicalPath} size={size} />
   </body>
 </html>
