@@ -3,6 +3,9 @@
 
 .tire-art { position: relative; height: 286px; margin: 0 calc(-1 * var(--screen-pad-x)); overflow: hidden; }
 .tire-art svg { position: absolute; top: 4px; left: 50%; width: 430px; margin-left: -215px; }
+/* 옆으로 밀면 타이어가 돌고, 위아래로 밀면 화면이 스크롤된다 */
+.tire-art svg { border-radius: 50%; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.tire-art svg:active { cursor: grabbing; }
 .tire-rotor { transform-origin: 200px 200px; transition: transform 600ms var(--ease-standard); }
 
 .art-rubber { fill: var(--art-rubber); }
