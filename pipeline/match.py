@@ -111,7 +111,7 @@ ko2 :: 미쉐린 :: ALLTERRAINTAKO2
 
 WINTER = r'윈터|winter|알핀|alpin|x-?ice|x-아이스|아이스|스노|snow|hakka|blizzak|블리작|viking|바이킹|윈가드|winguard|아이셉트|i\*?cept|소토제로|크로스 ?클라이밋|crossclimate|cc3|포시즌|4시즌|4seasons|all season 4 *$|올시즌콘택트|콘티시즌|웨더|weather|4s|vector|flexclimate|플렉스클라이밋|sf[23]|dm-v2|iz2a|all season sf|nokian'
 # 모델이 아닌 이름(제조사·시리즈·매장)
-SERIES = r'시리즈|계열|^(한국타이어|금호타이어|넥센타이어|금호|콘티넨탈|미쉐린 타이어|pirelli|브리지스톤|costco|t-station|타이어픽|타이어프로|공임나라|코스트코 타이어 센터|렌트리|마이클|마일클|primacy|k-silent|하빌리드|프로콘택트|n프리즈|사일런\(sailun\)|아이온\(ion\)|한국타이어 아이온|한국타이어 라우펜 \(laufenn\)|금호타이어 ennov \(이노뷔\)|이노뷔 .*|마제스티 ev|한국타이어 모하비.*|한국 벤투스 s1|콘티넨탈 스포츠 콘택트|요코하마 지오랜더|미쉐린 타이어)$'
+SERIES = r'시리즈|계열|^(한국타이어|금호타이어|넥센타이어|금호|콘티넨탈|미쉐린 타이어|pirelli|브리지스톤|costco|t-station|타이어픽|타이어프로|공임나라|코스트코 타이어 센터|렌트리|마이클|마일클|primacy|k-silent|하빌리드|프로콘택트|n프리즈|사일런\(sailun\)|아이온\(ion\)|한국타이어 아이온|한국타이어 라우펜 \(laufenn\)|금호타이어 ennov \(이노뷔\)|이노뷔 .*|마제스티 ev|한국타이어 모하비.*|한국 벤투스 s1|콘티넨탈 스포츠 콘택트|요코하마 지오랜더)$'
 
 SPEC = re.compile(r'(\d{3})\s*/\s*(\d{2,3})\s*Z?R?F?\s*[RF]?\s*(?:(?:MO1|MO|N0|K1)\s*)?'  # MO1·N0·K1: 완성차 전용 표시
                   r'(\d{2}(?:\.5)?)(?:\s*(?:C|XL|LT)(?![A-Z]))*'

@@ -278,6 +278,7 @@ a.button-copy { display: flex; align-items: center; justify-content: center; tex
 .site-nav summary { text-decoration: underline; cursor: pointer; }
 .site-nav summary::-webkit-details-marker { display: none; }
 .site-nav details[open] { flex-basis: 100%; }
+.site-nav li a { min-width: var(--touch-min); }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
 
 /* 출처 */

@@ -40,6 +40,7 @@ test('세 값이 1.0mm 이상 벌어지면 여유나 주의 대신 다시 재게
   }
   assert.match(judge([5, 1, 5]).text, /가장 낮은 값 1\.0mm는 교체 구간/)
   assert.match(judge([5, 2, 5]).text, /가장 낮은 값 2\.0mm는 확인 필요 구간/)
+  assert.match(judge([5, 2.3, 5]).text, /가장 낮은 값 2\.3mm는 주의 구간/)
   assert.doesNotMatch(judge([6, 5, 7]).text, /가장 낮은 값/)
 })
 

@@ -128,3 +128,9 @@ test('사이트맵에 모든 페이지가 있다', () => {
   const urls = [...readFileSync(`${dist}sitemap-0.xml`, 'utf8').matchAll(/<loc>([^<]+)/g)].map(([, url]) => localPath(url).normalize())
   assert.deepEqual(urls.sort(), pages.map((p) => p.path).sort())
 })
+
+test('robots.txt가 모두 허용하고 대표 주소와 같은 도메인의 사이트맵을 알려준다', () => {
+  const canonical = pick(pages.find((p) => p.path === '/').html, /<link rel="canonical" href="([^"]+)"/)
+  assert.equal(readFileSync(`${dist}robots.txt`, 'utf8'), `User-agent: *\nAllow: /\n\nSitemap: ${canonical}sitemap-index.xml\n`)
+  assert.ok(existsSync(`${dist}sitemap-index.xml`))
+})

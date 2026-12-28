@@ -30,7 +30,7 @@ export function judge(trials) {
   const found = verdict(mm)
   if (spread < SPREAD_LIMIT || found.zone === 'replace') return { ...found, mm }
   const low = verdict(lowest)
-  const warning = ['replace', 'check'].includes(low.zone)
+  const warning = low.zone !== 'ok'
     ? ` 가장 낮은 값 ${lowest.toFixed(1)}mm는 ${low.label} 구간입니다. 그 자리부터 재세요.` : ''
   return {
     zone: 'again',

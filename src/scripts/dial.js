@@ -145,6 +145,7 @@ export function mountDial(root) {
   function choose(newPart) {
     cancelAnimationFrame(frame)
     drag = undefined
+    announce = false
     settled = size
     part = newPart
     next = undefined

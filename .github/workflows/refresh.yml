@@ -27,8 +27,8 @@ jobs:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: python3 pipeline/build.py --fetch
-      - name: 새 데이터로 사이트 빌드 확인
-        run: npm ci && npm run build
+      - name: 새 데이터로 사이트 빌드와 테스트
+        run: npm ci && npm run build && node --test
       - name: 바뀐 데이터만 커밋
         run: |
           git add src/data
