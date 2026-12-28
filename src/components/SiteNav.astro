@@ -1,0 +1,15 @@
+---
+import shops from '../data/shops.json'
+
+const { home } = Astro.props
+---
+
+<nav class="site-nav" aria-label="다른 페이지">
+  {home ? (
+    <details>
+      <summary>지역별 장착점</summary>
+      <ul>{shops.map((s) => <li><a href={`/r/${s.region}/`}>{s.regionName}</a></li>)}</ul>
+    </details>
+  ) : <a href="/">다른 규격 찾기</a>}
+  <a href="/about/">측정 기준과 한계</a>
+</nav>

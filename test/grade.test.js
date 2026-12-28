@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { compareSize, groupRows, headline, inquiry, parseSize, rangeText, sizeSlug, sortRows } from '../src/lib/grade.js'
+import { compareSize, groupRows, headline, inquiry, NO_CODE, parseSize, productCodes, rangeText, sizeSlug, sortRows } from '../src/lib/grade.js'
 import { genrankUrl } from '../src/site.js'
 
 const tires = JSON.parse(readFileSync(new URL('./fixtures/tires.json', import.meta.url)))
@@ -70,4 +70,17 @@ test('문의 문구를 만든다', () => {
 test('확인 안 된 GenRank 주소는 질문 페이지로 잇는다', () => {
   assert.equal(genrankUrl('question', 'tires-winter-driving-ko'), 'https://www.genrank.com/ko-kr/q/tires-winter-driving-ko')
   assert.equal(genrankUrl('tire', '넥센타이어-로디안-gtx'), 'https://www.genrank.com/ko-kr/q/car-tires-ko')
+})
+
+test('쉼표로 이어진 상품코드를 나누고, 없으면 없다고 쓴다', () => {
+  assert.deepEqual(productCodes({ code: '19192, 17570,16581 ,' }), ['19192', '17570', '16581'])
+  assert.deepEqual(productCodes({ code: ' ' }), [NO_CODE])
+  assert.equal(NO_CODE, '상품코드 표기 없음')
+})
+
+test('toSorted가 없는 브라우저에서도 정렬한다', (t) => {
+  const { toSorted } = Array.prototype
+  t.after(() => { Array.prototype.toSorted = toSorted })
+  delete Array.prototype.toSorted
+  assert.deepEqual(names(sortRows([row('A', 2, 1), row('B', 1, 1)], 'wet')), ['B', 'A'])
 })

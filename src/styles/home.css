@@ -17,6 +17,8 @@
   font-weight: var(--weight-bold);
 }
 
+.fork-root a { display: flex; align-items: center; min-height: var(--touch-min); margin: calc(-1 * var(--space-2)) 0; text-underline-offset: 3px; }
+
 .fork-size { font-family: var(--font-num); font-size: var(--text-lg); color: var(--grade-wet-dark); white-space: nowrap; }
 
 .fork { animation: fork-draw var(--motion-reveal) var(--ease-standard) both; }

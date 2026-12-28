@@ -1,14 +1,14 @@
 ---
+import SiteNav from '../../components/SiteNav.astro'
 import Source from '../../components/Source.astro'
 import TireRow from '../../components/TireRow.astro'
 import tires from '../../data/tires.json'
 import Base from '../../layouts/Base.astro'
-import { compareSize, groupRows, headline, sizeSlug } from '../../lib/grade.js'
+import { compareSize, groupRows, headline, sizeSlug, sizesOf } from '../../lib/grade.js'
 import { genrankUrl } from '../../site.js'
 
 export function getStaticPaths() {
-  const sizes = new Set(tires.flatMap((t) => t.labels.map((l) => l.size)))
-  return [...sizes].map((size) => ({ params: { size: sizeSlug(size) }, props: { size } }))
+  return sizesOf(tires).map((size) => ({ params: { size: sizeSlug(size) }, props: { size } }))
 }
 
 const { size } = Astro.props
@@ -33,13 +33,14 @@ const groups = groupRows(rows, 'wet')
       <div class="dist-bar" aria-hidden="true">
         {groups.map((g) => <span class="dist-part" data-grade={g.grade} style={`flex-grow:${g.rows.length}`} hidden={!g.rows.length} />)}
       </div>
+      <p class="dist-basis">빗길 등급 기준</p>
       <ul class="dist-legend">
         {groups.map((g) => <li>{g.grade}등급 <strong class="dist-count">{g.rows.length}</strong></li>)}
       </ul>
       <div class="tabs needs-js" role="group" aria-label="정렬 기준 선택">
-        <button type="button" data-mode="wet" aria-pressed="true">빗길 안전</button>
-        <button type="button" data-mode="fuel" aria-pressed="false">연비</button>
-        <button type="button" data-mode="balance" aria-pressed="false">균형</button>
+        <button type="button" data-mode="wet" data-basis="빗길 등급 기준" aria-pressed="true">빗길 안전</button>
+        <button type="button" data-mode="fuel" data-basis="연비 등급 기준" aria-pressed="false">연비</button>
+        <button type="button" data-mode="balance" data-basis="빗길·연비 중 나쁜 등급 기준" aria-pressed="false">균형</button>
       </div>
     </div>
     {groups.map((g) => (
@@ -49,7 +50,7 @@ const groups = groupRows(rows, 'wet')
       </section>
     ))}
   </main>
-  <footer><Source href={genrankUrl('category')} /></footer>
+  <footer><SiteNav /><Source href={genrankUrl('category')} /></footer>
 </Base>
 
 <script>
@@ -68,6 +69,7 @@ const groups = groupRows(rows, 'wet')
 
   tabs.forEach((tab) => tab.addEventListener('click', () => {
     tabs.forEach((t) => t.setAttribute('aria-pressed', t === tab))
+    document.querySelector('.dist-basis').textContent = tab.dataset.basis
     groupRows(rows, tab.dataset.mode).forEach((group, i) => {
       const count = group.rows.length
       sections[i].hidden = parts[i].hidden = !count

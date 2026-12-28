@@ -24,10 +24,6 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-@media (scripting: none) {
-  .needs-js { display: none !important; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -41,7 +37,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   --grade-low: var(--grade-low-dark);
 }
 
-.group, footer {
+.group, .section, footer {
   --focus: var(--focus-light);
   --grade-wet: var(--grade-wet-light);
   --grade-fuel: var(--grade-fuel-light);
@@ -132,6 +128,8 @@ h1 {
   font-size: var(--text-xs);
   color: var(--text-dark-muted);
 }
+
+.dist-basis { font-size: var(--text-xs); color: var(--text-dark-muted); }
 
 .dist-legend strong { font-family: var(--font-num); color: var(--text-dark); }
 
@@ -271,6 +269,16 @@ a.button-copy { display: flex; align-items: center; justify-content: center; tex
 .inquiry-status { color: var(--grade-fuel-dark); }
 .inquiry-status:not(:empty) { margin-top: var(--space-2); }
 .button-copy[data-copied="false"] ~ .inquiry-status { color: var(--grade-mid-dark); }
+
+.sheet-link { display: inline-flex; align-items: center; min-height: var(--touch-min); text-underline-offset: 3px; }
+
+/* 하단 이동 */
+.site-nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); padding: var(--space-3) var(--screen-pad-x) 0; border-top: 1px solid var(--border-light); }
+.site-nav a, .site-nav summary { display: inline-flex; align-items: center; min-height: var(--touch-min); text-underline-offset: 3px; }
+.site-nav summary { text-decoration: underline; cursor: pointer; }
+.site-nav summary::-webkit-details-marker { display: none; }
+.site-nav details[open] { flex-basis: 100%; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
 
 /* 출처 */
 .source {

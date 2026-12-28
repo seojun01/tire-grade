@@ -1,0 +1,76 @@
+---
+import '../../styles/detail.css'
+import Codes from '../../components/Codes.astro'
+import LabelBadge from '../../components/LabelBadge.astro'
+import SiteNav from '../../components/SiteNav.astro'
+import Source from '../../components/Source.astro'
+import questions from '../../data/questions.json'
+import tires from '../../data/tires.json'
+import Base from '../../layouts/Base.astro'
+import { fuelRange, rangeText, sizeSlug, sizesOf, wetRange } from '../../lib/grade.js'
+import { genrankUrl } from '../../site.js'
+
+export function getStaticPaths() {
+  return tires.map((tire) => ({ params: { slug: tire.slug }, props: { tire } }))
+}
+
+const { tire: { slug, name, labels, questions: asked } } = Astro.props
+const sizeCount = sizesOf([{ labels }]).length
+const [wet, fuel] = [wetRange(labels), fuelRange(labels)]
+const wetGrades = [...new Set(labels.map((l) => l.wet))].sort()
+---
+
+<Base
+  title={`${name} 규격별 빗길·연비 등급`}
+  description={`${name}의 규격 ${sizeCount}개, 라벨 ${labels.length}개를 상품코드별로 봅니다. ${rangeText('빗길', wet)}, ${rangeText('연비', fuel)}.`}
+  canonicalPath={`/tire/${slug}/`}
+>
+  <main>
+    <div class="intro">
+      <p class="page-bar"><span>타이어 상세</span><span class="page-size">규격 {sizeCount}개</span></p>
+      <h1>{name}</h1>
+      <p class="detail-ranges"><LabelBadge kind="wet" range={wet} /><LabelBadge kind="fuel" range={fuel} /><span>라벨 {labels.length}개</span></p>
+      <a class="intro-link" href="#questions">이 타이어를 추천한 질문 {asked.length}개</a>
+      {wetGrades.length > 1 && (
+        <div class="filter needs-js" role="group" aria-label="빗길 등급 필터">
+          <button type="button" data-filter="" aria-pressed="true">전체 {labels.length}</button>
+          {wetGrades.map((g) => <button type="button" data-filter={g} aria-pressed="false">빗길 {g}등급</button>)}
+        </div>
+      )}
+    </div>
+    <section class="section">
+      <h2>규격·상품코드별 등급표</h2>
+      <table class="grade-table">
+        <thead><tr><th scope="col">규격·하중</th><th scope="col">상품코드</th><th scope="col">빗길</th><th scope="col">연비</th></tr></thead>
+        <tbody>
+          {labels.map((label) => (
+            <tr data-wet={label.wet}>
+              <td><a class="size-link" href={`/size/${sizeSlug(label.size)}/`}>{label.size}</a> <span class="label-spec">{label.load}{label.speed}</span></td>
+              <td><span class="label-codes"><Codes labels={[label]} /></span></td>
+              <td><LabelBadge kind="wet" range={[label.wet, label.wet]} short /></td>
+              <td><LabelBadge kind="fuel" range={[label.fuel, label.fuel]} short /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <Source href={genrankUrl('tire', slug)} />
+    </section>
+    <section class="section" id="questions">
+      <h2>이 타이어를 추천한 질문</h2>
+      <ul class="link-list">
+        {questions.filter((q) => asked.includes(q.slug)).map((q) => <li><a href={`/q/${q.slug}/`}>{q.text}</a></li>)}
+      </ul>
+    </section>
+  </main>
+  <footer><SiteNav /><Source href={genrankUrl('tire', slug)} /></footer>
+</Base>
+
+<script>
+  const chips = document.querySelectorAll('[data-filter]')
+  const rows = document.querySelectorAll('tr[data-wet]')
+
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', c === chip))
+    rows.forEach((row) => { row.hidden = chip.dataset.filter && row.dataset.wet !== chip.dataset.filter })
+  }))
+</script>

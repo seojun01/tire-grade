@@ -1,0 +1,61 @@
+// 공유 그림의 글과 모습. 색과 크기는 여기서만 바꾼다.
+import { readFileSync } from 'node:fs'
+import { Resvg } from '@resvg/resvg-js'
+import satori from 'satori'
+import { pickHero } from '../scripts/dial.js'
+import { SITE_NAME } from '../site.js'
+import { headline, rangeText, sizesOf, wetRange } from './grade.js'
+
+const WIDTH = 1200
+const HEIGHT = 630
+const COLORS = { background: '#141618', line: '#323840', text: '#f2f4f6', muted: '#a7b0b9', accent: '#66c2ff' }
+
+const splitText = (labels) => `빗길 등급이 ${['둘', '셋', '넷'][new Set(labels.map((l) => l.wet)).size - 2]}입니다`
+
+const TEXT = {
+  home: (hero) => hero
+    ? { title: `이름도 크기도 같은 타이어인데, ${splitText(hero.labels)}`, sub: `${hero.tire.name} ${hero.size}` }
+    : { title: 'AI가 추천한 타이어를 내 규격으로 비교합니다', sub: '한국에너지공단 빗길·연비 등급' },
+  size: ({ size, rows }) => ({ title: headline(size, rows), sub: '한국에너지공단 빗길·연비 등급 비교' }),
+  tire: (tire) => {
+    const hero = pickHero([tire])
+    return {
+      title: hero ? `${tire.name} ${hero.size}, ${splitText(hero.labels)}` : `${tire.name}, ${rangeText('빗길', wetRange(tire.labels))}`,
+      sub: `규격 ${sizesOf([tire]).length}개의 빗길·연비 등급`,
+    }
+  },
+  q: ({ text, answers, wetGrade }) => ({ title: text, sub: `AI 답변 ${answers}건 중 빗길 등급을 말한 답변 ${wetGrade}건` }),
+  r: ({ regionName, shops }) => ({ title: `${regionName} 타이어 장착점 ${shops.length}곳`, sub: 'AI 답변에 이름이 나온 장착점' }),
+  about: ({ families, splitFamilies }) => ({
+    title: `타이어 ${families}종 중 ${splitFamilies}종은 같은 규격에서도 빗길 등급이 갈립니다`,
+    sub: '측정 기준과 한계',
+  }),
+}
+
+export const ogText = (kind, item) => TEXT[kind](item)
+
+const box = (style, children) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } })
+const ring = (size, width, color, children) =>
+  box({ width: size, height: size, alignItems: 'center', justifyContent: 'center', borderRadius: size, border: `${width}px solid ${color}` }, children)
+
+let fonts
+
+export async function ogImage(kind, item) {
+  fonts ??= [{ name: 'Gowun Batang', data: readFileSync('src/assets/fonts/GowunBatang-Bold.woff'), weight: 700 }]
+  const { title, sub } = ogText(kind, item)
+  const size = title.length > 44 ? 54 : title.length > 36 ? 60 : 72
+  const svg = await satori(
+    box({ width: '100%', height: '100%', boxSizing: 'border-box', flexDirection: 'column', justifyContent: 'space-between', padding: 72, background: COLORS.background, color: COLORS.text, wordBreak: 'keep-all' }, [
+      box({ alignItems: 'center', gap: 20, fontSize: 34 }, [ring(48, 5, COLORS.text, ring(22, 5, COLORS.accent)), SITE_NAME]),
+      box({ flexDirection: 'column', gap: 24 }, [
+        // 낱말마다 나눠 235/65R17 같은 규격이 줄 끝에서 끊기지 않게 한다
+        box({ flexWrap: 'wrap', columnGap: size * 0.28, fontSize: size, lineHeight: 1.35 }, title.split(' ').map((word) => box({}, word))),
+        box({ fontSize: 38, color: COLORS.accent }, sub),
+      ]),
+      box({ paddingTop: 28, borderTop: `2px solid ${COLORS.line}`, fontSize: 30, color: COLORS.muted },
+        `출처: GenRank.com${kind === 'r' ? '' : ', 한국에너지공단'}`),
+    ]),
+    { width: WIDTH, height: HEIGHT, fonts },
+  )
+  return new Resvg(svg, { font: { loadSystemFonts: false } }).render().asPng()
+}

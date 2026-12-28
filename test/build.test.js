@@ -1,0 +1,75 @@
+// dist/를 읽는다. 먼저 npm run build를 돌린다.
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import test from 'node:test'
+import { sizeSlug } from '../src/lib/grade.js'
+
+const dist = new URL('../dist/', import.meta.url).pathname
+assert.ok(existsSync(dist), 'dist/가 없습니다. 먼저 npm run build를 돌리세요')
+
+const data = (name) => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)))
+const [meta, questions, shops, tires] = ['meta', 'questions', 'shops', 'tires'].map(data)
+const sizes = [...new Set(tires.flatMap((t) => t.labels.map((l) => l.size)))]
+
+const pages = readdirSync(dist, { recursive: true })
+  .filter((file) => file.endsWith('.html') && file !== '404.html')
+  .map((file) => ({ path: `/${file.replace(/index\.html$/, '')}`.normalize(), html: readFileSync(dist + file, 'utf8') }))
+const pick = (html, pattern) => html.match(pattern)?.[1]
+const localPath = (url) => decodeURIComponent(new URL(url, 'http://localhost').pathname)
+
+test('데이터에 있는 만큼 페이지가 있다', () => {
+  const expected = [
+    '/', '/about/',
+    ...sizes.map((s) => `/size/${sizeSlug(s)}/`),
+    ...tires.map((t) => `/tire/${t.slug}/`),
+    ...questions.map((q) => `/q/${q.slug}/`),
+    ...shops.map((s) => `/r/${s.region}/`),
+  ]
+  for (const list of [sizes, tires, questions, shops]) assert.ok(list.length > 0)
+  assert.deepEqual(pages.map((p) => p.path).sort(), expected.map((p) => p.normalize()).sort())
+})
+
+test('제목과 설명이 모두 있고 서로 다르다', () => {
+  for (const pattern of [/<title>([^<]+)<\/title>/, /<meta name="description" content="([^"]+)"/]) {
+    const values = pages.map((p) => pick(p.html, pattern))
+    assert.ok(values.every(Boolean))
+    assert.equal(new Set(values).size, pages.length)
+  }
+})
+
+test('공유 그림이 1200x630 PNG로 있다', () => {
+  for (const { path, html } of pages) {
+    const url = pick(html, /<meta property="og:image" content="(https?:\/\/[^"]+)"/)
+    assert.ok(url, path)
+    const png = readFileSync(dist + localPath(url).slice(1))
+    assert.equal(png.toString('latin1', 1, 4), 'PNG', path)
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], path)
+  }
+})
+
+test('출처와 측정 주가 있고 검색을 막지 않는다', () => {
+  const regionWeeks = new Map(shops.map((s) => [`/r/${s.region}/`, s.weekStart]))
+  for (const { path, html } of pages) {
+    assert.ok(html.includes('출처: GenRank.com'), path)
+    assert.ok(html.includes(`>${regionWeeks.get(path) ?? meta.weekStart}</time> 주 측정`), path)
+    assert.ok(!html.includes('noindex'), path)
+  }
+  assert.match(readFileSync(`${dist}404.html`, 'utf8'), /noindex/)
+})
+
+test('쓰지 않기로 한 말이 없다', () => {
+  for (const { path, html } of pages) assert.doesNotMatch(html, /미출시|생산 안 됨|제동거리/, path)
+})
+
+test('사이트 안 링크가 모두 열린다', () => {
+  const missing = pages.flatMap(({ path, html }) => [...html.matchAll(/href="(\/[^"#]*)/g)]
+    .map(([, href]) => localPath(href))
+    .filter((to) => !existsSync(dist + to.slice(1) + (to.endsWith('/') ? 'index.html' : '')))
+    .map((to) => `${path} -> ${to}`))
+  assert.deepEqual(missing, [])
+})
+
+test('사이트맵에 모든 페이지가 있다', () => {
+  const urls = [...readFileSync(`${dist}sitemap-0.xml`, 'utf8').matchAll(/<loc>([^<]+)/g)].map(([, url]) => localPath(url).normalize())
+  assert.deepEqual(urls.sort(), pages.map((p) => p.path).sort())
+})

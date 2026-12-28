@@ -7,13 +7,25 @@ export function parseSize(text) {
 
 export const sizeSlug = (size) => size.replace(/[/R]/g, '-')
 
+export const sizesOf = (tires) => [...new Set(tires.flatMap((t) => t.labels.map((l) => l.size)))]
+
+export const NO_CODE = '상품코드 표기 없음'
+
+// 공단 자료는 상품코드를 쉼표로 잇고 띄어쓰기가 고르지 않다
+export function productCodes({ code }) {
+  const codes = code.split(',').map((c) => c.trim()).filter(Boolean)
+  return codes.length ? codes : [NO_CODE]
+}
+
 const range = (grades) => [Math.min(...grades), Math.max(...grades)]
+export const wetRange = (labels) => range(labels.map((l) => l.wet))
+export const fuelRange = (labels) => range(labels.map((l) => l.fuel))
 
 export function compareSize(tires, size) {
   return tires.flatMap(({ slug, name, mentions4w, newThisWeek, labels: all }) => {
     const labels = all.filter((l) => l.size === size)
     if (!labels.length) return []
-    return [{ slug, name, mentions4w, newThisWeek, wet: range(labels.map((l) => l.wet)), fuel: range(labels.map((l) => l.fuel)), labels }]
+    return [{ slug, name, mentions4w, newThisWeek, wet: wetRange(labels), fuel: fuelRange(labels), labels }]
   })
 }
 
@@ -25,7 +37,8 @@ const SORT_KEYS = {
 
 export function sortRows(rows, mode) {
   const keys = SORT_KEYS[mode]
-  return rows.toSorted((a, b) => {
+  // toSorted는 iOS 16 미만에 없다
+  return [...rows].sort((a, b) => {
     const [a1, a2] = keys(a)
     const [b1, b2] = keys(b)
     return a1 - b1 || a2 - b2 || b.mentions4w - a.mentions4w

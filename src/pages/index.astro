@@ -1,15 +1,18 @@
 ---
 import '../styles/home.css'
+import Codes from '../components/Codes.astro'
 import Dial from '../components/Dial.astro'
 import LabelBadge from '../components/LabelBadge.astro'
+import SiteNav from '../components/SiteNav.astro'
 import Source from '../components/Source.astro'
 import tires from '../data/tires.json'
 import Base from '../layouts/Base.astro'
-import { compareSize, groupRows, headline } from '../lib/grade.js'
+import { compareSize, groupRows, headline, sizesOf } from '../lib/grade.js'
+import { ogText } from '../lib/og.js'
 import { pickHero } from '../scripts/dial.js'
 import { SITE_NAME, genrankUrl } from '../site.js'
 
-const sizes = [...new Set(tires.flatMap((t) => t.labels.map((l) => l.size)))]
+const sizes = sizesOf(tires)
 const hero = pickHero(tires)
 
 // 갈라진 타이어가 없는 주에는 추천 타이어가 가장 많은 규격의 일반 비교를 보여준다
@@ -17,20 +20,16 @@ const count = (size) => compareSize(tires, size).length
 const size = hero?.size ?? sizes.reduce((best, s) => (count(s) > count(best) ? s : best))
 const rows = compareSize(tires, size)
 
-const codes = (label) => label.code.split(',').map((c) => c.trim())
 const branches = Object.values(Object.groupBy(hero?.labels ?? [], (l) => `${l.wet}${l.fuel}`)).map((labels) => ({
   wet: labels[0].wet,
   fuel: labels[0].fuel,
   specs: Object.entries(Object.groupBy(labels, (l) => l.load + l.speed)).map(([spec, same]) => ({
     spec,
-    codes: [...new Set(same.flatMap(codes))],
+    labels: same,
   })),
 })).sort((a, b) => a.wet - b.wet || a.fuel - b.fuel)
 
-const wetCount = new Set(branches.map((b) => b.wet)).size
-const title = hero
-  ? `이름도 크기도 같은 타이어인데, 빗길 등급이 ${{ 2: '둘', 3: '셋', 4: '넷' }[wetCount]}입니다`
-  : headline(size, rows)
+const title = hero ? ogText('home', hero).title : headline(size, rows)
 ---
 
 <Base
@@ -48,7 +47,7 @@ const title = hero
         <span class="page-size" data-dial-size>{size}</span>
       </p>
       <h1 class="home-title">{title}</h1>
-      <p class="fork-root"><span>{hero ? hero.tire.name : 'AI 추천 타이어'}</span> <span class="fork-size">{size}</span></p>
+      <p class="fork-root">{hero ? <a href={`/tire/${hero.tire.slug}/`}>{hero.tire.name}</a> : <span>AI 추천 타이어</span>} <span class="fork-size">{size}</span></p>
       <ul class="fork">
         {branches.map(({ wet, fuel, specs }) => (
           <li class="fork-branch">
@@ -56,10 +55,10 @@ const title = hero
             <div class="fork-card">
               <span class="fork-grades"><LabelBadge kind="wet" range={[wet, wet]} /><LabelBadge kind="fuel" range={[fuel, fuel]} /></span>
               <span class="fork-labels">
-                {specs.map(({ spec, codes }) => (
+                {specs.map(({ spec, labels }) => (
                   <span class="label-codes">
                     <span class="label-spec">{spec}</span>
-                    {codes.map((code) => code ? <span class="code">{code}</span> : <span class="code-missing">상품코드 표기 없음</span>)}
+                    <Codes labels={labels} />
                   </span>
                 ))}
               </span>
@@ -79,5 +78,5 @@ const title = hero
     </div>
     <Dial sizes={sizes} size={size} />
   </main>
-  <footer><Source href={genrankUrl('category')} /></footer>
+  <footer><SiteNav home /><Source href={genrankUrl('category')} /></footer>
 </Base>

@@ -1,9 +1,9 @@
 ---
+import Codes from './Codes.astro'
 import Inquiry from './Inquiry.astro'
 import LabelBadge from './LabelBadge.astro'
 
 const { row, size } = Astro.props
-const codes = (label) => label.code.split(',').map((c) => c.trim()).filter(Boolean)
 ---
 
 <li class="tire" data-wet={row.wet.join()} data-fuel={row.fuel.join()} data-mentions={row.mentions4w}>
@@ -19,14 +19,14 @@ const codes = (label) => label.code.split(',').map((c) => c.trim()).filter(Boole
       </span>
     </summary>
     <div class="sheet">
+      <a class="sheet-link" href={`/tire/${row.slug}/`}>모든 규격의 등급 보기</a>
       <ul class="labels">
         {row.labels.map((label) => (
           <li class="label">
             <span class="grade-pair"><LabelBadge kind="wet" range={[label.wet, label.wet]} /><LabelBadge kind="fuel" range={[label.fuel, label.fuel]} /></span>
             <span class="label-codes">
               <span class="label-spec">{label.load}{label.speed}</span>
-              {codes(label).map((code) => <span class="code">{code}</span>)}
-              {!codes(label).length && <span class="code-missing">상품코드 표기 없음</span>}
+              <Codes labels={[label]} />
             </span>
           </li>
         ))}

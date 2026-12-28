@@ -1,0 +1,7 @@
+---
+import { NO_CODE, productCodes } from '../lib/grade.js'
+
+const { labels } = Astro.props
+---
+
+{[...new Set(labels.flatMap(productCodes))].map((code) => <span class={code === NO_CODE ? 'code-missing' : 'code'}>{code}</span>)}
