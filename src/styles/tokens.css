@@ -99,6 +99,9 @@
   --radius-lg: 18px;
   --radius-pill: 999px;
 
+  /* 겨울·올웨더 표시 바탕 */
+  --season: #dbeafe;
+
   /* 아래 고정 메뉴의 높이 */
   --tab-bar: 62px;
 

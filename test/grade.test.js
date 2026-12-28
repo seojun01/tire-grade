@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { compareSize, headline, inquiry, NO_CODE, parseSize, productCodes, rangeText, sizeSlug, sortRows, wetCounts } from '../src/lib/grade.js'
+import { compareSize, headline, inquiry, NO_CODE, parseSize, productCodes, rangeText, sizeSlug, sortRows, wetCounts, splitName } from '../src/lib/grade.js'
 import { genrankUrl } from '../src/site.js'
 
 const tires = JSON.parse(readFileSync(new URL('./fixtures/tires.json', import.meta.url)))
@@ -72,4 +72,11 @@ test('toSorted가 없는 브라우저에서도 정렬한다', (t) => {
   t.after(() => { Array.prototype.toSorted = toSorted })
   delete Array.prototype.toSorted
   assert.deepEqual(names(sortRows([row('A', 2, 1), row('B', 1, 1)])), ['B', 'A'])
+})
+
+test('이름을 브랜드, 모델, 괄호로 나누고 다시 이으면 원래 이름이다', () => {
+  assert.deepEqual(splitName('콘티넨탈 프리미엄 콘택트 6 (PC6)'), { brand: '콘티넨탈', model: '프리미엄 콘택트 6', note: '(PC6)' })
+  assert.deepEqual(splitName('금호타이어 솔루스 TA21'), { brand: '금호타이어', model: '솔루스 TA21', note: '' })
+  assert.deepEqual(splitName('파일럿 스포츠 5 (Pilot Sport 5)'), { brand: '', model: '파일럿 스포츠 5', note: '(Pilot Sport 5)' })
+  assert.deepEqual(splitName('마제스티9'), { brand: '', model: '마제스티9', note: '' })
 })

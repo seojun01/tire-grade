@@ -145,7 +145,6 @@ h1 { font-size: var(--text-3xl); line-height: var(--leading-tight); letter-spaci
 .kinds [aria-pressed="true"] { background: var(--surface-light-raised); color: var(--text-light); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2); }
 
 /* 타이어 목록 */
-.tire-mentions b { color: var(--grade-wet); }
 .list-now { display: flex; align-items: center; justify-content: space-between; min-height: var(--touch-min); margin: var(--space-3) var(--screen-pad-x) var(--space-1); font-weight: var(--weight-bold); }
 .list-all { min-height: var(--touch-min); font-weight: var(--weight-bold); color: var(--grade-wet); text-decoration: underline; text-underline-offset: 3px; }
 .list-note { margin: var(--space-3) var(--screen-pad-x) 0; color: var(--text-light-muted); }
@@ -164,22 +163,29 @@ details[open] > .tire-summary .tire-chevron { transform: rotate(180deg); }
 .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
 .cards:not(.is-open) [data-more] { display: none; }
 .cards .tire:has(> details[open]) { grid-column: 1 / -1; box-shadow: var(--shadow-card); }
-.cards .tire-summary { position: relative; flex-direction: column; align-items: stretch; gap: 10px; height: 100%; padding: 6px 6px var(--space-3); }
-.cards .tire-name { padding: 0 26px 0 6px; font-weight: var(--weight-bold); }
-.cards .tire-chevron { position: absolute; right: 8px; bottom: 14px; }
-.tire-panel { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; height: 92px; }
-.tire-season { place-items: center; border-radius: 10px; background: var(--tile-3); }
-.tire-season svg { width: 40px; height: 40px; fill: none; stroke: var(--grade-wet); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.grade-card { flex-direction: column; gap: 3px; border-radius: 10px; font-size: 32px; line-height: 1; }
-.grade-card svg { width: 19px; height: 19px; }
+.cards .tire-summary { position: relative; flex-direction: column; align-items: stretch; padding: var(--space-3) 6px 6px; }
+.cards .tire { display: grid; }
+.cards details:not([open]) > .tire-summary { height: 100%; } /* 이름 길이가 달라도 등급 칸을 나란히 둔다 */
+.cards .tire-name { flex: none; padding: 0 6px; font-size: 20px; font-weight: var(--weight-bold); line-height: 1.25; letter-spacing: -0.02em; }
+.cards .tire-name::before { content: ''; float: right; width: 20px; height: 22px; } /* 화살표 자리 */
+.cards .tire-name small { display: block; font-size: var(--text-sm); font-weight: var(--weight-regular); letter-spacing: 0; color: var(--text-light-muted); }
+.cards .tire-chevron { position: absolute; top: var(--space-3); right: 10px; }
+.tire-kind { padding: 0 6px; font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--grade-wet); }
+.tire-panel { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; height: 54px; margin-top: auto; }
+.tire-season { display: flex; align-items: center; justify-content: center; gap: 5px; height: 38px; border-radius: 10px; background: var(--season); font-size: var(--text-xs); }
+.tire-season svg { flex: none; width: 19px; height: 19px; fill: none; stroke: var(--grade-wet); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.grade-card { flex-wrap: wrap; align-content: center; gap: 4px; border-radius: 10px; font-size: 25px; line-height: 1; }
+.grade-card svg { width: 17px; height: 17px; }
 .grade-card .grade-word { font-family: var(--font-body); font-size: var(--text-xs); }
-.meter { display: flex; gap: 3px; }
+.meter { display: flex; flex-basis: 100%; justify-content: center; gap: 3px; }
 .meter i { width: 11px; height: 5px; border-radius: 3px; background: currentColor; opacity: 0.2; }
 .meter .maybe { opacity: 0.5; }
 .meter .on { opacity: 1; }
 .list-order { font-size: var(--text-sm); font-weight: var(--weight-regular); color: var(--text-light-muted); }
 .list-more { width: calc(100% - 2 * var(--screen-pad-x)); margin: var(--space-3) var(--screen-pad-x) 0; }
 .sheet-mentions { padding: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--text-light-muted); }
+
+@media (max-width: 350px) { .cards .tire-name { padding: 0 2px; font-size: 17px; } .tire-season { font-size: var(--text-xs); letter-spacing: -0.03em; } }
 
 /* 펼친 곳: 상품코드별 라벨과 문의 문구 */
 .sheet { padding: 0 var(--space-4) var(--space-2); }
