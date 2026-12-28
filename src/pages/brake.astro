@@ -6,7 +6,7 @@ import SiteNav from '../components/SiteNav.astro'
 import Source from '../components/Source.astro'
 import questions from '../data/questions.json'
 import Base from '../layouts/Base.astro'
-import { WET_INDEX } from '../lib/brake.js'
+import { SPEED, WET_INDEX } from '../lib/brake.js'
 import { genrankUrl } from '../site.js'
 
 const sum = (key) => questions.reduce((total, q) => total + q[key], 0)
@@ -17,13 +17,16 @@ const DROPS = [[34, 60, 5], [78, 132, 3], [52, 238, 6], [112, 40, 3], [128, 290,
 
 <Base
   title="빗길 브레이크 체험: 내 반응속도와 타이어 등급"
-  description="앞차 브레이크등이 켜지면 눌러 반응속도를 재고, 그다음을 맡는 타이어의 빗길 1등급과 4등급 기준을 막대로 견줍니다."
+  description="앞차 브레이크등이 켜지면 눌러 밟기까지 달린 거리를 보고, 그다음 빗길에서 버티는 힘을 1등급과 4등급 타이어로 견줍니다."
   canonicalPath="/brake/"
 >
   <main class="two brake" data-state="idle">
     <div class="intro"><h1>빗길 브레이크</h1></div>
     <section class="lead brake-play">
-      <noscript><p class="section-note">반응속도 재기는 자바스크립트를 켜야 쓸 수 있습니다. 등급별 기준은 아래에 있습니다.</p></noscript>
+      <noscript>
+        <p class="section-note">반응속도 재기는 자바스크립트를 켜야 쓸 수 있습니다. 등급별 기준은 아래에 있습니다.</p>
+        <style is:inline>.brake .grip { display: block !important; }</style>
+      </noscript>
       <button type="button" class="scene needs-js">
         <svg viewBox="0 0 360 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <path class="road" d="M0 214h360v186H0z" />
@@ -37,23 +40,26 @@ const DROPS = [[34, 60, 5], [78, 132, 3], [52, 238, 6], [112, 40, 3], [128, 290,
           <g class="rain"><path d="M30-40l-8 50M96-10l-8 50M170-50l-8 50M236-20l-8 50M310-46l-8 50M344 6l-8 50M60 70l-8 50M136 96l-8 50M206 66l-8 50M280 104l-8 50M18 160l-8 50M326 176l-8 50M90 210l-8 50M250 220l-8 50M170 250l-8 50M40 300l-8 50M316 306l-8 50" /></g>
           {DROPS.map(([x, y, r]) => <circle class="drop" cx={x} cy={y} r={r} />)}
         </svg>
-        <span class="scene-text" role="status"><span data-ref="say">앞차 브레이크등이 켜지면 바로 누르세요</span><b data-ref="time"></b></span>
+        <span class="scene-text" role="status"><span data-ref="say">앞차가 멈추면 바로 밟으세요</span><b data-ref="time"></b></span>
         <span class="scene-button" data-ref="button">출발</span>
       </button>
     </section>
-    <section class="section grip">
-      <h2>그다음은 타이어가 버팁니다</h2>
+    <section class="section grip" data-ref="result">
+      <div class="mine needs-js">
+        <h2>여기까지 내 몫</h2>
+        <p role="status"><b data-ref="mine-time"></b> 만에 밟았습니다. 시속 {SPEED}km라면 그사이 <b data-ref="mine-far"></b>를 그대로 달렸습니다.</p>
+      </div>
+      <h2>이제 타이어가 버틸 차례</h2>
       <dl class="grip-bars">
-        {Object.entries(WET_INDEX).map(([grade, index]) => (
-          <div data-grade={grade} style={`--share: ${index / WET_INDEX[1]}`}><dt>빗길 {grade}등급</dt><dd>{index.toFixed(2)}</dd></div>
-        ))}
+        <div data-grade="1" style="--share: 1"><dt>빗길 1등급</dt><dd>100</dd></div>
+        <div data-grade="4" style={`--share: ${share / 100}`}><dt>빗길 4등급</dt><dd>{share}</dd></div>
       </dl>
-      <p>4등급의 최저 기준은 1등급의 <b>{share}%</b>입니다.</p>
-      <p class="section-note">승용차용 젖은 노면 제동력 지수의 등급별 최저 기준입니다. 고시 지수 비교이며 정지거리가 아닙니다.</p>
+      <p class="section-note">빗길에서 버티는 힘의 최저 기준을 1등급 100으로 놓고 견줬습니다. 고시 지수({WET_INDEX[1].toFixed(2)}, {WET_INDEX[4].toFixed(2)}) 비교이며 정지거리가 아닙니다.</p>
+      <p class="grip-end">빨리 밟는 건 내 몫, 버티는 건 타이어 몫입니다.</p>
       <a class="button-main" href="/">내 규격에서 1등급 찾기</a>
     </section>
     <section class="section">
-      <h2>AI는 이 등급을 거의 말하지 않습니다</h2>
+      <h2>AI 답변은 빗길 등급을 거의 말하지 않습니다</h2>
       <p>타이어를 추천한 답변 {sum('answers')}건 중 빗길 등급을 숫자로 말한 답변은 {sum('wetGrade')}건입니다.</p>
       <GenrankLink />
     </section>

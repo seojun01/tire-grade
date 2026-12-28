@@ -1,7 +1,7 @@
-import { MAX_MS, MIN_MS, validReaction, waitMs } from '../lib/brake.js'
+import { MAX_MS, MIN_MS, reaction, validReaction, waitMs } from '../lib/brake.js'
 
 const SAY = {
-  idle: ['출발', '앞차 브레이크등이 켜지면 바로 누르세요'],
+  idle: ['출발', '앞차가 멈추면 바로 밟으세요'],
   wait: ['', '앞차를 보세요'],
   go: ['', '브레이크!'],
   early: ['다시', '아직 켜지지 않았습니다'],
@@ -12,7 +12,7 @@ const SAY = {
 
 export function mountBrake(root) {
   const scene = root.querySelector('.scene')
-  const [button, say, time] = ['button', 'say', 'time'].map((ref) => root.querySelector(`[data-ref="${ref}"]`))
+  const [button, say, time, result, mineTime, mineFar] = ['button', 'say', 'time', 'result', 'mine-time', 'mine-far'].map((ref) => root.querySelector(`[data-ref="${ref}"]`))
   let state = 'idle'
   let timer
   let litAt
@@ -22,7 +22,13 @@ export function mountBrake(root) {
     state = next
     root.dataset.state = next
     ;[button.textContent, say.textContent] = SAY[next]
-    time.textContent = ms ? `${(ms / 1000).toFixed(2)}초` : ''
+    time.textContent = ''
+    if (!ms) return
+    const { seconds, meters } = reaction(ms)
+    time.textContent = mineTime.textContent = `${seconds}초`
+    mineFar.textContent = `${meters}m`
+    // 내 기록을 볼 틈을 준 뒤 결과로 내려간다
+    timer = setTimeout(() => result.scrollIntoView({ block: 'nearest' }), 900)
   }
 
   function light() {
@@ -37,6 +43,7 @@ export function mountBrake(root) {
     if (state === 'wait') return set('early')
     if (state !== 'go') {
       set('wait')
+      scene.scrollIntoView({ block: 'nearest' }) // 결과까지 내려와 다시 누르면 앞차가 화면 밖에 있다
       timer = setTimeout(light, waitMs())
       return
     }

@@ -28,12 +28,15 @@
 .scene-button:empty { display: none; }
 
 .grip-bars { display: grid; gap: var(--space-2); margin: 0 0 var(--space-4); }
-.grip-bars div { display: flex; align-items: center; justify-content: space-between; width: calc(var(--share) * 100%); min-height: 50px; padding: 0 var(--space-3); border-radius: 4px 14px 14px 4px; background: var(--tile-1); color: #fff; font-weight: var(--weight-bold); }
-.grip-bars [data-grade="2"] { background: var(--tile-2); color: var(--text-light); }
-.grip-bars [data-grade="3"] { background: var(--tile-3); color: var(--text-light); }
+.grip-bars div { display: flex; align-items: center; justify-content: space-between; width: calc(var(--share) * 100%); min-height: 58px; padding: 0 var(--space-3); border-radius: 4px 14px 14px 4px; background: var(--tile-1); color: #fff; font-weight: var(--weight-bold); }
 .grip-bars [data-grade="4"] { background: var(--tile-4); box-shadow: inset 0 0 0 2px var(--tile-4-line); color: var(--grade-low-light); }
 .grip-bars dd { margin: 0; font-family: var(--font-num); font-size: 26px; font-weight: 800; }
-.grip p b { color: var(--grade-low-light); }
+.mine { margin-bottom: var(--space-6); }
+.mine p { font-size: var(--text-lg); }
+.mine b { font-family: var(--font-num); font-size: 40px; font-weight: 800; line-height: 1.1; color: var(--action); white-space: nowrap; }
+.grip-end { margin-bottom: var(--space-3); font-size: var(--text-lg); font-weight: var(--weight-bold); text-wrap: balance; }
+/* 막대는 밟은 뒤에 나오는 결과다 */
+.brake:not([data-state="done"]) .grip { display: none; }
 /* 재고 나면 막대가 자라며 내 차례에서 타이어 차례로 넘어간다 */
 [data-state="done"] .grip-bars div { animation: grip 0.9s var(--ease-standard) backwards; }
 @keyframes grip { from { width: 34%; } }
