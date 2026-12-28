@@ -9,6 +9,7 @@ import tempfile
 
 import genrank
 import keco
+import places
 from match import match_all, parse_spec, tire_results
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -157,6 +158,10 @@ def collect_raw(raw):
     for d in results:
         save(os.path.join('genrank', f"{d['week_start']}.{d['question']['slug']}.json"), d)
     save('shops.json', shops)
+    try:
+        save('stores.json', places.collect(places.get))
+    except ValueError as e:  # 위치는 없어도 되므로 이전 places.json을 그대로 쓴다
+        print(e, file=sys.stderr)
 
 
 def main(fetch, root=ROOT):
@@ -165,9 +170,14 @@ def main(fetch, root=ROOT):
     if fetch:
         collect_raw(raw)
     shops = os.path.join(raw, 'shops.json')
+    stores = os.path.join(raw, 'stores.json')
     with tempfile.TemporaryDirectory() as new:
         meta = build(*load_raw(raw), load(shops) if os.path.exists(shops) else [], new)
         guard(*(load(os.path.join(d, name + '.json')) for name in ('tires', 'shops') for d in (out, new)))
+        if os.path.exists(stores):
+            with open(os.path.join(new, 'places.json'), 'w', encoding='utf-8') as f:
+                json.dump(places.match(load(os.path.join(new, 'shops.json')), load(stores)), f, ensure_ascii=False, separators=(',', ':'))
+                f.write('\n')
         for name in os.listdir(new):
             shutil.copyfile(os.path.join(new, name), os.path.join(out, name))
     print(json.dumps(meta, ensure_ascii=False, indent=1))

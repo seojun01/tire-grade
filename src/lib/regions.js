@@ -42,3 +42,36 @@ export function sketch(map, region, regions, { width = 350, height = 210 } = {})
   }
   return { width, height, transform: `translate(${dx.toFixed(1)} ${dy.toFixed(1)}) scale(${scale.toFixed(3)})`, group: here.group, dots }
 }
+
+// 위도와 경도를 streets.json 약도(350×280)의 자리로 바꾼다. 약도 밖이면 null
+export function pinAt(street, { lat, lon }) {
+  const ky = 111.3 * street.scale
+  const x = 175 + (lon - street.lon) * ky * Math.cos((street.lat * Math.PI) / 180)
+  const y = 140 - (lat - street.lat) * ky
+  return x >= 12 && x <= 338 && y >= 26 && y <= 276 ? { x: Math.round(x), y: Math.round(y) } : null
+}
+
+// 겹치는 핀은 옮기지 않고 하나로 묶어 번호를 함께 적는다
+export function groupPins(shops) {
+  const pins = []
+  for (const { no, pin } of shops) {
+    const near = pins.find((p) => Math.abs(p.x - pin.x) < 10 + p.w / 2 && Math.abs(p.y - pin.y) < 20)
+    if (near) {
+      near.numbers.push(no)
+      near.w += no > 9 ? 17 : 11
+    } else pins.push({ ...pin, numbers: [no], w: 22 })
+  }
+  return pins.map((p) => ({ ...p, x: Math.max(p.w / 2 + 2, Math.min(348 - p.w / 2, p.x)) }))
+}
+
+// 핀과 서로를 가리지 않는 역 이름만 고른다
+export function stationLabels(stations, pins) {
+  const taken = pins.map(({ x, y, w }) => ({ x: x - w / 2 - 1, y: y - 28, w: w + 2, h: 30 }))
+  return stations.flatMap(([name, x, y]) => {
+    const w = name.length * 13 + 8
+    const box = { x: x - 5, y: y - 9, w: w + 6, h: 18 }
+    if (box.x < 4 || box.x + box.w > 346 || box.y < 4 || box.y + box.h > 262 || taken.some((t) => overlaps(box, t))) return []
+    taken.push(box)
+    return [{ name, x, y }]
+  }).slice(0, 8)
+}

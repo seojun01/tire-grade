@@ -86,11 +86,25 @@
 .area-map .area-pin { fill: var(--action); fill-rule: evenodd; stroke: #fff; stroke-width: 1.5; }
 .area-map text { font-size: 16px; font-weight: var(--weight-medium); fill: var(--text-light); paint-order: stroke; stroke: rgba(255, 255, 255, 0.75); stroke-width: 3px; }
 .area-map .here { font-weight: var(--weight-bold); }
+.street-map { background: #f8fafc; }
+.street-map path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.street-map .road { stroke: #d3dce8; stroke-width: 2.5; }
+.street-map .big { stroke: #b3c0d2; stroke-width: 4; }
+.street-map .river { stroke: var(--tile-2); stroke-width: 5; opacity: 0.6; }
+.street-map .coast { stroke: var(--tile-2); stroke-width: 2.5; }
+.street-map circle { fill: #fff; stroke: var(--text-light-muted); stroke-width: 2; }
+.street-map text { font-size: 13px; fill: var(--text-light-muted); }
+.street-map .area-pin { fill: var(--action); }
+.street-map .pin-no { font-family: var(--font-num); font-size: 15px; font-weight: 800; fill: #fff; stroke: none; text-anchor: middle; }
+.map-source { font-size: var(--text-xs); color: var(--text-light-muted); }
+.map-source a { display: inline-flex; align-items: center; min-width: var(--touch-min); min-height: var(--touch-min); text-underline-offset: 2px; }
+.shop-card { position: relative; }
+.shop-no { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: var(--radius-pill); background: var(--action); font-family: var(--font-num); font-size: 16px; font-weight: 800; color: #fff; }
 .section .cards { margin: 0; }
 .cards { display: grid; gap: var(--space-2); }
 .shop-card a { display: flex; flex-direction: column; gap: var(--space-2); height: 100%; padding: var(--space-3) 6px 6px; border-radius: 14px; background: var(--surface-light-raised); text-decoration: none; }
 .shop-card a:hover { box-shadow: var(--shadow-card); }
-.cards .shop-card .tire-name::before { content: none; }
+.cards .shop-card .tire-name:not(:has(+ .shop-no))::before { content: none; }
 .shop-strip { display: flex; align-items: center; gap: 4px; min-height: 38px; margin-top: auto; padding: 0 var(--space-2); border-radius: 10px; background: var(--season); font-size: var(--text-sm); }
 .shop-strip svg { width: 19px; height: 19px; fill: none; stroke: var(--action); stroke-width: 2.2; }
 .shop-strip .shop-mentions { margin-left: auto; font-size: var(--text-xs); }

@@ -4,9 +4,11 @@ import Inquiry from '../../components/Inquiry.astro'
 import SiteNav from '../../components/SiteNav.astro'
 import Source from '../../components/Source.astro'
 import map from '../../data/map.json'
+import places from '../../data/places.json'
 import regions from '../../data/shops.json'
+import streets from '../../data/streets.json'
 import Base from '../../layouts/Base.astro'
-import { groupRegions, sketch } from '../../lib/regions.js'
+import { groupPins, groupRegions, pinAt, sketch, stationLabels } from '../../lib/regions.js'
 import { splitBranch, splitShops } from '../../lib/shops.js'
 import { genrankUrl } from '../../site.js'
 
@@ -17,8 +19,15 @@ export function getStaticPaths() {
 const { region, regionName, questionSlug, weekStart, shops } = Astro.props
 const { stores, services } = splitShops(shops)
 const TOP = 6
-const lists = [stores.slice(0, TOP), stores.slice(TOP)]
-const area = sketch(map, region, regions)
+const street = streets[region]
+const located = stores.map((s) => ({ ...s, place: places[region]?.[s.name] }))
+  .map((s) => ({ ...s, pin: street && s.place ? pinAt(street, s.place) : null }))
+const pinned = located.filter((s) => s.pin).map((s, i) => ({ ...s, no: i + 1 }))
+const pins = groupPins(pinned)
+const rest = located.filter((s) => !s.pin)
+// 약도에 있는 곳을 먼저 모두 보여주고, 나머지는 접는다
+const lists = pinned.length ? [pinned, rest] : [rest.slice(0, TOP), rest.slice(TOP)]
+const area = pinned.length ? null : sketch(map, region, regions)
 const group = groupRegions(map, regions).find((g) => g.regions.some((r) => r.region === region))
 const near = group.regions.filter((r) => r.region !== region)
 const checks = [
@@ -40,7 +49,23 @@ const checks = [
       <a class="intro-link" href="/#regions">다른 지역 보기</a>
     </div>
     <section class="section area">
-      <h2>{group.name}</h2>
+      <h2>{pinned.length ? '약도' : group.name}</h2>
+      {pinned.length > 0 && (
+        <>
+          <svg class="area-map street-map" viewBox="0 0 350 280" role="img" aria-label={`${regionName} 약도에 장착점 ${pinned.length}곳을 번호로 표시했습니다`}>
+            <path class="coast" d={street.coast} /><path class="river" d={street.river} />
+            <path class="road" d={street.road} /><path class="big" d={street.big} />
+            {stationLabels(street.stations, pins).map((s) => <><circle cx={s.x} cy={s.y} r="3.5" /><text x={s.x + 7} y={s.y + 4.5}>{s.name}</text></>)}
+            {pins.map(({ x, y, w, numbers }) => (
+              <g transform={`translate(${x} ${y})`}>
+                <path class="area-pin" d={numbers.length > 1 ? `M0 0l-6-6H${11 - w / 2}a11 11 0 0 1 0-22H${w / 2 - 11}a11 11 0 0 1 0 22H6z` : 'M0 0L-6-7.8A11 11 0 1 1 6-7.8z'} />
+                <text class="pin-no" y="-12">{numbers.join('·')}</text>
+              </g>
+            ))}
+          </svg>
+          <p class="map-source">도로·역 © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, 위치 소상공인시장진흥공단</p>
+        </>
+      )}
       {area && (
         <svg class="area-map" viewBox={`0 0 ${area.width} ${area.height}`} role="img" aria-label={`${group.name} 약도에서 ${regionName}의 자리`}>
           <g transform={area.transform}>{map.groups.map((g) => <path d={g.path} data-on={g.id === area.group ? '' : undefined} />)}</g>
@@ -50,7 +75,7 @@ const checks = [
           {area.dots.map((d) => d.label && <text class:list={{ here: d.here }} x={d.label.x.toFixed(1)} y={d.label.y.toFixed(1)}>{d.name}</text>)}
         </svg>
       )}
-      <p class="section-note">장착점 위치는 카드의 지도에서 확인하세요.</p>
+      {area && <p class="section-note">장착점 위치는 카드의 지도에서 확인하세요.</p>}
       {near.length > 0 && (
         <details class="more">
           <summary>{group.name} 다른 지역 {near.length}곳</summary>
@@ -64,12 +89,13 @@ const checks = [
       {lists.filter((list) => list.length).map((list, i) => {
         const cards = (
           <ul class="cards">
-            {list.map(({ name, mentions }) => {
+            {list.map(({ name, mentions, no, place }) => {
               const { brand, branch } = splitBranch(name)
               return (
                 <li class="shop-card">
                   <a href={`https://map.naver.com/p/search/${encodeURIComponent(`${regionName} ${name}`)}`} rel="noopener">
-                    <span class="tire-name">{brand && <><small>{brand}</small>{' '}</>}{branch}</span>
+                    <span class="tire-name">{brand && <><small>{brand}</small>{' '}</>}{branch}{place && <>{' '}<small>{place.dong}</small></>}</span>
+                    {no && <span class="shop-no"><span class="visually-hidden">약도 </span>{no}<span class="visually-hidden">번</span></span>}
                     <span class="shop-strip">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
                       <b>지도</b><span class="visually-hidden"> 보기,</span>
@@ -81,7 +107,7 @@ const checks = [
             })}
           </ul>
         )
-        return i ? <details class="more"><summary>{list.length}곳 더 보기</summary>{cards}</details> : cards
+        return i ? <details class="more"><summary>{pinned.length ? `위치를 찾지 못한 ${list.length}곳` : `${list.length}곳 더 보기`}</summary>{cards}</details> : cards
       })}
     </section>
     {services.length > 0 && (

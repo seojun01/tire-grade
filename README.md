@@ -43,7 +43,7 @@ AI는 타이어를 이름으로 추천합니다. 그런데 이름과 크기가 �
 | 타이어 | `/tire/…/` | 한 타이어의 모든 규격과 상품코드별 등급 |
 | 내 차 | `/car/grandeur/` | 현대·기아 7개 차종의 연식·인치별 규격. 제조사 취급설명서에서 옮김 |
 | 질문 | `/q/car-tires-ko/` | AI에게 한 질문 7개. 답변이 등급을 얼마나 말했는지와 추천된 타이어 |
-| 지역 | `/r/busan/` | 47개 지역의 AI 답변에 이름이 나온 장착점. 도의 약도에 지역의 자리를 표시하고, 앱, 온라인 서비스처럼 장착점이 아닌 이름은 따로 표시 |
+| 지역 | `/r/busan/` | 47개 지역의 AI 답변에 이름이 나온 장착점. 위치를 찾은 곳은 약도에 번호로 표시하고, 앱, 온라인 서비스처럼 장착점이 아닌 이름은 따로 표시 |
 | 겨울 타이어 | `/winter/` | AI 답변에 나온 겨울용과 올웨더 타이어를 언급이 많은 순서로 보기. 고른 규격이 들어간 문의 문구 복사. 겨울용·올웨더 구분은 제조사 자료로 확인해 `src/data/winter.json`에 손으로 적었다 |
 | 종이 마모 자 | `/measure/` | 100원 동전(지름 24mm)이나 세운 카드(폭 53.98mm)로 화면 크기를 맞춘 뒤 명함이나 이쑤시개로 홈 깊이를 세 번 재기. 100원 동전 확인 |
 | 마모 수첩 | `/notebook/` | 앞뒤 홈 깊이와 생산 주차 기록, 점검 일정 파일(.ics). 기록은 브라우저에만 저장 |
@@ -70,7 +70,7 @@ python3 -m unittest discover -s pipeline/tests
 
 | 폴더 | 하는 일 |
 |---|---|
-| `pipeline/` | 두 API에서 받아 이름을 잇고 `src/data/*.json`을 만든다 (Python) |
+| `pipeline/` | API 세 개에서 받아 이름을 잇고 `src/data/*.json`을 만든다 (Python) |
 | `src/pages`, `src/components` | 정적 페이지 (Astro) |
 | `src/lib` | 등급 비교, 마모 판정, 수첩 계산. 화면과 분리해 테스트한다 |
 | `src/scripts` | 규격 숫자판, 마모 자, 수첩의 동작 (프레임워크 없는 자바스크립트) |
@@ -93,6 +93,8 @@ GitHub Actions(`.github/workflows/refresh.yml`)는 매주 월요일 09:00(한국
 - 라벨 수나 지역 수가 이전의 95%보다 적을 때 (등급이 1~4가 아닌 공단 자료는 빼고, 뺀 행 수를 로그에 남깁니다)
 - 테스트나 빌드가 실패했을 때
 
+상가정보 API만 실패하면 멈추지 않고 이전 위치(`src/data/places.json`)를 그대로 씁니다.
+
 차종별 규격(`src/data/cars.json`)은 자동으로 갱신되지 않습니다. 현대·기아 공식 취급설명서의 타이어 표를 보고 손으로 고치고, `source`에 그 주소를 적습니다.
 
 ## 사용한 API
@@ -107,6 +109,8 @@ GitHub Actions(`.github/workflows/refresh.yml`)는 매주 월요일 09:00(한국
 | `/questions/services-auto-tires--{지역}/results?language=ko` | 지역별 장착점 답변 |
 
 **한국에너지공단 타이어 효율 등급** (공공데이터포털, `https://apis.data.go.kr/B553530/TIRE/TIRE_01_LIST`, 코드는 `pipeline/keco.py`)
+
+**소상공인시장진흥공단 상가(상권)정보** (공공데이터포털, `https://apis.data.go.kr/B553077/api/open/sdsc2/storeListInUpjong`, 코드는 `pipeline/places.py`)
 
 규격, 상품코드, 젖은 노면 제동력 등급(빗길), 회전저항 등급(연비)을 받습니다.
 
@@ -130,7 +134,10 @@ GitHub Actions(`.github/workflows/refresh.yml`)는 매주 월요일 09:00(한국
 
 ## 약도
 
-도의 모양은 [Natural Earth](https://www.naturalearthdata.com/)의 1:10m 행정구역(퍼블릭 도메인)을 단순하게 줄여 `src/data/map.json`에 넣었습니다. 지역의 점은 시청·구청 부근의 대략적인 자리이고, 장착점의 위치는 표시하지 않습니다.
+장착점의 위치는 소상공인시장진흥공단 [상가(상권)정보](https://www.data.go.kr/data/15012005/openapi.do) API에서 찾습니다(`pipeline/places.py`). AI 답변에는 이름만 있어, 같은 지역에서 이름이 같고 자리가 한 곳일 때만 약도에 표시합니다. 이름이 같은 다른 가게일 가능성은 남습니다. 못 찾은 곳은 짐작하지 않고 따로 모읍니다. 타이어뱅크는 이 자료에 거의 없어 대부분 표시되지 않습니다.
+
+- 바탕의 도로, 강, 역(`src/data/streets.json`): © [OpenStreetMap](https://www.openstreetmap.org/copyright) 기여자, ODbL. 단순하게 줄였고 자동으로 갱신되지 않습니다.
+- 도의 모양(`src/data/map.json`): [Natural Earth](https://www.naturalearthdata.com/) 1:10m 행정구역(퍼블릭 도메인)
 
 ## 글꼴
 
