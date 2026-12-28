@@ -21,14 +21,14 @@ jobs:
         with:
           node-version: '22'
       - name: 테스트
-        run: python3 -m unittest discover -s pipeline/tests
+        run: npm ci && python3 -m unittest discover -s pipeline/tests # 설치가 안 되면 한 시간 수집하기 전에 멈춘다
       - name: 수집과 라벨 수 검사
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: python3 pipeline/build.py --fetch
       - name: 새 데이터로 사이트 빌드와 테스트
-        run: npm ci && npm run build && node --test
+        run: npm run build && node --test
       - name: 바뀐 데이터만 커밋
         run: |
           git add src/data
