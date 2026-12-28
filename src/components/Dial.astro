@@ -1,9 +1,10 @@
 ---
 import '../styles/dial.css'
-import { sizeSlug } from '../lib/grade.js'
-import { ARC, nextChoices } from '../scripts/dial.js'
+import { compareSize, groupRows, sizeSlug } from '../lib/grade.js'
+import { ARC, compareText, nextChoices } from '../scripts/dial.js'
+import Dist from './Dist.astro'
 
-const { sizes, size } = Astro.props
+const { tires, sizes, size } = Astro.props
 const [, width, aspect, rim] = size.match(/(\d+)\/(\d+)R(\d+)/)
 const parts = [
   { part: 'width', label: '단면폭', value: width },
@@ -28,22 +29,22 @@ const marks = [
   { r: 204.5, count: 36, width: 1.8, height: 7, name: 'rib' },
   { r: 183, count: 18, width: 3, height: 14, name: 'spoke' },
 ]
+const countsOf = (s) => groupRows(compareSize(tires, s), 'wet').map((g) => g.rows.length)
+const counts = countsOf(size)
 const linkSizes = (w) => sizes.filter((s) => s.startsWith(`${w}/`)).sort()
 ---
 
-<section class="dial" id="dial" data-sizes={sizes.join(' ')} data-size={size}>
-  <div class="dial-head">
-    <h2>타이어 옆면 다이얼</h2>
-    <span class="dial-size" data-dial-size>{size}</span>
-  </div>
-
+<section class="dial" id="dial" data-sizes={sizes.join(' ')} data-counts={sizes.map((s) => countsOf(s).join()).join(' ')} data-size={size} aria-label="타이어 규격 고르기">
   <div class="dial-controls needs-js">
     <div class="dial-parts" role="group" aria-label="조절할 규격 항목 선택">
       {parts.map(({ part, label, value }, i) => (
+        <>
+        {part === 'aspect' && <span class="dial-slash" aria-hidden="true">/</span>}
         <button type="button" class="dial-part" data-part={part} aria-pressed={i ? 'false' : 'true'}>
           <span class="dial-part-label">{label} <span class="dial-part-next">다음</span></span>
           <span class="dial-part-value">{value}</span>
         </button>
+        </>
       ))}
     </div>
 
@@ -73,15 +74,19 @@ const linkSizes = (w) => sizes.filter((s) => s.startsWith(`${w}/`)).sort()
     <button type="button" class="dial-hidden" data-step="1" tabindex="-1">다이얼 다음 값</button>
     <p class="dial-hidden dial-status" role="status"></p>
 
-    <p class="dial-hint">좌우로 밀거나 옆 숫자를 눌러 단면폭을 맞추세요</p>
+    <p class="dial-hint">밀어서 단면폭 맞추기</p>
   </div>
 
-  <p class="dial-check">세 숫자가 모두 타이어 옆면과 같은지 확인하세요. 여기 없는 숫자는 공단 자료에서 확인 안 됨.</p>
-  <a class="button-copy dial-compare" href={`/size/${sizeSlug(size)}/`}>이 규격 비교하기</a>
+  <Dist counts={counts} basis="빗길 등급별 AI 추천 타이어. 1등급이 가장 좋습니다" />
+  <a class="button-copy dial-compare" href={`/size/${sizeSlug(size)}/`}>{compareText(counts)}</a>
+  <details class="dial-missing">
+    <summary>내 숫자가 없나요?</summary>
+    <p>공단 자료에서 확인 안 된 규격입니다. 비슷한 규격으로 대신 고르지 말고 장착점에 물어보세요.</p>
+  </details>
 
   <noscript>
     <div class="dial-list">
-      <p>다른 규격은 단면폭부터 고르세요.</p>
+      <p>지금은 {size}입니다. 다른 규격은 단면폭부터 고르세요.</p>
       {nextChoices(sizes, {}).widths.map((w) => (
         <details>
           <summary>{w}</summary>

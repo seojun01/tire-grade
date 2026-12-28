@@ -92,6 +92,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   font-weight: var(--weight-bold);
 }
 
+.page-link { display: inline-flex; align-items: center; min-height: var(--touch-min); margin: -10px 0; font-weight: var(--weight-medium); text-underline-offset: 3px; }
 .page-size { font-family: var(--font-num); color: var(--text-dark-muted); }
 
 h1 {
@@ -101,7 +102,9 @@ h1 {
   line-height: var(--leading-snug);
 }
 
-.intro-note, .intro-warning { margin-bottom: var(--space-3); line-height: 1.45; }
+.size-title { margin-bottom: 2px; font-family: var(--font-num); font-size: 34px; line-height: 1.2; letter-spacing: -0.02em; }
+
+.intro-note { margin-bottom: var(--space-3); line-height: 1.45; }
 .intro-note { color: var(--text-dark-muted); }
 .intro-warning { color: var(--grade-mid); }
 
@@ -124,12 +127,11 @@ h1 {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-1);
-  padding-bottom: var(--space-3);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--text-dark-muted);
 }
 
-.dist-basis { font-size: var(--text-xs); color: var(--text-dark-muted); }
+.dist-basis { padding: 2px 0 var(--space-2); font-size: var(--text-xs); color: var(--text-dark-muted); }
 
 .dist-legend strong { font-family: var(--font-num); color: var(--text-dark); }
 
@@ -185,13 +187,14 @@ h1 {
 .tire-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .tire-name { font-weight: var(--weight-bold); line-height: 1.35; }
 
-.tire-toggle, .tire-mentions {
+.tire-mentions {
   flex: none;
   font-size: var(--text-sm);
   color: var(--text-light-muted);
 }
 
-details[open] .when-closed, details:not([open]) .when-open { display: none; }
+.tire-chevron { flex: none; align-self: center; width: 20px; height: 20px; fill: none; stroke: var(--text-light-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--motion-fast) var(--ease-standard); }
+details[open] > .tire-summary .tire-chevron { transform: rotate(180deg); }
 
 /* 펼친 시트: 상품코드별 라벨과 문의 문구 */
 .sheet {
@@ -229,8 +232,12 @@ details[open] .when-closed, details:not([open]) .when-open { display: none; }
   background: var(--surface-dark-deep);
 }
 
+.inquiry { margin-top: var(--space-3); }
+.inquiry-peek summary { display: inline-flex; align-items: center; min-height: var(--touch-min); text-decoration: underline; text-underline-offset: 3px; list-style: none; cursor: pointer; }
+.inquiry-peek summary::-webkit-details-marker { display: none; }
+
 .inquiry-text {
-  margin: 14px 0 10px;
+  margin-bottom: var(--space-2);
   padding: var(--space-3);
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-lg);
@@ -270,6 +277,7 @@ a.button-copy { display: flex; align-items: center; justify-content: center; tex
 .inquiry-status:not(:empty) { margin-top: var(--space-2); }
 .button-copy[data-copied="false"] ~ .inquiry-status { color: var(--grade-mid-dark); }
 
+.sheet-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
 .sheet-link { display: inline-flex; align-items: center; min-height: var(--touch-min); text-underline-offset: 3px; }
 
 /* 하단 이동 */
@@ -300,3 +308,6 @@ a.button-copy { display: flex; align-items: center; justify-content: center; tex
   color: var(--text-light);
   text-underline-offset: 2px;
 }
+
+/* 화면 낭독기에만 보인다 */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -63,7 +63,7 @@ export function mountMeasure(root) {
     if (!ready) {
       const fits = stage.clientWidth - parseFloat(getComputedStyle(stage).paddingLeft) >= card
       cardHint.textContent = fits
-        ? '카드를 눕혀 대고, 카드가 틀을 딱 가릴 때까지 키우거나 줄이세요.'
+        ? '신용카드를 눕혀 대고, 틀을 카드 크기에 딱 맞추세요.'
         : '틀 오른쪽이 화면 밖으로 나갔습니다. 카드 왼쪽 위를 맞추고 위아래 짧은 변(53.98mm)만 맞추세요.'
     }
 

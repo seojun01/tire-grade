@@ -67,6 +67,12 @@ main .intro-note { margin-bottom: 0; }
   text-underline-offset: 3px;
 }
 
+/* 필요할 때만 펼치는 안내 */
+.more { margin-bottom: var(--space-3); }
+.more summary { min-height: var(--touch-min); line-height: var(--touch-min); text-decoration: underline; text-underline-offset: 3px; list-style: none; cursor: pointer; }
+.more summary::-webkit-details-marker { display: none; }
+.more p:not([class]) { margin-bottom: var(--space-2); }
+
 /* 링크 목록 */
 .link-list { border-top: 1px solid var(--border-light); }
 .link-list li { border-bottom: 1px solid var(--border-light); }
@@ -91,39 +97,14 @@ main .intro-note { margin-bottom: 0; }
 .counts dd { flex: none; margin: 0; font-family: var(--font-num); font-weight: var(--weight-bold); }
 
 /* 지역 */
-.shop-list { display: grid; gap: var(--space-2); }
-
-.shop {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: baseline;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  background: var(--surface-light-raised);
-}
-
-.shop-name { font-weight: var(--weight-bold); }
-.shop-mentions { font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--grade-wet); }
-
-.shop-map {
-  grid-column: 1 / -1;
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: var(--touch-min);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border-light-strong);
-  border-radius: var(--radius-md);
-  background: var(--surface-light);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
-  text-decoration: none;
-}
-
-.shop-map svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
+.shop-list { border-top: 1px solid var(--border-light); }
+.shop-map, .shop-plain { display: flex; align-items: center; gap: var(--space-3); min-height: 52px; padding: var(--space-2) var(--space-1); }
+.shop { border-bottom: 1px solid var(--border-light); }
+.shop-map { text-decoration: none; }
+.shop-map:hover { background: var(--surface-light-raised); }
+.shop-name { flex: 1; font-weight: var(--weight-medium); }
+.shop-mentions { flex: none; font-size: var(--text-sm); color: var(--text-light-muted); }
+.shop-map svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--grade-wet); stroke-width: 2; }
 
 .check-count { float: right; font-size: var(--text-sm); color: var(--grade-wet); }
 .checks { border-top: 1px solid var(--border-light); }

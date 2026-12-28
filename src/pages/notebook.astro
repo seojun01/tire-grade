@@ -23,7 +23,6 @@ const sides = [['front', '앞'], ['rear', '뒤']]
     <div class="intro">
       <p class="page-bar"><span>마모 수첩</span><span class="page-size" data-ref="size-now"></span></p>
       <h1>{title}</h1>
-      <p class="intro-note">앞뒤 홈 깊이를 적어 두면 닳는 속도와 다음 할 일을 보여줍니다.</p>
       <div class="depths needs-js">
         {sides.map(([side, name]) => (
           <div class="depth" data-side={side}>
@@ -35,7 +34,7 @@ const sides = [['front', '앞'], ['rear', '뒤']]
           </div>
         ))}
       </div>
-      <p class="rotate-now" data-ref="rotate" hidden>앞뒤 깊이가 2mm 이상 차이 납니다. 앞뒤 규격이 같은 차라면 위치교환을 장착점에 물어보세요.</p>
+      <p class="rotate-now" data-ref="rotate" hidden>앞뒤가 2mm 이상 차이 납니다. 앞뒤 규격이 같은 차면 위치교환을 물어보세요.</p>
     </div>
 
     <noscript>
@@ -61,7 +60,7 @@ const sides = [['front', '앞'], ['rear', '뒤']]
 
       <h2>오늘 잰 깊이</h2>
       <form class="card" data-ref="depth-form" method="dialog" novalidate>
-        <p class="hint" id="depth-hint">왼쪽과 오른쪽 중 더 닳은 값을 적으세요.</p>
+        <p class="hint" id="depth-hint">좌우 중 더 닳은 쪽을 적으세요.</p>
         <div class="pair">
           {sides.map(([side, name]) => (
             <div class="field">
@@ -76,30 +75,31 @@ const sides = [['front', '앞'], ['rear', '뒤']]
       </form>
       <p class="after"><a class="intro-link" href="/measure/">종이 마모 자로 재기</a></p>
 
-      <h2>내 타이어</h2>
+      <details class="more" data-ref="tire-box">
+      <summary>내 타이어 규격과 생산 주차 적기</summary>
       <form class="card" data-ref="tire-form" data-sizes={sizesOf(tires).join(' ')} method="dialog" novalidate>
         <div class="field">
           <label for="dot">DOT 생산 주차 (끝 4자리)</label>
           <input id="dot" type="text" inputmode="numeric" autocomplete="off" aria-describedby="dot-hint dot-error" />
-          <p class="hint" id="dot-hint">앞 2자리는 주, 뒤 2자리는 연도입니다. 3524는 2024년 35주입니다.</p>
+          <p class="hint" id="dot-hint">예: 3524는 2024년 35주</p>
           <p class="field-error" id="dot-error"></p>
         </div>
         <div class="field">
           <label for="size">타이어 규격</label>
           <input id="size" type="text" autocomplete="off" aria-describedby="size-hint size-unknown size-error" />
-          <p class="hint" id="size-hint">옆면에 적힌 대로 적으세요. 예: 225/55R17</p>
+          <p class="hint" id="size-hint">예: 225/55R17</p>
           <p class="field-error" id="size-error"></p>
         </div>
         <button class="button-solid">타이어 정보 저장</button>
         <p class="done" role="status" data-ref="tire-status"></p>
       </form>
+      </details>
       <p class="size-unknown" id="size-unknown" role="status" data-ref="size-unknown"></p>
       <p class="after" data-ref="size-known" hidden><a class="intro-link" data-ref="size-link"></a></p>
     </section>
 
     <section class="section" data-ref="new" hidden>
       <h2>이번 주 AI 추천에 새로 나온 타이어</h2>
-      <p class="section-note">적어 둔 규격으로 공단 등급이 확인된 타이어입니다.</p>
       <ul class="link-list">
         {tires.filter((t) => t.newThisWeek && t.labels.length).map((t) => (
           <li data-sizes={sizesOf([t]).join(' ')}><a href={`/tire/${t.slug}/`}>{t.name}</a></li>
@@ -116,13 +116,13 @@ const sides = [['front', '앞'], ['rear', '뒤']]
       </ul>
       <div class="needs-js">
         <a class="button-outline" data-ref="ics" download="tire-notebook.ics">일정 파일 받기 (.ics)</a>
-        <p class="hint">받은 파일을 열면 캘린더에 추가할 수 있습니다. 아이폰에서는 Safari의 다운로드 목록에서 파일을 누르세요. 열리지 않으면 위 날짜를 달력에 직접 적어 두세요.</p>
+        <p class="hint">아이폰은 Safari 다운로드 목록에서 파일을 누르세요.</p>
       </div>
     </section>
 
     <section class="section needs-js">
       <h2 tabindex="-1" data-ref="history-title">지난 기록</h2>
-      <p class="section-note">기록은 이 브라우저에만 있고, 브라우저 데이터를 지우면 함께 사라집니다. Safari는 한동안 열지 않은 사이트의 기록을 스스로 지울 수 있습니다. 마지막 기록이 6개월을 넘지 않았으면 일정 파일의 위치교환 일정에 그 기록이 함께 적힙니다.</p>
+      <p class="section-note">이 브라우저에만 저장됩니다. 브라우저 데이터를 지우거나 Safari로 오래 열지 않으면 사라질 수 있습니다.</p>
       <p data-ref="empty">아직 기록이 없습니다.</p>
       <ul class="history" data-ref="history"></ul>
       <div data-ref="clear-box"><button type="button" class="button-outline" data-ref="clear">기록 모두 지우기</button></div>
@@ -137,7 +137,7 @@ const sides = [['front', '앞'], ['rear', '뒤']]
   </main>
   <footer>
     <SiteNav />
-    <p class="own-source">수첩의 기록과 일정은 GenRank 자료를 쓰지 않습니다. 아래는 새로 나온 타이어와 규격 비교의 출처입니다.</p>
+    <p class="own-source">수첩의 기록과 일정은 GenRank 자료를 쓰지 않습니다. 타이어 비교의 출처:</p>
     <Source href={genrankUrl()} />
   </footer>
 </Base>

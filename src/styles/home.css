@@ -1,27 +1,28 @@
-/* 첫 화면: 한 타이어가 등급별로 갈라지는 장면 */
-.brand { display: inline-flex; align-items: center; gap: var(--space-2); }
+/* 첫 화면 */
+.brand { display: inline-flex; align-items: center; font-weight: var(--weight-bold); gap: var(--space-2); }
 .brand svg { width: 19px; height: 19px; fill: none; stroke: var(--text-dark); stroke-width: 2; }
 .brand circle + circle { stroke: var(--grade-wet-dark); }
 
-.home-title { margin-bottom: 10px; font-size: var(--text-2xl); line-height: 1.34; letter-spacing: -0.015em; }
+.home-intro { padding-bottom: var(--space-2); text-align: center; }
+.home-intro h1 { margin: var(--space-3) 0 0; font-size: var(--text-3xl); line-height: var(--leading-tight); }
+.split { padding: var(--space-6) var(--screen-pad-x); }
+.split h2 { margin-bottom: var(--space-3); font-family: var(--font-serif); font-size: var(--text-xl); line-height: var(--leading-snug); }
 
 .fork-root {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+  min-height: 48px;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border-dark-strong);
   border-radius: var(--radius-md);
   background: var(--surface-dark-raised);
   font-weight: var(--weight-bold);
+  text-decoration: none;
 }
 
-.fork-root a { display: flex; align-items: center; min-height: var(--touch-min); margin: calc(-1 * var(--space-2)) 0; text-underline-offset: 3px; }
-
 .fork-size { font-family: var(--font-num); font-size: var(--text-lg); color: var(--grade-wet-dark); white-space: nowrap; }
-
-.fork { animation: fork-draw var(--motion-reveal) var(--ease-standard) both; }
 
 .fork-branch { position: relative; padding: 7px 0 0 20px; }
 
@@ -46,33 +47,11 @@
 .fork-dot[data-grade="4"] { background: var(--grade-low); }
 
 .fork-card {
-  display: grid;
-  grid-template-columns: 108px 1fr;
+  display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) 10px;
+  gap: var(--space-5);
+  padding: 10px var(--space-3);
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-md);
   background: var(--surface-dark-raised);
-  animation: fork-spread var(--motion-base) var(--ease-standard) 320ms both;
 }
-
-.fork-branch:nth-child(1) .fork-card { animation-delay: 120ms; }
-.fork-branch:nth-child(2) .fork-card { animation-delay: 220ms; }
-
-.fork-grades { display: flex; flex-direction: column; gap: 2px; }
-.fork-labels { display: flex; flex-direction: column; gap: var(--space-1); }
-
-.fork-note { padding: 10px 0 var(--space-3); line-height: var(--leading-snug); color: var(--text-dark-muted); }
-
-@keyframes fork-draw { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
-@keyframes fork-spread { from { opacity: 0; transform: translateX(-8px); } }
-
-/* 내 차 고르기 */
-.cars { padding: var(--space-4) var(--screen-pad-x); }
-.cars h2 { margin-bottom: var(--space-2); font-size: var(--text-base); }
-.cars ul { margin-bottom: var(--space-3); border-top: 1px solid var(--border-light); }
-.cars a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 48px; padding: var(--space-2) 6px; border-bottom: 1px solid var(--border-light); text-decoration: none; }
-.cars a:hover { background: var(--surface-light-raised); }
-.cars p { color: var(--text-light-muted); }
-.car-rims { font-family: var(--font-num); font-weight: var(--weight-bold); color: var(--grade-wet); white-space: nowrap; }

@@ -78,7 +78,7 @@ test('지역 페이지는 장착점이 아닌 이름을 나누고 지도에 잇�
     assert.deepEqual(maps, stores.map((s) => `${regionName} ${s.name}`), region)
     assert.ok(html.includes(`장착점 ${stores.length}곳</h2>`), region)
     assert.equal(html.includes('장착점이 아닌 이름</h2>'), services.length > 0, region)
-    assert.equal(html.match(/AI 답변 \d+건에 언급/g).length, named.length, region)
+    assert.equal(html.match(/답변 \d+건<\/span>/g).length, named.length, region)
   }
 })
 
@@ -99,7 +99,7 @@ test('타이어 페이지의 출처는 그 타이어가 나온 질문이다', ()
 })
 
 test('규격 페이지는 모두 옆면 숫자를 확인하라고 알려준다', () => {
-  for (const size of sizes) assert.ok(pages.find((p) => p.path === `/size/${sizeSlug(size)}/`).html.includes(`타이어 옆면 숫자가 ${size}인지 확인하세요`), size)
+  for (const size of sizes) assert.ok(pages.find((p) => p.path === `/size/${sizeSlug(size)}/`).html.includes('옆면 숫자와 같은지 확인하세요'), size)
 })
 
 test('차 페이지의 첫 HTML에 모든 연식과 규격, 제조사 출처가 있다', () => {

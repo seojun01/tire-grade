@@ -16,7 +16,6 @@ export function getStaticPaths() {
 }
 
 const { slug, name, question, rims, entries, hasHybrid } = Astro.props
-const hybridNote = hasHybrid && '하이브리드라고 적히지 않은 연식은 하이브리드가 아닌 모델의 규격입니다. 내 하이브리드의 연식이 없으면 타이어 옆면 숫자로 찾으세요.'
 const knownSizes = new Set(sizesOf(tires))
 const fits = entries.flatMap((entry) =>
   entry.options.map((option) => ({ ...option, years: carLabel(entry), notHybrid: hasHybrid && !entry.trim, source: entry.source, key: `${option.front} ${option.rear ?? ''}` })))
@@ -32,31 +31,33 @@ const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
     <div class="intro">
       <p class="page-bar"><span>내 차로 찾기</span><span class="page-size">{rims[0]}~{rims[rims.length - 1]}인치</span></p>
       <h1>{name} 타이어 규격</h1>
-      <p class="intro-note">차종, 연식, 인치 순서로 고르세요.</p>
     </div>
     <section class="section">
-      <h2>1. 차종</h2>
+      <h2>차종</h2>
       <ul class="choices">
         {groupCars(cars).map((car) => <li><a class="choice" href={`/car/${car.slug}/`} aria-current={car.slug === slug ? 'page' : undefined}>{car.name}</a></li>)}
       </ul>
       <div class="needs-js">
-        <h2 id="pick-years">2. 연식</h2>
+        <h2 id="pick-years">연식</h2>
         <div class="choices choices-wide" role="group" aria-labelledby="pick-years">
           {entries.map((entry) => <button type="button" class="choice" data-pick="years" data-value={carLabel(entry)} aria-pressed="false">{carLabel(entry)}</button>)}
         </div>
-        <h2 id="pick-rim">3. 인치</h2>
+        <h2 id="pick-rim">인치</h2>
         <div class="choices" role="group" aria-labelledby="pick-rim">
           {rims.map((rim) => <button type="button" class="choice" data-pick="rim" data-value={rim} aria-pressed="false">{rim}인치</button>)}
         </div>
       </div>
       <p class="fit-status needs-js" role="status"></p>
-      {hybridNote && <p class="section-note">{hybridNote}</p>}
-      <p class="section-note">고성능 모델은 규격이 다를 수 있습니다. 목록에 그 이름이 없으면 타이어 옆면 숫자로 찾으세요.</p>
+      <details class="more">
+        <summary>내 차나 연식이 없나요?</summary>
+        {hasHybrid && <p>하이브리드라고 적히지 않은 연식은 하이브리드가 아닌 모델의 규격입니다.</p>}
+        <p>고성능 모델은 규격이 다를 수 있습니다. 목록에 없으면 옆면 숫자로 찾으세요.</p>
+        <a class="button-outline" href="/#dial">옆면 숫자로 찾기</a>
+      </details>
     </section>
     <section class="section">
       <h2>{name} 규격</h2>
       <p class="fit-check">타이어 옆면 숫자와 같은지 확인해 주세요</p>
-      {hybridNote && <p class="section-note">{hybridNote}</p>}
       <p class="fit-prompt" hidden>연식을 고르세요</p>
       <ul class="fits">
         {fits.map(({ years, rim, trim, notHybrid, front, rear, source, key }) => (
@@ -66,28 +67,22 @@ const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
               <>
                 <p class="fit-size">{position}{size}</p>
                 {knownSizes.has(size)
-                  ? <a class="button-solid" href={`/size/${sizeSlug(size)}/`}>{position}{size} 비교하기</a>
-                  : <p class="fit-missing">이 규격은 공단 자료에서 확인 안 됨. 타이어 옆면을 다시 확인해 주세요</p>}
+                  ? <a class="button-solid" href={`/size/${sizeSlug(size)}/`}>{position}타이어 비교하기</a>
+                  : <p class="fit-missing">공단 자료에서 확인 안 됨. 옆면을 다시 확인해 주세요</p>}
               </>
             ))}
-            <a class="fit-source" href={source} target="_blank" rel="noopener">규격 출처: {sourceName(source)}</a>
+            <a class="fit-source" href={source} target="_blank" rel="noopener">출처: {sourceName(source)}</a>
           </li>
         ))}
       </ul>
     </section>
     <section class="section">
-      <h2>목록에 없는 차</h2>
-      <p class="section-note">목록에 없는 차와 연식은 타이어 옆면 숫자로 찾을 수 있습니다.</p>
-      <a class="button-outline" href="/#dial">타이어 옆면 다이얼로 이동</a>
-    </section>
-    <section class="section">
-      <h2>함께 볼 질문</h2>
-      <p class="section-note">이 차를 두고 한 질문은 아닙니다.</p>
+      <h2>다른 타이어 질문</h2>
       <ul class="link-list"><li><a href={`/q/${question}/`}>{questions.find((q) => q.slug === question).text}</a></li></ul>
     </section>
     <section class="sheet fit-sheet">
       <h2>문의 문구</h2>
-      <p>대괄호 자리에 타이어 이름을 넣어 보내세요.</p>
+      <p>대괄호 자리에 타이어 이름을 넣으세요.</p>
       {inquiries.map(({ key, front, rear }) => (
         <div class="fit-inquiry" data-key={key}><Inquiry sizes={{ front, rear }} name="[타이어 이름]" /></div>
       ))}

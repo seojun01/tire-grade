@@ -1,4 +1,5 @@
 import { sizeSlug } from '../lib/grade.js'
+import { showCounts } from './dist.js'
 
 // ---- 고르기 ----
 
@@ -47,9 +48,11 @@ export function changeSize(sizes, from, part, value) {
   return size
 }
 
+export const compareText = (counts) => `추천 타이어 ${counts.reduce((a, b) => a + b)}종 비교하기`
+
 // ---- 원호의 모양과 움직임 (SVG 단위, 도, 밀리초) ----
 
-export const ARC = { width: 390, height: 146, cx: 195, cy: 310, textRadius: 234 }
+export const ARC = { width: 390, height: 176, cx: 195, cy: 310, textRadius: 234 }
 const STEP = 16 // 값 사이 각도
 const VISIBLE = 54 // 이보다 멀면 그리지 않는다
 const DRAG_START = 6 // px
@@ -70,9 +73,9 @@ const pull = (over) => (over * 0.35) / (1 + over * 0.65) // 끝에서 당길수�
 // ---- 다이얼 ----
 
 const PARTS = {
-  width: { choices: 'widths', label: '단면폭', object: '단면폭을', next: 'aspect' },
-  aspect: { choices: 'aspects', label: '편평비', object: '편평비를', next: 'rim' },
-  rim: { choices: 'rims', label: '휠 인치', object: '휠 인치를' },
+  width: { choices: 'widths', label: '단면폭', next: 'aspect' },
+  aspect: { choices: 'aspects', label: '편평비', next: 'rim' },
+  rim: { choices: 'rims', label: '휠 인치' },
 }
 const show = (part, value) => (part === 'rim' ? `R${value}` : `${value}`)
 
@@ -84,9 +87,9 @@ export function mountDial(root) {
   const status = root.querySelector('.dial-status')
   const link = root.querySelector('.dial-compare')
   const buttons = root.querySelectorAll('[data-part]')
-  const readouts = document.querySelectorAll('[data-dial-size]')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const sizes = root.dataset.sizes.split(' ')
+  const counts = root.dataset.counts.split(' ').map((list) => list.split(',').map(Number)) // sizes와 같은 순서
 
   let size = readSize(root.dataset.size)
   let settled = size // 멈춘 뒤의 규격. 굴리는 동안 뒤 항목은 여기서 가장 가까운 값을 찾는다
@@ -102,9 +105,11 @@ export function mountDial(root) {
   const last = () => options.length - 1
 
   function sync() {
-    const { label, object } = PARTS[part]
+    const { label } = PARTS[part]
     const text = writeSize(size)
-    readouts.forEach((el) => { el.textContent = text })
+    const found = counts[sizes.indexOf(text)]
+    showCounts(root, found)
+    link.textContent = compareText(found)
     link.href = `/size/${sizeSlug(text)}/`
     buttons.forEach((button) => {
       const own = button.dataset.part
@@ -118,10 +123,10 @@ export function mountDial(root) {
     stage.setAttribute('aria-valuenow', size[part])
     stage.setAttribute('aria-valuetext', `${label} ${size[part]}, 전체 규격 ${text}`)
     hint.textContent = next
-      ? `다음은 위 ${PARTS[next].label} 버튼을 눌러 맞춰 보세요`
+      ? `다음은 ${PARTS[next].label}, 위 숫자를 누르세요`
       : last()
-        ? `좌우로 밀거나 옆 숫자를 눌러 ${object} 맞추세요`
-        : `이 조합에서는 ${label} ${show(part, size[part])}만 고를 수 있습니다`
+        ? `밀어서 ${label} 맞추기`
+        : `이 조합의 ${label} 값은 ${show(part, size[part])}뿐입니다`
   }
 
   function turn(to) {

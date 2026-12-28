@@ -213,6 +213,7 @@ export function mountNotebook(root) {
     const passedSize = parseSize(passed.get('size') ?? '')
     if (passedSize && !state.size) {
       size.value = passedSize
+      $('tire-box').open = true // 넣어 둔 값이 접힌 채 숨지 않게 한다
       $('tire-status').textContent = `보던 규격 ${passedSize}을 넣었습니다. 저장을 눌러야 적힙니다`
     }
     if (depth !== null) {

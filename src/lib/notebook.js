@@ -112,10 +112,10 @@ export function parseDot(text, today = localDate()) {
 }
 
 export const REMINDERS = [
-  { id: 'rotation', title: '타이어 앞뒤 위치교환', when: '마지막 기록 6개월 뒤', note: '앞뒤 규격이 같은 차라면 위치교환을 하고 홈 깊이를 다시 재세요.' },
-  { id: 'age', title: '제조 4년 타이어 점검', when: '제조 4년 뒤', note: '갈라진 곳이 없는지 장착점에서 점검받으세요. 바꿔야 한다는 뜻은 아닙니다.' },
-  { id: 'rain', title: '장마 전 타이어 확인', when: '매년 6월 1일', note: '홈 깊이와 공기압을 확인하세요.' },
-  { id: 'snow', title: '눈 오기 전 타이어 확인', when: '매년 11월 15일', note: '홈 깊이와 공기압을 확인하고, 눈길을 다닌다면 겨울용 타이어를 준비하세요.' },
+  { id: 'rotation', title: '타이어 앞뒤 위치교환', when: '마지막 기록 6개월 뒤', note: '앞뒤 규격이 같은 차만. 홈 깊이도 다시 재세요.' },
+  { id: 'age', title: '제조 4년 타이어 점검', when: '제조 4년 뒤', note: '갈라진 곳이 있는지 점검. 꼭 바꾸라는 뜻은 아닙니다.' },
+  { id: 'rain', title: '장마 전 타이어 확인', when: '매년 6월 1일', note: '홈 깊이와 공기압 확인' },
+  { id: 'snow', title: '눈 오기 전 타이어 확인', when: '매년 11월 15일', note: '홈 깊이와 공기압 확인. 눈길을 다니면 겨울용 타이어 준비' },
 ]
 
 export function reminders(entries, dot, today = localDate()) {

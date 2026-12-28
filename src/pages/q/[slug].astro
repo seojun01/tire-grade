@@ -17,10 +17,10 @@ const { question } = Astro.props
 const { slug, text, answers } = question
 const named = tires.filter((t) => t.questions.includes(slug))
 const counts = [
-  ['젖은 노면이나 웨트 그립을 말한 답변', question.wetWord],
-  ['빗길 등급을 숫자로 말한 답변', question.wetGrade],
-  ['연비 등급을 숫자로 말한 답변', question.fuelGrade],
-  ['규격마다 등급이 다르다고 말한 답변', question.sizeVaries],
+  ['젖은 노면을 말함', question.wetWord],
+  ['빗길 등급을 숫자로 말함', question.wetGrade],
+  ['연비 등급을 숫자로 말함', question.fuelGrade],
+  ['규격마다 등급이 다르다고 말함', question.sizeVaries],
 ]
 ---
 
@@ -31,20 +31,18 @@ const counts = [
 >
   <main>
     <div class="intro">
-      <p class="page-bar"><span>AI에게 한 질문</span><span class="page-size">답변 {answers}건</span></p>
+      <p class="page-bar"><span>AI에게 한 질문</span><span class="page-size">최근 4주</span></p>
       <h1>{text}</h1>
-      <p class="intro-note">최근 4주 동안 모은 AI 답변 {answers}건이 등급을 얼마나 말했는지 셌습니다.</p>
     </div>
     <section class="section">
-      <h2>답변 {answers}건 가운데</h2>
+      <h2>AI 답변 {answers}건 가운데</h2>
       <dl class="counts">
         {counts.map(([label, n]) => <div><dt>{label}</dt><dd>{n}건</dd></div>)}
       </dl>
-      <p class="section-note">답변에서 해당 표현을 찾아 센 수입니다.</p>
     </section>
     <section class="section">
-      <h2>이 질문에서 추천된 타이어 {named.length}종</h2>
-      <p class="section-note">공단 자료와 이어진 타이어만 있습니다. 등급은 그 타이어의 모든 규격을 합친 범위이고, 언급 수는 이 질문만이 아니라 모든 타이어 질문을 합한 수입니다.</p>
+      <h2>추천된 타이어 {named.length}종</h2>
+      <p class="section-note">등급은 모든 규격의 범위, 언급은 타이어 질문 전체의 4주 합계입니다.</p>
       <ul class="link-list">
         {named.map((t) => (
           <li>
@@ -52,13 +50,12 @@ const counts = [
               <span class="tire-name">{t.name}</span>
               <span class="tire-line">
                 <span class="grade-pair"><LabelBadge kind="wet" range={wetRange(t.labels)} /><LabelBadge kind="fuel" range={fuelRange(t.labels)} /></span>
-                <span class="tire-mentions">4주 언급 {t.mentions4w}회</span>
+                <span class="tire-mentions">언급 {t.mentions4w}회</span>
               </span>
             </a>
           </li>
         ))}
       </ul>
-      <p class="section-note">AI 답변에 나왔지만 공단 자료와 이어지지 않은 이름은 어느 질문에서 나왔는지 나누지 않고 한곳에 모았습니다.</p>
       <a class="sheet-link" href="/about/#unmatched">등급을 잇지 못한 이름 보기</a>
     </section>
   </main>

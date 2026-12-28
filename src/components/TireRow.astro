@@ -11,15 +11,14 @@ const { row, size } = Astro.props
     <summary class="tire-summary">
       <span class="tire-line">
         <span class="tire-name">{row.name}</span>
-        <span class="tire-toggle"><span class="when-closed">라벨 {row.labels.length}개</span><span class="when-open">닫기</span></span>
+        <svg class="tire-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </span>
       <span class="tire-line">
         <span class="grade-pair"><LabelBadge kind="wet" range={row.wet} /><LabelBadge kind="fuel" range={row.fuel} /></span>
-        <span class="tire-mentions">4주 언급 {row.mentions4w}회</span>
+        <span class="tire-mentions">언급 {row.mentions4w}회</span>
       </span>
     </summary>
     <div class="sheet">
-      <a class="sheet-link" href={`/tire/${row.slug}/`}>모든 규격의 등급 보기</a>
       <ul class="labels">
         {row.labels.map((label) => (
           <li class="label">
@@ -32,7 +31,7 @@ const { row, size } = Astro.props
         ))}
       </ul>
       <Inquiry sizes={{ front: size }} name={row.name} />
-      <a class="sheet-link" href="/#regions">지역 장착점</a>
+      <p class="sheet-links"><a class="sheet-link" href={`/tire/${row.slug}/`}>다른 규격 등급</a><a class="sheet-link" href="/#regions">지역 장착점</a></p>
     </div>
   </details>
 </li>

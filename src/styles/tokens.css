@@ -57,6 +57,7 @@
   --text-2xl: 22px;
   --text-3xl: 26px;
   --text-readout: 40px;
+  --text-dial: clamp(42px, 13.5vw, 60px);
 
   /* 행간 */
   --leading-tight: 1.28;

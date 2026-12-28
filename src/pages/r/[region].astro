@@ -15,10 +15,10 @@ export function getStaticPaths() {
 const { region, regionName, questionSlug, weekStart, shops } = Astro.props
 const { stores, services } = splitShops(shops)
 const checks = [
-  '타이어 옆면 DOT 뒤 4자리 확인 (최근 6개월 이내 생산)',
-  '4짝 모두 같은 상품코드와 하중지수인지 확인',
-  '라벨의 빗길·연비 등급이 문의한 내용과 같은지 확인',
-  '공임·휠밸런스·얼라인먼트 포함 총액 확인',
+  'DOT 끝 4자리: 최근 6개월 이내 생산',
+  '4짝의 상품코드와 하중지수가 같음',
+  '빗길·연비 등급이 문의한 내용과 같음',
+  '공임, 휠밸런스, 얼라인먼트를 포함한 총액',
 ]
 ---
 
@@ -31,20 +31,19 @@ const checks = [
     <div class="intro">
       <p class="page-bar"><span>지역 장착점</span><span class="page-size">{regionName}</span></p>
       <h1>{regionName} 장착점</h1>
-      <p class="intro-note">방문 전에 상품코드와 최근 6개월 이내 DOT 재고를 확인하세요.</p>
       <a class="intro-link" href="/#regions">다른 지역 보기</a>
     </div>
     <section class="section">
       <h2>AI 답변에 나온 장착점 {stores.length}곳</h2>
-      <p class="section-note">{weekStart} 주 AI 답변에 이름이 나온 곳입니다. 순위도, 이 사이트의 추천도 아닙니다. AI가 없는 곳을 말했을 수 있으니 지도에서 실제로 있는지 확인하세요.</p>
+      <p class="section-note">추천이나 순위가 아닙니다. 실제로 있는 곳인지 지도에서 확인하세요.</p>
       <ul class="shop-list">
         {stores.map(({ name, mentions }) => (
           <li class="shop">
-            <span class="shop-name">{name}</span>
-            <span class="shop-mentions">AI 답변 {mentions}건에 언급</span>
-            <a class="shop-map" href={`https://map.naver.com/p/search/${encodeURIComponent(`${regionName} ${name}`)}`} rel="noopener" aria-label={`${name} 지도 보기`}>
+            <a class="shop-map" href={`https://map.naver.com/p/search/${encodeURIComponent(`${regionName} ${name}`)}`} rel="noopener">
+              <span class="shop-name">{name}</span>
+              <span class="shop-mentions">답변 {mentions}건</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
-              지도 보기
+              <span class="visually-hidden">지도 보기</span>
             </a>
           </li>
         ))}
@@ -53,26 +52,26 @@ const checks = [
     {services.length > 0 && (
       <section class="section">
         <h2>장착점이 아닌 이름</h2>
-        <p class="section-note">AI 답변에 함께 나온 앱, 온라인 서비스 같은 이름입니다. 찾아가서 장착하는 곳이 아닙니다.</p>
+        <p class="section-note">앱이나 온라인 서비스처럼 찾아가서 장착하는 곳이 아닙니다.</p>
         <ul class="shop-list">
           {services.map(({ name, mentions }) => (
-            <li class="shop">
+            <li class="shop shop-plain">
               <span class="shop-name">{name}</span>
-              <span class="shop-mentions">AI 답변 {mentions}건에 언급</span>
+              <span class="shop-mentions">답변 {mentions}건</span>
             </li>
           ))}
         </ul>
       </section>
     )}
     <section class="section">
-      <h2>장착 전 DOT 확인 목록 <output class="check-count needs-js">0/{checks.length} 확인됨</output></h2>
+      <h2>장착 전 확인 <output class="check-count needs-js">0/{checks.length} 확인됨</output></h2>
       <ul class="checks">
         {checks.map((text) => <li><label><input type="checkbox" autocomplete="off" /><span>{text}</span></label></li>)}
       </ul>
     </section>
     <section class="sheet">
       <h2>문의 문구</h2>
-      <p>대괄호 자리에 내 규격과 타이어 이름을 넣어 보내세요.</p>
+      <p>대괄호 자리를 채워 보내세요.</p>
       <Inquiry sizes={{ front: '[규격]' }} name="[타이어 이름]" />
     </section>
   </main>

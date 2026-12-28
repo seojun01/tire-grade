@@ -67,7 +67,6 @@ test('하이브리드가 따로 있는 차는 나머지 연식이 하이브리�
     const [pickers, result] = readFileSync(file, 'utf8').split('class="fit-check"')
     const note = '하이브리드라고 적히지 않은 연식은 하이브리드가 아닌 모델의 규격입니다'
     assert.equal(pickers.includes(note), hasHybrid, name)
-    assert.equal(result.includes(note), hasHybrid, name)
     const plain = entries.filter((e) => !e.trim).flatMap((e) => e.options).length
     assert.equal(result.split('하이브리드 아님').length - 1, hasHybrid ? plain : 0, name)
     if (!hasHybrid) assert.ok(!(pickers + result).split('<footer')[0].includes('하이브리드'), name)

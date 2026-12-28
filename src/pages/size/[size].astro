@@ -1,4 +1,5 @@
 ---
+import Dist from '../../components/Dist.astro'
 import SiteNav from '../../components/SiteNav.astro'
 import Source from '../../components/Source.astro'
 import TireRow from '../../components/TireRow.astro'
@@ -15,6 +16,11 @@ const { size } = Astro.props
 const rows = compareSize(tires, size)
 const summary = headline(size, rows)
 const groups = groupRows(rows, 'wet')
+const BASIS = {
+  wet: '빗길 등급별. 등급이 갈리면 나쁜 쪽으로 셉니다',
+  fuel: '연비 등급별. 등급이 갈리면 나쁜 쪽으로 셉니다',
+  balance: '빗길과 연비 중 나쁜 등급으로 셉니다',
+}
 ---
 
 <Base
@@ -24,24 +30,14 @@ const groups = groupRows(rows, 'wet')
 >
   <main>
     <div class="intro">
-      <p class="page-bar"><span>규격 비교</span><span class="page-size">{size}</span></p>
-      <h1>{summary}</h1>
-      <p class="intro-note">타이어 옆면 숫자가 {size}인지 확인하세요.</p>
-      <p class="intro-note">등급이 갈린 타이어는 범위로 표기하고, 나쁜 등급 기준으로 묶었습니다.</p>
-      {rows.length <= 1 && (
-        <p class="intro-warning">이 규격은 공단 자료에서 확인된 추천 타이어가 적습니다.</p>
-      )}
-      <div class="dist-bar" aria-hidden="true">
-        {groups.map((g) => <span class="dist-part" data-grade={g.grade} style={`flex-grow:${g.rows.length}`} hidden={!g.rows.length} />)}
-      </div>
-      <p class="dist-basis">빗길 등급 기준</p>
-      <ul class="dist-legend">
-        {groups.map((g) => <li>{g.grade}등급 <strong class="dist-count">{g.rows.length}</strong></li>)}
-      </ul>
+      <p class="page-bar"><span>규격 비교</span><a class="page-link" href="/#dial">규격 바꾸기</a></p>
+      <h1 class="size-title">{size}</h1>
+      <p class="intro-note">AI 추천 타이어 {rows.length}종. 옆면 숫자와 같은지 확인하세요.</p>
+      <Dist counts={groups.map((g) => g.rows.length)} basis={BASIS.wet} />
       <div class="tabs needs-js" role="group" aria-label="정렬 기준 선택">
-        <button type="button" data-mode="wet" data-basis="빗길 등급 기준" aria-pressed="true">빗길 안전</button>
-        <button type="button" data-mode="fuel" data-basis="연비 등급 기준" aria-pressed="false">연비</button>
-        <button type="button" data-mode="balance" data-basis="빗길·연비 중 나쁜 등급 기준" aria-pressed="false">균형</button>
+        <button type="button" data-mode="wet" data-basis={BASIS.wet} aria-pressed="true">빗길 안전</button>
+        <button type="button" data-mode="fuel" data-basis={BASIS.fuel} aria-pressed="false">연비</button>
+        <button type="button" data-mode="balance" data-basis={BASIS.balance} aria-pressed="false">균형</button>
       </div>
     </div>
     {groups.map((g) => (
@@ -56,6 +52,7 @@ const groups = groupRows(rows, 'wet')
 
 <script>
   import { groupRows } from '../../lib/grade.js'
+  import { showCounts } from '../../scripts/dist.js'
 
   const rows = [...document.querySelectorAll('.tire')].map((el) => ({
     el,
@@ -64,21 +61,19 @@ const groups = groupRows(rows, 'wet')
     mentions4w: Number(el.dataset.mentions),
   }))
   const sections = document.querySelectorAll('.group')
-  const parts = document.querySelectorAll('.dist-part')
-  const counts = document.querySelectorAll('.dist-count')
   const tabs = document.querySelectorAll('[data-mode]')
 
   tabs.forEach((tab) => tab.addEventListener('click', () => {
     tabs.forEach((t) => t.setAttribute('aria-pressed', t === tab))
     document.querySelector('.dist-basis').textContent = tab.dataset.basis
-    groupRows(rows, tab.dataset.mode).forEach((group, i) => {
+    const groups = groupRows(rows, tab.dataset.mode)
+    showCounts(document, groups.map((g) => g.rows.length))
+    groups.forEach((group, i) => {
       const count = group.rows.length
-      sections[i].hidden = parts[i].hidden = !count
+      sections[i].hidden = !count
       sections[i].querySelector('.group-title').textContent = group.title
       sections[i].querySelector('.group-count').textContent = `${count}종`
       sections[i].querySelector('.group-list').append(...group.rows.map((r) => r.el))
-      parts[i].style.flexGrow = count
-      counts[i].textContent = count
     })
   }))
 </script>
