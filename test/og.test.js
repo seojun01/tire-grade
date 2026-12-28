@@ -22,4 +22,5 @@ test('다른 페이지의 글', () => {
   assert.equal(ogText('r', { regionName: '춘천시', shops: [{ name: '공임나라' }, { name: '타이어픽' }, { name: '알엠모터스' }] }).title, '춘천시 타이어 장착점 2곳')
   assert.equal(ogText('car', { name: '쏘나타', rims: [16, 17] }).sub, '16·17인치, 제조사 취급설명서 기준')
   assert.ok(ogText('measure').title)
+  assert.ok(ogText('notebook').title)
 })

@@ -1,0 +1,147 @@
+---
+import '../styles/detail.css'
+import '../styles/notebook.css'
+import SiteNav from '../components/SiteNav.astro'
+import Source from '../components/Source.astro'
+import tires from '../data/tires.json'
+import Base from '../layouts/Base.astro'
+import { sizesOf } from '../lib/grade.js'
+import { REMINDERS } from '../lib/notebook.js'
+import { ogText } from '../lib/og.js'
+import { genrankUrl } from '../site.js'
+
+const { title } = ogText('notebook')
+const sides = [['front', '앞'], ['rear', '뒤']]
+---
+
+<Base
+  title={title}
+  description="앞뒤 타이어의 홈 깊이와 생산 주차를 이 브라우저에 적어 두고, 위치교환과 계절 점검 날짜를 캘린더 파일로 받습니다."
+  canonicalPath="/notebook/"
+>
+  <main class="notebook">
+    <div class="intro">
+      <p class="page-bar"><span>마모 수첩</span><span class="page-size" data-ref="size-now"></span></p>
+      <h1>{title}</h1>
+      <p class="intro-note">앞뒤 홈 깊이를 적어 두면 닳는 속도와 다음 할 일을 보여줍니다.</p>
+      <div class="depths needs-js">
+        {sides.map(([side, name]) => (
+          <div class="depth" data-side={side}>
+            <p>{name} 타이어</p>
+            <p class="depth-mm">기록 없음</p>
+            <p class="depth-zone"></p>
+            <p class="depth-wear"></p>
+          </div>
+        ))}
+      </div>
+      <p class="rotate-now" data-ref="rotate" hidden>앞뒤 깊이가 2mm 이상 차이 납니다. 앞뒤 규격이 같은 차라면 위치교환을 장착점에 물어보세요.</p>
+    </div>
+
+    <noscript>
+      <section class="section">
+        <p>깊이를 저장하고 일정 파일을 받으려면 자바스크립트를 켜야 합니다. 아래 시기는 달력에 직접 적어 두세요.</p>
+      </section>
+    </noscript>
+
+    <section class="section needs-js">
+      <div role="status">
+        <div class="blocked" data-ref="blocked" hidden>
+          <strong>이 브라우저에서는 저장되지 않습니다</strong>
+          <p>적은 값은 이 페이지를 닫으면 사라집니다. 일정 파일은 받을 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="offer" data-ref="offer" role="group" aria-labelledby="offer-title" hidden>
+        <p id="offer-title" data-ref="offer-text"></p>
+        <div class="pair">
+          {sides.map(([side, name]) => <button type="button" class="button-outline" data-fill={side}>{name} 타이어</button>)}
+        </div>
+      </div>
+
+      <h2>오늘 잰 깊이</h2>
+      <form class="card" data-ref="depth-form" novalidate>
+        <div class="pair">
+          {sides.map(([side, name]) => (
+            <div class="field">
+              <label for={side}>{name} 깊이 (mm)</label>
+              <input id={side} name={side} type="text" inputmode="decimal" autocomplete="off" aria-describedby="depth-error" />
+            </div>
+          ))}
+        </div>
+        <p class="field-error" id="depth-error"></p>
+        <button class="button-solid">기록 저장</button>
+        <p class="done" role="status" data-ref="depth-status"></p>
+      </form>
+      <p class="after"><a class="intro-link" href="/measure/">종이 마모 자로 재기</a></p>
+
+      <h2>내 타이어</h2>
+      <form class="card" data-ref="tire-form" data-sizes={sizesOf(tires).join(' ')} novalidate>
+        <div class="field">
+          <label for="dot">DOT 생산 주차 (끝 4자리)</label>
+          <input id="dot" name="dot" type="text" inputmode="numeric" autocomplete="off" aria-describedby="dot-hint dot-error" />
+          <p class="hint" id="dot-hint">앞 2자리는 주, 뒤 2자리는 연도입니다. 3524는 2024년 35주입니다.</p>
+          <p class="field-error" id="dot-error"></p>
+        </div>
+        <div class="field">
+          <label for="size">타이어 규격</label>
+          <input id="size" name="size" type="text" autocomplete="off" aria-describedby="size-hint size-error" />
+          <p class="hint" id="size-hint">옆면에 적힌 대로 적으세요. 예: 225/55R17</p>
+          <p class="field-error" id="size-error"></p>
+        </div>
+        <button class="button-solid">타이어 정보 저장</button>
+        <p class="done" role="status" data-ref="tire-status"></p>
+      </form>
+      <p class="size-unknown" data-ref="size-unknown" hidden></p>
+      <p class="after" data-ref="size-known" hidden><a class="intro-link" data-ref="size-link"></a></p>
+    </section>
+
+    <section class="section" data-ref="new" hidden>
+      <h2>이번 주 AI 추천에 새로 나온 타이어</h2>
+      <p class="section-note">적어 둔 규격으로 공단 등급이 확인된 타이어입니다.</p>
+      <ul class="link-list">
+        {tires.filter((t) => t.newThisWeek && t.labels.length).map((t) => (
+          <li data-sizes={sizesOf([t]).join(' ')}><a href={`/tire/${t.slug}/`}>{t.name}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>다음 할 일</h2>
+      <ul class="todo">
+        {REMINDERS.map(({ id, title, note, when }) => (
+          <li><span class="todo-title">{title}</span><span class="todo-when" data-when={id}>{when}</span><span class="todo-note">{note}</span></li>
+        ))}
+      </ul>
+      <div class="needs-js">
+        <a class="button-outline" data-ref="ics" download="tire-notebook.ics">일정 파일 받기 (.ics)</a>
+        <p class="hint">받은 파일을 열면 캘린더에 추가할 수 있습니다. 아이폰에서는 Safari의 다운로드 목록에서 파일을 누르세요. 열리지 않으면 위 날짜를 달력에 직접 적어 두세요.</p>
+      </div>
+    </section>
+
+    <section class="section needs-js">
+      <h2 tabindex="-1" data-ref="history-title">지난 기록</h2>
+      <p class="section-note">기록은 이 브라우저에만 있고, 브라우저 데이터를 지우면 함께 사라집니다. Safari는 한동안 열지 않은 사이트의 기록을 스스로 지울 수 있습니다.</p>
+      <p data-ref="empty">아직 기록이 없습니다.</p>
+      <ul class="history" data-ref="history"></ul>
+      <div data-ref="clear-box"><button type="button" class="button-outline" data-ref="clear">기록 모두 지우기</button></div>
+      <div class="confirm" role="group" aria-labelledby="confirm-text" data-ref="confirm" hidden>
+        <p id="confirm-text" data-ref="confirm-text"></p>
+        <div class="pair">
+          <button type="button" class="button-solid" data-ref="confirm-yes">지우기</button>
+          <button type="button" class="button-outline" data-ref="confirm-no">그대로 두기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <SiteNav />
+    <p class="own-source">수첩의 기록과 일정은 GenRank 자료를 쓰지 않습니다. 아래는 새로 나온 타이어와 규격 비교의 출처입니다.</p>
+    <Source href={genrankUrl('category')} />
+  </footer>
+</Base>
+
+<script>
+  import { mountNotebook } from '../scripts/notebook.js'
+
+  mountNotebook(document.querySelector('.notebook'))
+</script>

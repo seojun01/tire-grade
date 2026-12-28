@@ -16,8 +16,8 @@ export function mountMeasure(root) {
   const [notice, calibrate, cardRange, cardHint, stage, confirm, saveNote] =
     ['notice', 'calibrate', 'card-range', 'card-hint', 'stage', 'confirm', 'save-note'].map($)
   const [gauge, handle, depthRange, readout, record] = ['gauge', 'handle', 'depth-range', 'readout', 'record'].map($)
-  const [left, result, median, medianNote, label, text, compare] =
-    ['left', 'result', 'median', 'median-note', 'label', 'text', 'compare'].map($)
+  const [left, result, median, medianNote, label, text, compare, notebook] =
+    ['left', 'result', 'median', 'median-note', 'label', 'text', 'compare', 'notebook'].map($)
   const trialButtons = [...root.querySelectorAll('[data-trial]')]
   const bands = [...root.querySelectorAll('.band')]
   const cardLimits = [Number(cardRange.min), Number(cardRange.max)]
@@ -78,7 +78,7 @@ export function mountMeasure(root) {
 
     const remaining = trials.filter((t) => t === null).length
     say(left, remaining ? `${remaining}번 더 재면 결과가 나옵니다.` : '')
-    result.hidden = compare.hidden = !done
+    result.hidden = compare.hidden = notebook.hidden = !done
     root.classList.toggle('has-result', done)
     if (!done) return
     const mm = median3(trials)
@@ -91,6 +91,8 @@ export function mountMeasure(root) {
     say(text, found.text)
     bands.forEach((band, i) => band.toggleAttribute('data-active', VERDICTS[i] === found))
     compare.hidden = found.zone === 'ok'
+    notebook.hidden = !compare.hidden
+    notebook.href = `/notebook/#depth=${mm.toFixed(1)}`
   }
 
   function setCard(value) {

@@ -21,7 +21,7 @@ const localPath = (url) => decodeURIComponent(new URL(url, 'http://localhost').p
 
 test('데이터에 있는 만큼 페이지가 있다', () => {
   const expected = [
-    '/', '/about/', '/measure/',
+    '/', '/about/', '/measure/', '/notebook/',
     ...sizes.map((s) => `/size/${sizeSlug(s)}/`),
     ...tires.map((t) => `/tire/${t.slug}/`),
     ...questions.map((q) => `/q/${q.slug}/`),
@@ -100,6 +100,16 @@ test('마모 자는 스크립트 없이도 동전 확인과 마모 한계를 알
   assert.match(pick(html, /<main[^>]*>[\s\S]*?<noscript>([\s\S]*?)<\/noscript>/), /자바스크립트/)
   for (const part of ['1.6mm', '감투가 보이나요?', '감투가 보입니다', '감투가 가려집니다', 'GenRank 자료를 쓰지 않습니다']) assert.ok(html.includes(part), part)
   for (const page of pages) assert.ok(page.html.includes('href="/measure/"'), page.path)
+})
+
+test('마모 수첩은 스크립트 없이도 계절 점검을 알려주고 타이어 자료를 통째로 싣지 않는다', () => {
+  const { html } = pages.find((p) => p.path === '/notebook/')
+  assert.match(pick(html, /<main[^>]*>[\s\S]*?<noscript>([\s\S]*?)<\/noscript>/), /자바스크립트/)
+  for (const part of ['매년 6월 1일', '매년 11월 15일', '이 브라우저에서는 저장되지 않습니다', '기록과 일정은 GenRank 자료를 쓰지 않습니다']) assert.ok(html.includes(part), part)
+  const fresh = [...html.matchAll(/<li data-sizes="([^"]+)"[^>]*><a href="\/tire\/([^"]+)\/"/g)].map(([, own, slug]) => [decodeURIComponent(slug).normalize(), own])
+  assert.deepEqual(fresh, tires.filter((t) => t.newThisWeek && t.labels.length).map((t) => [t.slug.normalize(), [...new Set(t.labels.map((l) => l.size))].join(' ')]))
+  assert.ok(html.length < 60000, `${html.length}`)
+  for (const page of pages) assert.match(page.html, /href="\/notebook\/["#]/, page.path)
 })
 
 test('쓰지 않기로 한 말이 없다', () => {
