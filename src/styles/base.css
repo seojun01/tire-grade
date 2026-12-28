@@ -250,6 +250,8 @@ details[open] .when-closed, details:not([open]) .when-open { display: none; }
   transition: background-color var(--motion-fast) var(--ease-standard);
 }
 
+a.button-copy { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+
 .button-copy[data-copied="true"] { background: var(--grade-fuel-dark); }
 
 .inquiry-box {

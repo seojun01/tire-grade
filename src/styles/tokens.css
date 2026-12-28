@@ -21,6 +21,10 @@
   --grade-low-dark: #ff857a;
   --ruler-fill-dark: rgba(102, 194, 255, 0.14);
 
+  /* 옆면 다이얼 고무 */
+  --tire-block: #2b3138;
+  --tire-rim: #252a30;
+
   /* 라이트 표면·선·글자 (저눈부심 슬레이트 계열) */
   --surface-light: #f0f2f4;
   --surface-light-raised: #ffffff;

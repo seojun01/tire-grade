@@ -1,0 +1,94 @@
+---
+import '../styles/dial.css'
+import { sizeSlug } from '../lib/grade.js'
+import { ARC, nextChoices } from '../scripts/dial.js'
+
+const { sizes, size } = Astro.props
+const [, width, aspect, rim] = size.match(/(\d+)\/(\d+)R(\d+)/)
+const parts = [
+  { part: 'width', label: '단면폭', value: width },
+  { part: 'aspect', label: '편평비', value: aspect },
+  { part: 'rim', label: '휠 인치', value: `R${rim}` },
+]
+
+const { cx, cy, textRadius } = ARC
+const face = [
+  { r: 288, name: 'tread' },
+  { r: 274, name: 'shoulder' },
+  { r: 264, name: 'side' },
+  { r: 204, name: 'side' },
+  { r: 192, name: 'rim' },
+  { r: 184, name: 'lip' },
+]
+// 글자와 함께 도는 무늬: 점선 원 하나가 같은 간격의 돌기 한 바퀴다
+const marks = [
+  { r: 283.5, count: 72, width: 8, height: 9, name: 'block' },
+  { r: 282, count: 72, width: 1.5, height: 12, name: 'groove' },
+  { r: 266, count: 36, width: 2, height: 8, name: 'rib' },
+  { r: 204.5, count: 36, width: 1.8, height: 7, name: 'rib' },
+  { r: 183, count: 18, width: 3, height: 14, name: 'spoke' },
+]
+const linkSizes = (w) => sizes.filter((s) => s.startsWith(`${w}/`)).sort()
+---
+
+<section class="dial" data-sizes={sizes.join(' ')} data-size={size}>
+  <div class="dial-head">
+    <h2>타이어 옆면 다이얼</h2>
+    <span class="dial-size" data-dial-size>{size}</span>
+  </div>
+
+  <div class="dial-controls needs-js">
+    <div class="dial-parts" role="group" aria-label="조절할 규격 항목 선택">
+      {parts.map(({ part, label, value }, i) => (
+        <button type="button" class="dial-part" data-part={part} aria-pressed={i ? 'false' : 'true'}>
+          <span class="dial-part-label">{label} <span class="dial-part-next">다음</span></span>
+          <span class="dial-part-value">{value}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="dial-stage" role="slider" tabindex="0" aria-label="타이어 옆면 다이얼 단면폭" aria-valuenow={width}>
+      <svg viewBox={`0 0 ${ARC.width} ${ARC.height}`} aria-hidden="true">
+        <defs><path id="dial-arc" d={`M${cx - textRadius} ${cy}a${textRadius} ${textRadius} 0 0 1 ${2 * textRadius} 0`} /></defs>
+        {face.map(({ r, name }) => <circle class={`dial-face-${name}`} cx={cx} cy={cy} r={r} />)}
+        <g class="dial-rotor">
+          {marks.map(({ r, count, width, height, name }) => (
+            <circle
+              class={`dial-mark-${name}`}
+              cx={cx} cy={cy} r={r}
+              stroke-width={height}
+              stroke-dasharray={`${width} ${(2 * Math.PI * r) / count - width}`}
+              stroke-dashoffset={width / 2}
+            />
+          ))}
+        </g>
+        <g class="dial-values"></g>
+        <path class="dial-pointer" d={`M${cx} 20l-8-15h16z`} />
+        <path class="dial-needle" d={`M${cx} 24v14`} />
+      </svg>
+    </div>
+
+    <p class="dial-hint">좌우로 밀거나 옆 숫자를 눌러 단면폭을 맞추세요</p>
+  </div>
+
+  <a class="button-copy dial-compare" href={`/size/${sizeSlug(size)}/`}>이 규격 비교하기</a>
+
+  <noscript>
+    <div class="dial-list">
+      <p>다른 규격은 단면폭부터 고르세요.</p>
+      {nextChoices(sizes, {}).widths.map((w) => (
+        <details>
+          <summary>{w}</summary>
+          <ul>{linkSizes(w).map((s) => <li><a href={`/size/${sizeSlug(s)}/`}>{s}</a></li>)}</ul>
+        </details>
+      ))}
+      <p>목록에 없다면 이 규격은 공단 자료에서 확인 안 됨. 타이어 옆면을 다시 확인해 주세요</p>
+    </div>
+  </noscript>
+</section>
+
+<script>
+  import { mountDial } from '../scripts/dial.js'
+
+  mountDial(document.querySelector('.dial'))
+</script>

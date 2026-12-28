@@ -1,13 +1,83 @@
 ---
+import '../styles/home.css'
+import Dial from '../components/Dial.astro'
+import LabelBadge from '../components/LabelBadge.astro'
+import Source from '../components/Source.astro'
+import tires from '../data/tires.json'
+import Base from '../layouts/Base.astro'
+import { compareSize, groupRows, headline } from '../lib/grade.js'
+import { pickHero } from '../scripts/dial.js'
+import { SITE_NAME, genrankUrl } from '../site.js'
+
+const sizes = [...new Set(tires.flatMap((t) => t.labels.map((l) => l.size)))]
+const hero = pickHero(tires)
+
+// 갈라진 타이어가 없는 주에는 추천 타이어가 가장 많은 규격의 일반 비교를 보여준다
+const count = (size) => compareSize(tires, size).length
+const size = hero?.size ?? sizes.reduce((best, s) => (count(s) > count(best) ? s : best))
+const rows = compareSize(tires, size)
+
+const codes = (label) => label.code.split(',').map((c) => c.trim())
+const branches = Object.values(Object.groupBy(hero?.labels ?? [], (l) => `${l.wet}${l.fuel}`)).map((labels) => ({
+  wet: labels[0].wet,
+  fuel: labels[0].fuel,
+  specs: Object.entries(Object.groupBy(labels, (l) => l.load + l.speed)).map(([spec, same]) => ({
+    spec,
+    codes: [...new Set(same.flatMap(codes))],
+  })),
+})).sort((a, b) => a.wet - b.wet || a.fuel - b.fuel)
+
+const wetCount = new Set(branches.map((b) => b.wet)).size
+const title = hero
+  ? `이름도 크기도 같은 타이어인데, 빗길 등급이 ${{ 2: '둘', 3: '셋', 4: '넷' }[wetCount]}입니다`
+  : headline(size, rows)
 ---
 
-<html lang="ko">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>타이어 등급 비교</title>
-	</head>
-	<body>
-		<h1>타이어 등급 비교</h1>
-	</body>
-</html>
+<Base
+  title={title}
+  description="AI가 추천한 타이어를 규격별로 모아 한국에너지공단의 빗길·연비 등급으로 비교합니다."
+  canonicalPath="/"
+>
+  <main>
+    <div class="intro">
+      <p class="page-bar">
+        <span class="brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><circle cx="12" cy="12" r="4" /></svg>
+          {SITE_NAME}
+        </span>
+        <span class="page-size" data-dial-size>{size}</span>
+      </p>
+      <h1 class="home-title">{title}</h1>
+      <p class="fork-root"><span>{hero ? hero.tire.name : 'AI 추천 타이어'}</span> <span class="fork-size">{size}</span></p>
+      <ul class="fork">
+        {branches.map(({ wet, fuel, specs }) => (
+          <li class="fork-branch">
+            <span class="fork-dot" data-grade={wet}></span>
+            <div class="fork-card">
+              <span class="fork-grades"><LabelBadge kind="wet" range={[wet, wet]} /><LabelBadge kind="fuel" range={[fuel, fuel]} /></span>
+              <span class="fork-labels">
+                {specs.map(({ spec, codes }) => (
+                  <span class="label-codes">
+                    <span class="label-spec">{spec}</span>
+                    {codes.map((code) => code ? <span class="code">{code}</span> : <span class="code-missing">상품코드 표기 없음</span>)}
+                  </span>
+                ))}
+              </span>
+            </div>
+          </li>
+        ))}
+        {!hero && groupRows(rows, 'wet').filter((g) => g.rows.length).map((g) => (
+          <li class="fork-branch">
+            <span class="fork-dot" data-grade={g.grade}></span>
+            <div class="fork-card"><LabelBadge kind="wet" range={[g.grade, g.grade]} /> <span>{g.rows.length}종</span></div>
+          </li>
+        ))}
+      </ul>
+      <p class="fork-note">
+        1등급이 가장 좋고 4등급이 가장 낮습니다.{hero && ' 같은 이름이어도 상품코드마다 등급을 확인하세요.'}
+      </p>
+    </div>
+    <Dial sizes={sizes} size={size} />
+  </main>
+  <footer><Source href={genrankUrl('category')} /></footer>
+</Base>
