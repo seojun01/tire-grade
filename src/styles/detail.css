@@ -79,6 +79,22 @@
 .counts dd { flex: none; margin: 0; font-family: var(--font-num); font-size: 24px; font-weight: 800; }
 
 /* 지역 */
+.area-map { display: block; width: 100%; margin-bottom: var(--space-2); border-radius: var(--radius-lg); background: var(--season); }
+.area-map g path { fill: #f8fafc; stroke: #b6c6dc; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.area-map g path[data-on] { fill: var(--tile-2); }
+.area-map circle { fill: var(--surface-dark); }
+.area-map .area-pin { fill: var(--action); fill-rule: evenodd; stroke: #fff; stroke-width: 1.5; }
+.area-map text { font-size: 16px; font-weight: var(--weight-medium); fill: var(--text-light); paint-order: stroke; stroke: rgba(255, 255, 255, 0.75); stroke-width: 3px; }
+.area-map .here { font-weight: var(--weight-bold); }
+.section .cards { margin: 0; }
+.cards { display: grid; gap: var(--space-2); }
+.shop-card a { display: flex; flex-direction: column; gap: var(--space-2); height: 100%; padding: var(--space-3) 6px 6px; border-radius: 14px; background: var(--surface-light-raised); text-decoration: none; }
+.shop-card a:hover { box-shadow: var(--shadow-card); }
+.cards .shop-card .tire-name::before { content: none; }
+.shop-strip { display: flex; align-items: center; gap: 4px; min-height: 38px; margin-top: auto; padding: 0 var(--space-2); border-radius: 10px; background: var(--season); font-size: var(--text-sm); }
+.shop-strip svg { width: 19px; height: 19px; fill: none; stroke: var(--action); stroke-width: 2.2; }
+.shop-strip .shop-mentions { margin-left: auto; font-size: var(--text-xs); }
+
 .shop-map, .shop-plain { display: flex; align-items: center; gap: var(--space-3); min-height: 54px; padding: var(--space-2) var(--space-4); text-decoration: none; }
 .shop-name { flex: 1; font-weight: var(--weight-medium); }
 .shop-mentions { flex: none; font-size: var(--text-sm); color: var(--text-light-muted); }

@@ -1,0 +1,38 @@
+---
+import map from '../data/map.json'
+import { groupRegions } from '../lib/regions.js'
+
+const groups = groupRegions(map, Astro.props.regions)
+---
+
+<div class="region-pick">
+  <svg class="korea" viewBox="4 0 178 330" aria-hidden="true">
+    {map.groups.map((g) => <path d={g.path} data-group={g.id} />)}
+    {Object.values(map.places).map((p) => <circle cx={p.x} cy={p.y} r="2.2" />)}
+  </svg>
+  <div class="region-groups needs-js" role="group" aria-label="도 고르기">
+    {groups.map((g) => <button type="button" data-group={g.id} aria-pressed="false">{g.name}<small>{g.regions.length}</small></button>)}
+  </div>
+  <div class="region-lists">
+    {groups.map((g) => (
+      <div data-list={g.id}>
+        <h3>{g.name}</h3>
+        <ul>{g.regions.map((r) => <li><a href={`/r/${r.region}/`}>{r.regionName.split(/(?=특별)/).map((part) => <>{part}<wbr /></>)}</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector('.region-pick')
+  const marks = root.querySelectorAll('[data-group]')
+  const lists = root.querySelectorAll('[data-list]')
+
+  function pick(id) {
+    marks.forEach((el) => (el.matches('button') ? el.setAttribute('aria-pressed', el.dataset.group === id) : el.toggleAttribute('data-on', el.dataset.group === id)))
+    lists.forEach((el) => { el.hidden = el.dataset.list !== id })
+  }
+
+  pick() // 고르기 전에는 약도와 도 이름만 보인다
+  marks.forEach((el) => el.addEventListener('click', () => pick(el.dataset.group)))
+</script>

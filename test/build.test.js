@@ -11,7 +11,7 @@ const dist = new URL('../dist/', import.meta.url).pathname
 assert.ok(existsSync(dist), 'dist/가 없습니다. 먼저 npm run build를 돌리세요')
 
 const data = (name) => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)))
-const [cars, meta, questions, shops, tires, unmatched, winter] = ['cars', 'meta', 'questions', 'shops', 'tires', 'unmatched', 'winter'].map(data)
+const [cars, map, meta, questions, shops, tires, unmatched, winter] = ['cars', 'map', 'meta', 'questions', 'shops', 'tires', 'unmatched', 'winter'].map(data)
 const sizes = [...new Set(tires.flatMap((t) => t.labels.map((l) => l.size)))]
 
 const pages = readdirSync(dist, { recursive: true })
@@ -83,12 +83,14 @@ test('지역 페이지는 장착점이 아닌 이름을 나누고 지도에 잇�
   }
 })
 
-test('모든 페이지에서 지역 목록으로 가고, 47개 목록은 첫 화면에만 있다', () => {
+test('모든 페이지에서 지역 목록으로 가고, 47개 목록은 첫 화면에, 지역 페이지에는 같은 도의 지역만 있다', () => {
   const regionLinks = (html) => new Set([...html.matchAll(/href="(\/r\/[^"]+)"/g)].map(([, href]) => href)).size
   for (const { path, html } of pages) {
     if (path === '/') assert.match(html, /id="regions"/)
     else assert.match(html, /<nav[\s\S]*href="\/#regions"[\s\S]*<\/nav>/, path)
-    assert.equal(regionLinks(html), path === '/' ? shops.length : 0, path)
+    const region = path.match(/^\/r\/(.+)\/$/)?.[1]
+    const near = region ? Object.values(map.places).filter((p) => p.group === map.places[region].group).length - 1 : 0
+    assert.equal(regionLinks(html), path === '/' ? shops.length : near, path)
   }
 })
 

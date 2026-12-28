@@ -1,6 +1,7 @@
 ---
 import '../styles/detail.css'
 import '../styles/home.css'
+import RegionPicker from '../components/RegionPicker.astro'
 import Dial from '../components/Dial.astro'
 import LabelBadge from '../components/LabelBadge.astro'
 import SiteNav from '../components/SiteNav.astro'
@@ -65,10 +66,10 @@ const { title } = ogText('home', hero)
               <path class="tool-pin" d="M50 66S30 48 30 33a20 20 0 0 1 40 0c0 15-20 33-20 33z" />
               <path class="tool-hole" d="M50 33h.01" />
             </svg>
-            <span><strong>지역별 장착점</strong><span>{shops.length}개 지역에서 고르기</span></span>
+            <span><strong>지역별 장착점</strong><span>도를 고르고 {shops.length}개 지역으로</span></span>
             <svg class="tire-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </summary>
-          <ul>{shops.map((s) => <li><a href={`/r/${s.region}/`}>{s.regionName.split(/(?=특별)/).map((part) => <>{part}<wbr /></>)}</a></li>)}</ul>
+          <RegionPicker regions={shops} />
         </details>
       </div>
     </section>

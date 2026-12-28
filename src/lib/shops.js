@@ -10,3 +10,9 @@ export const splitShops = (shops) => ({
   stores: shops.filter((s) => !SERVICES.has(s.name)),
   services: shops.filter((s) => SERVICES.has(s.name)),
 })
+
+// "티스테이션 남춘천역점"처럼 지점 이름이 따로 있으면 나눈다. 카드에서 지점을 크게 쓴다
+export function splitBranch(name) {
+  const [, brand = '', branch = name] = name.match(/^(.*\S)\s+(\S+점)$/) ?? []
+  return { brand, branch }
+}

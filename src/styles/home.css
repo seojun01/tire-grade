@@ -32,6 +32,22 @@ a.tool .tool-art { width: 100%; margin-bottom: var(--space-3); }
 .tool-wide ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--space-2); padding: var(--space-3); }
 .tool-wide li a { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 4px; border-radius: var(--radius-md); background: var(--canvas-bg); font-weight: var(--weight-medium); line-height: 1.3; text-align: center; text-decoration: none; }
 
+/* 도별로 지역 고르기 */
+.region-pick { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3); }
+.korea { width: 100%; align-self: center; }
+.korea path { fill: var(--tile-2); stroke: var(--surface-light-raised); stroke-width: 1.5; stroke-linejoin: round; cursor: pointer; transition: fill var(--motion-fast) var(--ease-standard); }
+.korea path:hover { fill: #6f9ff8; }
+.korea path[data-on] { fill: var(--tile-1); }
+.korea circle { fill: #fff; pointer-events: none; }
+.region-groups { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: var(--space-2); }
+.region-groups button { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 52px; border-radius: var(--radius-md); background: var(--canvas-bg); font-weight: var(--weight-bold); }
+.region-groups small { font-family: var(--font-num); font-size: var(--text-base); font-weight: 600; color: var(--text-light-muted); }
+.region-groups [aria-pressed="true"] { background: var(--tile-1); color: #fff; }
+.region-groups [aria-pressed="true"] small { color: inherit; }
+.region-lists { grid-column: 1 / -1; }
+.region-lists h3 { margin-bottom: var(--space-2); font-size: var(--text-base); }
+.region-lists ul { padding: 0 0 var(--space-3); }
+
 /* 한 타이어가 등급별로 갈라지는 장면 */
 .split h2 { font-size: var(--text-xl); line-height: var(--leading-snug); }
 

@@ -3,9 +3,11 @@ import '../../styles/detail.css'
 import Inquiry from '../../components/Inquiry.astro'
 import SiteNav from '../../components/SiteNav.astro'
 import Source from '../../components/Source.astro'
+import map from '../../data/map.json'
 import regions from '../../data/shops.json'
 import Base from '../../layouts/Base.astro'
-import { splitShops } from '../../lib/shops.js'
+import { groupRegions, sketch } from '../../lib/regions.js'
+import { splitBranch, splitShops } from '../../lib/shops.js'
 import { genrankUrl } from '../../site.js'
 
 export function getStaticPaths() {
@@ -14,6 +16,11 @@ export function getStaticPaths() {
 
 const { region, regionName, questionSlug, weekStart, shops } = Astro.props
 const { stores, services } = splitShops(shops)
+const TOP = 6
+const lists = [stores.slice(0, TOP), stores.slice(TOP)]
+const area = sketch(map, region, regions)
+const group = groupRegions(map, regions).find((g) => g.regions.some((r) => r.region === region))
+const near = group.regions.filter((r) => r.region !== region)
 const checks = [
   'DOT 끝 4자리: 최근 6개월 이내 생산',
   '4짝의 상품코드와 하중지수가 같음',
@@ -32,21 +39,50 @@ const checks = [
       <h1>{regionName} 장착점</h1>
       <a class="intro-link" href="/#regions">다른 지역 보기</a>
     </div>
+    <section class="section area">
+      <h2>{group.name}</h2>
+      {area && (
+        <svg class="area-map" viewBox={`0 0 ${area.width} ${area.height}`} role="img" aria-label={`${group.name} 약도에서 ${regionName}의 자리`}>
+          <g transform={area.transform}>{map.groups.map((g) => <path d={g.path} data-on={g.id === area.group ? '' : undefined} />)}</g>
+          {area.dots.toReversed().map((d) => d.here
+            ? <path class="area-pin" transform={`translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})`} d="M0 0S-12-12-12-20a12 12 0 0 1 24 0C12-12 0 0 0 0zM0-24a4 4 0 1 0 0 8 4 4 0 0 0 0-8" />
+            : <circle cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r="4.5" />)}
+          {area.dots.map((d) => d.label && <text class:list={{ here: d.here }} x={d.label.x.toFixed(1)} y={d.label.y.toFixed(1)}>{d.name}</text>)}
+        </svg>
+      )}
+      <p class="section-note">장착점 위치는 카드의 지도에서 확인하세요.</p>
+      {near.length > 0 && (
+        <details class="more">
+          <summary>{group.name} 다른 지역 {near.length}곳</summary>
+          <ul class="choices">{near.map((r) => <li><a class="choice" href={`/r/${r.region}/`}>{r.regionName}</a></li>)}</ul>
+        </details>
+      )}
+    </section>
     <section class="lead section">
       <h2>AI 답변에 나온 장착점 {stores.length}곳</h2>
       <p class="section-note">추천이나 순위가 아닙니다. 실제로 있는 곳인지 지도에서 확인하세요.</p>
-      <ul class="shop-list">
-        {stores.map(({ name, mentions }) => (
-          <li class="shop">
-            <a class="shop-map" href={`https://map.naver.com/p/search/${encodeURIComponent(`${regionName} ${name}`)}`} rel="noopener">
-              <span class="shop-name">{name}</span>
-              <span class="shop-mentions">답변 {mentions}건</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
-              <span class="visually-hidden">지도 보기</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      {lists.filter((list) => list.length).map((list, i) => {
+        const cards = (
+          <ul class="cards">
+            {list.map(({ name, mentions }) => {
+              const { brand, branch } = splitBranch(name)
+              return (
+                <li class="shop-card">
+                  <a href={`https://map.naver.com/p/search/${encodeURIComponent(`${regionName} ${name}`)}`} rel="noopener">
+                    <span class="tire-name">{brand && <><small>{brand}</small>{' '}</>}{branch}</span>
+                    <span class="shop-strip">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                      <b>지도</b><span class="visually-hidden"> 보기,</span>
+                      <span class="shop-mentions">답변 {mentions}건</span>
+                    </span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        )
+        return i ? <details class="more"><summary>{list.length}곳 더 보기</summary>{cards}</details> : cards
+      })}
     </section>
     {services.length > 0 && (
       <section class="section">

@@ -60,6 +60,10 @@
   .page .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .page .compare-main > .list-more { width: calc(100% - var(--screen-pad-x)); }
 
+  /* 지역 고르기: 약도, 도, 지역을 나란히 */
+  .page .region-pick { grid-template-columns: 190px 300px minmax(0, 1fr); gap: var(--space-5); }
+  .page .region-lists { grid-column: auto; }
+
   /* 겨울 타이어: 겨울용과 올웨더를 나란히 */
   .page .winter > .lead { grid-row: 2; }
   .page .winter > .full { padding-left: var(--screen-pad-x); }
