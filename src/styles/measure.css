@@ -40,11 +40,24 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
   animation: film-bob 4s ease-in-out infinite alternate;
 }
 
-.has-result .film { opacity: 1; }
+.has-result[data-way="ruler"] .film { opacity: 1; }
 
 @keyframes film-bob { to { transform: translateY(6px); } }
 
-.no-script, .notice:not(:empty) { margin: 0 var(--screen-pad-x) var(--space-4); padding: var(--space-3); border: 1.5px solid var(--grade-mid-dark); border-radius: var(--radius-md); background: var(--surface-dark-raised); }
+.no-script, .notice:not(:empty) { margin: var(--space-4) var(--screen-pad-x) var(--space-4); padding: var(--space-3); border: 1.5px solid var(--grade-mid-dark); border-radius: var(--radius-md); background: var(--surface-dark-raised); }
+
+/* 방법 고르기: 고른 방법만 보인다. 스크립트가 없으면 눈으로 보는 방법만 나온다 */
+.measure:not([data-way="choose"]) > .choose,
+.measure:not([data-way="ruler"]) > .ruler-way,
+.measure:is([data-way="choose"], [data-way="ruler"]) > .coin,
+.measure:not([data-way="ruler"], [data-way="look"]) > .again,
+.measure[data-way="choose"] > .rain { display: none; }
+.choose { padding: var(--space-5) var(--screen-pad-x); }
+.choose .tools { margin-top: var(--space-3); }
+.choose circle { fill: var(--text-light); }
+.limit-bar { fill: var(--action); }
+.again { padding: var(--space-2) var(--screen-pad-x) 0; }
+.again a { text-decoration: none; }
 
 /* 동전이나 카드로 화면 맞추기 */
 .calibrate { padding: var(--space-5) var(--screen-pad-x); }
@@ -184,6 +197,9 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 .coin summary { display: flex; align-items: center; min-height: var(--touch-min); padding: 0 var(--space-3); border: 1px solid var(--border-dark-strong); border-radius: var(--radius-md); background: var(--surface-dark); font-weight: var(--weight-bold); cursor: pointer; list-style: none; }
 .coin summary::-webkit-details-marker { display: none; }
 .coin details[open] summary { border-color: var(--text-dark); background: var(--text-dark); color: #fff; }
+.coin.limit summary { gap: var(--space-3); padding: var(--space-2) var(--space-3); }
+.coin.limit .button-ghost { display: flex; align-items: center; justify-content: center; margin: 0 var(--space-3) var(--space-3); }
+.coin.limit svg { width: 80px; height: 40px; border-radius: var(--radius-sm); background: var(--tile-2); stroke: none; }
 .coin details p { padding: var(--space-2) var(--space-3); color: var(--text-dark); }
 
 .rain { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--screen-pad-x) var(--space-5); }

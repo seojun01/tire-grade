@@ -199,6 +199,24 @@ export function mountMeasure(root) {
   render()
 }
 
+// 주소의 #ruler, #look으로 방법을 고른다. 뒤로 가기로도 고르는 화면에 돌아온다
+export function mountWays(root) {
+  const titles = { choose: '.choose h2', look: '#limit-title' }
+
+  function show() {
+    const way = location.hash.slice(1)
+    root.dataset.way = ['ruler', 'look'].includes(way) ? way : 'choose'
+  }
+
+  addEventListener('hashchange', () => {
+    show()
+    const title = root.querySelector(titles[root.dataset.way] ?? '.ruler-way > section:not([hidden]) h2')
+    title.focus({ preventScroll: true })
+    scrollTo({ top: 0, behavior: 'instant' })
+  })
+  show()
+}
+
 export function mountRain(button) {
   let audio
 

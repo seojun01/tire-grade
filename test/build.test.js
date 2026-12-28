@@ -123,7 +123,8 @@ test('차 페이지의 첫 HTML에 모든 연식과 규격, 제조사 출처가 
 test('마모 자는 스크립트 없이도 동전 확인과 마모 한계를 알려주고 모든 페이지에서 이어진다', () => {
   const { html } = pages.find((p) => p.path === '/measure/')
   assert.match(pick(html, /<main[^>]*>[\s\S]*?<noscript>([\s\S]*?)<\/noscript>/), /자바스크립트/)
-  for (const part of ['1.6mm', '감투가 보이나요?', '감투가 보입니다', '감투가 가려집니다', 'GenRank 자료를 쓰지 않습니다']) assert.ok(html.includes(part), part)
+  assert.ok(!/<section class="coin[^>]*needs-js/.test(html))
+  for (const part of ['1.6mm', 'href="#ruler"', 'href="#look"', '막대가 낮습니다', '표면과 높이가 같습니다', '감투가 보이나요?', '감투가 보입니다', '감투가 가려집니다', 'GenRank 자료를 쓰지 않습니다']) assert.ok(html.includes(part), part)
   for (const page of pages) assert.ok(page.html.includes('href="/measure/"'), page.path)
 })
 
