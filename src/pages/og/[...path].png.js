@@ -1,7 +1,9 @@
+import cars from '../../data/cars.json'
 import meta from '../../data/meta.json'
 import questions from '../../data/questions.json'
 import shops from '../../data/shops.json'
 import tires from '../../data/tires.json'
+import { groupCars } from '../../lib/cars.js'
 import { compareSize, sizeSlug, sizesOf } from '../../lib/grade.js'
 import { ogImage } from '../../lib/og.js'
 import { pickHero } from '../../scripts/dial.js'
@@ -16,6 +18,7 @@ export function getStaticPaths() {
     ...tires.map((tire) => route('tire', tire, tire.slug)),
     ...questions.map((question) => route('q', question, question.slug)),
     ...shops.map((shop) => route('r', shop, shop.region)),
+    ...groupCars(cars).map((car) => route('car', car, car.slug)),
   ]
 }
 

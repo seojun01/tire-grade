@@ -31,7 +31,7 @@ const marks = [
 const linkSizes = (w) => sizes.filter((s) => s.startsWith(`${w}/`)).sort()
 ---
 
-<section class="dial" data-sizes={sizes.join(' ')} data-size={size}>
+<section class="dial" id="dial" data-sizes={sizes.join(' ')} data-size={size}>
   <div class="dial-head">
     <h2>타이어 옆면 다이얼</h2>
     <span class="dial-size" data-dial-size>{size}</span>

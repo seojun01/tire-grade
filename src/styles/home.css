@@ -67,3 +67,12 @@
 
 @keyframes fork-draw { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 @keyframes fork-spread { from { opacity: 0; transform: translateX(-8px); } }
+
+/* 내 차 고르기 */
+.cars { padding: var(--space-4) var(--screen-pad-x); }
+.cars h2 { margin-bottom: var(--space-2); font-size: var(--text-base); }
+.cars ul { margin-bottom: var(--space-3); border-top: 1px solid var(--border-light); }
+.cars a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 48px; padding: var(--space-2) 6px; border-bottom: 1px solid var(--border-light); text-decoration: none; }
+.cars a:hover { background: var(--surface-light-raised); }
+.cars p { color: var(--text-light-muted); }
+.car-rims { font-family: var(--font-num); font-weight: var(--weight-bold); color: var(--grade-wet); white-space: nowrap; }

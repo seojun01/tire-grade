@@ -26,3 +26,5 @@ python3 pipeline/build.py --fetch
 ```
 
 라벨 수나 지역 수가 이전의 95%보다 적으면 `src/data`를 바꾸지 않고 멈춥니다.
+
+차종별 규격(`src/data/cars.json`)은 자동으로 갱신되지 않습니다. 현대·기아 공식 취급설명서의 타이어 표를 보고 손으로 고치고, `source`에 그 주소를 적습니다.

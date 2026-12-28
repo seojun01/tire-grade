@@ -20,4 +20,5 @@ test('다른 페이지의 글', () => {
   assert.ok(ogText('home', null).title)
   assert.equal(ogText('q', { text: '질문?', answers: 24, wetGrade: 2 }).sub, 'AI 답변 24건 중 빗길 등급을 말한 답변 2건')
   assert.equal(ogText('r', { regionName: '춘천시', shops: [{}, {}] }).title, '춘천시 타이어 장착점 2곳')
+  assert.equal(ogText('car', { name: '쏘나타', rims: [16, 17] }).sub, '16·17인치, 제조사 취급설명서 기준')
 })

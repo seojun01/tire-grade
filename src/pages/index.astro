@@ -5,8 +5,10 @@ import Dial from '../components/Dial.astro'
 import LabelBadge from '../components/LabelBadge.astro'
 import SiteNav from '../components/SiteNav.astro'
 import Source from '../components/Source.astro'
+import cars from '../data/cars.json'
 import tires from '../data/tires.json'
 import Base from '../layouts/Base.astro'
+import { groupCars } from '../lib/cars.js'
 import { compareSize, groupRows, headline, sizesOf } from '../lib/grade.js'
 import { ogText } from '../lib/og.js'
 import { pickHero } from '../scripts/dial.js'
@@ -77,6 +79,15 @@ const title = hero ? ogText('home', hero).title : headline(size, rows)
       </p>
     </div>
     <Dial sizes={sizes} size={size} />
+    <section class="section cars">
+      <h2>내 차 고르기</h2>
+      <ul>
+        {groupCars(cars).map(({ slug, name, rims }) => (
+          <li><a href={`/car/${slug}/`}><span>{name}</span> <span class="car-rims">{rims[0]}~{rims[rims.length - 1]}인치</span></a></li>
+        ))}
+      </ul>
+      <p>목록에 없는 차는 위 다이얼을 타이어 옆면 숫자에 맞추세요.</p>
+    </section>
   </main>
   <footer><SiteNav home /><Source href={genrankUrl('category')} /></footer>
 </Base>

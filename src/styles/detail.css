@@ -135,3 +135,53 @@ main .intro-note { margin-bottom: 0; }
 ol.prose { margin: 0; list-style: decimal; }
 .prose li + li { margin-top: var(--space-2); }
 .names { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); color: var(--text-light-muted); }
+
+/* 내 차 */
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); margin-bottom: var(--space-4); }
+.choices-wide { grid-template-columns: repeat(2, 1fr); }
+
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 6px var(--space-2);
+  border: 1px solid var(--border-light-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-light-raised);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  text-align: center;
+  text-decoration: none;
+}
+
+.choice[aria-pressed="true"], .choice[aria-current] {
+  border-color: var(--surface-dark);
+  background: var(--surface-dark);
+  color: var(--text-dark);
+  font-weight: var(--weight-bold);
+}
+
+.fit-count { float: right; font-size: var(--text-sm); color: var(--grade-wet); }
+.fit-check { margin-bottom: var(--space-3); padding: var(--space-2) 10px; border: 1px solid var(--border-light-strong); border-radius: var(--radius-sm); font-weight: var(--weight-bold); }
+.fits { display: grid; gap: var(--space-3); }
+.fit { padding: var(--space-4) var(--space-4) var(--space-1); border: 1.5px solid var(--surface-dark); border-radius: var(--radius-lg); background: var(--surface-light-raised); }
+.fit-car { color: var(--text-light-muted); }
+.fit-size { font-family: var(--font-num); font-size: 32px; font-weight: var(--weight-bold); line-height: var(--leading-tight); color: var(--grade-wet); }
+.fit-missing { margin-bottom: var(--space-2); font-weight: var(--weight-bold); color: var(--grade-mid); }
+.fit-source { display: inline-flex; align-items: center; min-height: var(--touch-min); font-size: var(--text-sm); color: var(--text-light-muted); text-underline-offset: 3px; }
+
+.button-solid, .button-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-min);
+  border: 1.5px solid var(--surface-dark);
+  border-radius: var(--radius-md);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+}
+
+.button-solid { margin: var(--space-2) 0; background: var(--surface-dark); color: var(--text-dark); }
+.button-outline { background: var(--surface-light-raised); }

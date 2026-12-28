@@ -1,5 +1,7 @@
 ---
+import cars from '../data/cars.json'
 import shops from '../data/shops.json'
+import { groupCars } from '../lib/cars.js'
 
 const { home } = Astro.props
 ---
@@ -10,6 +12,14 @@ const { home } = Astro.props
       <summary>지역별 장착점</summary>
       <ul>{shops.map((s) => <li><a href={`/r/${s.region}/`}>{s.regionName}</a></li>)}</ul>
     </details>
-  ) : <a href="/">다른 규격 찾기</a>}
+  ) : (
+    <>
+      <a href="/">다른 규격 찾기</a>
+      <details>
+        <summary>내 차로 찾기</summary>
+        <ul>{groupCars(cars).map((car) => <li><a href={`/car/${car.slug}/`}>{car.name}</a></li>)}</ul>
+      </details>
+    </>
+  )}
   <a href="/about/">측정 기준과 한계</a>
 </nav>

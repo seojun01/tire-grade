@@ -26,6 +26,7 @@ const TEXT = {
   },
   q: ({ text, answers, wetGrade }) => ({ title: text, sub: `AI 답변 ${answers}건 중 빗길 등급을 말한 답변 ${wetGrade}건` }),
   r: ({ regionName, shops }) => ({ title: `${regionName} 타이어 장착점 ${shops.length}곳`, sub: 'AI 답변에 이름이 나온 장착점' }),
+  car: ({ name, rims }) => ({ title: `${name} 타이어 규격, 연식과 인치로 찾기`, sub: `${rims.join('·')}인치, 제조사 취급설명서 기준` }),
   about: ({ families, splitFamilies }) => ({
     title: `타이어 ${families}종 중 ${splitFamilies}종은 같은 규격에서도 빗길 등급이 갈립니다`,
     sub: '측정 기준과 한계',
@@ -53,7 +54,7 @@ export async function ogImage(kind, item) {
         box({ fontSize: 38, color: COLORS.accent }, sub),
       ]),
       box({ paddingTop: 28, borderTop: `2px solid ${COLORS.line}`, fontSize: 30, color: COLORS.muted },
-        `출처: GenRank.com${kind === 'r' ? '' : ', 한국에너지공단'}`),
+        `출처: GenRank.com${kind === 'r' ? '' : ', 한국에너지공단'}${kind === 'car' ? ', 제조사 취급설명서' : ''}`),
     ]),
     { width: WIDTH, height: HEIGHT, fonts },
   )

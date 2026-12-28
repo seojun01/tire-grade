@@ -1,0 +1,120 @@
+---
+import '../../styles/detail.css'
+import Inquiry from '../../components/Inquiry.astro'
+import SiteNav from '../../components/SiteNav.astro'
+import Source from '../../components/Source.astro'
+import cars from '../../data/cars.json'
+import questions from '../../data/questions.json'
+import tires from '../../data/tires.json'
+import Base from '../../layouts/Base.astro'
+import { carLabel, groupCars, sourceName } from '../../lib/cars.js'
+import { sizeSlug, sizesOf } from '../../lib/grade.js'
+import { genrankUrl } from '../../site.js'
+
+export function getStaticPaths() {
+  return groupCars(cars).map((car) => ({ params: { model: car.slug }, props: car }))
+}
+
+const { slug, name, question, rims, entries } = Astro.props
+const knownSizes = new Set(sizesOf(tires))
+const fits = entries.flatMap((entry) =>
+  entry.options.map((option) => ({ ...option, years: carLabel(entry), source: entry.source, key: `${option.front} ${option.rear ?? ''}` })))
+const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
+---
+
+<Base
+  title={`${name} 타이어 규격`}
+  description={`${name}의 연식과 휠 인치별 타이어 규격을 제조사 취급설명서에서 옮겨 적고, 규격마다 빗길·연비 등급 비교로 이었습니다.`}
+  canonicalPath={`/car/${slug}/`}
+>
+  <main>
+    <div class="intro">
+      <p class="page-bar"><span>내 차로 찾기</span><span class="page-size">{rims[0]}~{rims[rims.length - 1]}인치</span></p>
+      <h1>{name} 타이어 규격</h1>
+      <p class="intro-note">차종, 연식, 인치 순서로 고르세요.</p>
+    </div>
+    <section class="section">
+      <h2>1. 차종</h2>
+      <ul class="choices">
+        {groupCars(cars).map((car) => <li><a class="choice" href={`/car/${car.slug}/`} aria-current={car.slug === slug ? 'page' : undefined}>{car.name}</a></li>)}
+      </ul>
+      <div class="needs-js">
+        <h2 id="pick-years">2. 연식</h2>
+        <div class="choices choices-wide" role="group" aria-labelledby="pick-years">
+          {entries.map((entry) => <button type="button" class="choice" data-pick="years" data-value={carLabel(entry)} aria-pressed="false">{carLabel(entry)}</button>)}
+        </div>
+        <h2 id="pick-rim">3. 인치</h2>
+        <div class="choices" role="group" aria-labelledby="pick-rim">
+          {rims.map((rim) => <button type="button" class="choice" data-pick="rim" data-value={rim} aria-pressed="false">{rim}인치</button>)}
+        </div>
+      </div>
+      <p class="section-note">하이브리드와 고성능 모델은 규격이 다를 수 있습니다. 연식 목록에 그 이름이 없으면 타이어 옆면 숫자로 찾으세요.</p>
+    </section>
+    <section class="section">
+      <h2>{name} 규격 <output class="fit-count needs-js">{fits.length}개</output></h2>
+      <p class="fit-check">타이어 옆면 숫자와 같은지 확인해 주세요</p>
+      <ul class="fits">
+        {fits.map(({ years, rim, trim, front, rear, source, key }) => (
+          <li class="fit" data-years={years} data-rim={rim} data-key={key}>
+            <p class="fit-car">{years} · {rim}인치{trim && ` · ${trim}`}</p>
+            {(rear ? [['앞 ', front], ['뒤 ', rear]] : [['', front]]).map(([position, size]) => (
+              <>
+                <p class="fit-size">{position}{size}</p>
+                {knownSizes.has(size)
+                  ? <a class="button-solid" href={`/size/${sizeSlug(size)}/`}>{position}{size} 비교하기</a>
+                  : <p class="fit-missing">이 규격은 공단 자료에서 확인 안 됨. 타이어 옆면을 다시 확인해 주세요</p>}
+              </>
+            ))}
+            <a class="fit-source" href={source} target="_blank" rel="noopener">규격 출처: {sourceName(source)}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="section">
+      <h2>목록에 없는 차</h2>
+      <p class="section-note">목록에 없는 차와 연식은 타이어 옆면 숫자로 찾을 수 있습니다.</p>
+      <a class="button-outline" href="/#dial">타이어 옆면 다이얼로 이동</a>
+    </section>
+    <section class="section">
+      <h2>함께 볼 질문</h2>
+      <p class="section-note">이 차를 두고 한 질문은 아닙니다.</p>
+      <ul class="link-list"><li><a href={`/q/${question}/`}>{questions.find((q) => q.slug === question).text}</a></li></ul>
+    </section>
+    <section class="sheet">
+      <h2>문의 문구</h2>
+      <p>대괄호 자리에 타이어 이름을 넣어 보내세요.</p>
+      {inquiries.map(({ key, front, rear }) => (
+        <div class="fit-inquiry" data-key={key}><Inquiry sizes={{ front, rear }} name="[타이어 이름]" /></div>
+      ))}
+    </section>
+  </main>
+  <footer><SiteNav /><Source href={genrankUrl('question', question)} /></footer>
+</Base>
+
+<script>
+  const buttons = [...document.querySelectorAll('[data-pick]')]
+  const fits = [...document.querySelectorAll('.fit')]
+  const inquiries = document.querySelectorAll('.fit-inquiry')
+  const count = document.querySelector('.fit-count')
+  const picked = {}
+  const matches = (fit, { years, rim }) => (!years || fit.dataset.years === years) && (!rim || fit.dataset.rim === rim)
+
+  function narrow() {
+    if (!fits.some((fit) => matches(fit, picked))) picked.rim = undefined // 바꾼 연식에 없는 인치
+    buttons.forEach((button) => {
+      const { pick, value } = button.dataset
+      button.setAttribute('aria-pressed', picked[pick] === value)
+      if (pick === 'rim') button.hidden = !fits.some((fit) => matches(fit, { years: picked.years, rim: value }))
+    })
+    fits.forEach((fit) => { fit.hidden = !matches(fit, picked) })
+    const shown = fits.filter((fit) => !fit.hidden)
+    inquiries.forEach((el) => { el.hidden = !shown.some((fit) => fit.dataset.key === el.dataset.key) })
+    count.textContent = `${shown.length}개`
+  }
+
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const { pick, value } = button.dataset
+    picked[pick] = picked[pick] === value ? undefined : value
+    narrow()
+  }))
+</script>

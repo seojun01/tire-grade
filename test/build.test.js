@@ -2,13 +2,14 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
+import { carLabel, groupCars } from '../src/lib/cars.js'
 import { sizeSlug } from '../src/lib/grade.js'
 
 const dist = new URL('../dist/', import.meta.url).pathname
 assert.ok(existsSync(dist), 'dist/가 없습니다. 먼저 npm run build를 돌리세요')
 
 const data = (name) => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)))
-const [meta, questions, shops, tires] = ['meta', 'questions', 'shops', 'tires'].map(data)
+const [cars, meta, questions, shops, tires] = ['cars', 'meta', 'questions', 'shops', 'tires'].map(data)
 const sizes = [...new Set(tires.flatMap((t) => t.labels.map((l) => l.size)))]
 
 const pages = readdirSync(dist, { recursive: true })
@@ -24,8 +25,9 @@ test('데이터에 있는 만큼 페이지가 있다', () => {
     ...tires.map((t) => `/tire/${t.slug}/`),
     ...questions.map((q) => `/q/${q.slug}/`),
     ...shops.map((s) => `/r/${s.region}/`),
+    ...groupCars(cars).map((c) => `/car/${c.slug}/`),
   ]
-  for (const list of [sizes, tires, questions, shops]) assert.ok(list.length > 0)
+  for (const list of [sizes, tires, questions, shops, cars]) assert.ok(list.length > 0)
   assert.deepEqual(pages.map((p) => p.path).sort(), expected.map((p) => p.normalize()).sort())
 })
 
@@ -55,6 +57,19 @@ test('출처와 측정 주가 있고 검색을 막지 않는다', () => {
     assert.ok(!html.includes('noindex'), path)
   }
   assert.match(readFileSync(`${dist}404.html`, 'utf8'), /noindex/)
+})
+
+test('차 페이지의 첫 HTML에 모든 연식과 규격, 제조사 출처가 있다', () => {
+  for (const { slug, name, entries } of groupCars(cars)) {
+    const { html } = pages.find((p) => p.path === `/car/${slug}/`)
+    assert.ok(html.includes('타이어 옆면 숫자와 같은지 확인해 주세요'), name)
+    const rows = html.split('<li class="fit"').slice(1)
+    const options = entries.flatMap((e) => e.options.map((o) => ({ ...o, label: carLabel(e), source: e.source })))
+    assert.equal(rows.length, options.length, name)
+    options.forEach(({ label, rim, front, rear, source }, i) => {
+      for (const part of [`${label} · ${rim}인치`, front, rear ?? '', `href="${source}"`]) assert.ok(rows[i].includes(part), `${name} ${label} ${part}`)
+    })
+  }
 })
 
 test('쓰지 않기로 한 말이 없다', () => {
