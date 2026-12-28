@@ -2,6 +2,7 @@
 import '../../styles/detail.css'
 import Codes from '../../components/Codes.astro'
 import LabelBadge from '../../components/LabelBadge.astro'
+import QuestionLinks from '../../components/QuestionLinks.astro'
 import SiteNav from '../../components/SiteNav.astro'
 import Source from '../../components/Source.astro'
 import questions from '../../data/questions.json'
@@ -68,9 +69,7 @@ const wetGrades = [...new Set(labels.map((l) => l.wet))].sort()
     </section>
     <section class="follow section" id="questions">
       <h2>이 타이어를 추천한 질문</h2>
-      <ul class="link-list">
-        {questions.filter((q) => asked.includes(q.slug)).map((q) => <li><a href={`/q/${q.slug}/`}>{q.text}</a></li>)}
-      </ul>
+      <QuestionLinks questions={questions.filter((q) => asked.includes(q.slug))} />
     </section>
   </main>
   <footer><SiteNav /></footer>

@@ -1,0 +1,9 @@
+---
+// 데이터 바로 옆에 두는 링크. 맨 아래 출처(Source)와 따로, 그 수가 나온 질문으로 보낸다
+import meta from '../data/meta.json'
+import { genrankUrl } from '../site.js'
+
+const { question, week = meta.weekStart } = Astro.props
+---
+
+<p class="genrank-link"><a href={genrankUrl(question)} target="_blank" rel="noopener">GenRank.com에서 답변 보기</a> <time datetime={week}>{week}</time> 주</p>

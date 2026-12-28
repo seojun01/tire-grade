@@ -1,5 +1,6 @@
 ---
 import '../../styles/detail.css'
+import GenrankLink from '../../components/GenrankLink.astro'
 import Inquiry from '../../components/Inquiry.astro'
 import SiteNav from '../../components/SiteNav.astro'
 import Source from '../../components/Source.astro'
@@ -86,6 +87,7 @@ const checks = [
     <section class="lead section">
       <h2>AI 답변에 나온 장착점 {stores.length}곳</h2>
       <p class="section-note">추천이나 순위가 아닙니다. 실제로 있는 곳인지 지도에서 확인하세요.</p>
+      <GenrankLink question={questionSlug} week={weekStart} />
       {lists.filter((list) => list.length).map((list, i) => {
         const cards = (
           <ul class="cards">

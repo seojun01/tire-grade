@@ -4,16 +4,18 @@ import '../styles/home.css'
 import RegionPicker from '../components/RegionPicker.astro'
 import CarList from '../components/CarList.astro'
 import Dial from '../components/Dial.astro'
+import GenrankLink from '../components/GenrankLink.astro'
 import LabelBadge from '../components/LabelBadge.astro'
 import SiteNav from '../components/SiteNav.astro'
 import Source from '../components/Source.astro'
 import cars from '../data/cars.json'
+import meta from '../data/meta.json'
 import questions from '../data/questions.json'
 import shops from '../data/shops.json'
 import tires from '../data/tires.json'
 import Base from '../layouts/Base.astro'
 import { groupCars } from '../lib/cars.js'
-import { compareSize, sizesOf } from '../lib/grade.js'
+import { bindName, compareSize, fuelRange, sizesOf, wetRange } from '../lib/grade.js'
 import { ogText, splitText } from '../lib/og.js'
 import { pickHero } from '../scripts/dial.js'
 import { genrankUrl } from '../site.js'
@@ -30,6 +32,8 @@ const branches = [...new Map((hero?.labels ?? []).map((l) => [`${l.wet}${l.fuel}
 const sum = (key) => questions.reduce((total, q) => total + q[key], 0)
 const answers = sum('answers')
 const counts = [['젖은 노면을 말함', sum('wetWord')], ['빗길 등급을 숫자로 말함', sum('wetGrade')], ['규격마다 다르다고 말함', sum('sizeVaries')]]
+const fresh = tires.filter((t) => t.newThisWeek && t.labels.length)
+const [, month, day] = meta.weekStart.split('-').map(Number)
 const { title } = ogText('home', hero)
 
 // 차체 모양만 나눈 그림 [차체, 창문]. 특정 차의 실제 모습은 아니다
@@ -79,8 +83,9 @@ const models = groupCars(cars)
       <div>
         <h2>AI 답변 {answers}건을 세어 보니</h2>
         <dl class="proof-counts">
-          {counts.map(([label, n]) => <div><dt>{label}</dt><dd>{n}<small>건</small></dd></div>)}
+          {counts.map(([label, n]) => <div style={`--share: ${n / answers}`}><dt>{label}</dt><dd>{n}<small>건</small></dd></div>)}
         </dl>
+        <GenrankLink />
         <a class="sheet-link" href="/about/#questions">질문별로 보기</a>
       </div>
       {hero && (
@@ -98,6 +103,21 @@ const models = groupCars(cars)
         </div>
       )}
     </section>
+    {fresh.length > 0 && (
+      <section class="section">
+        <h2>{month}월 {day}일 주에 새로 추천된 타이어</h2>
+        <ul class="link-list tire-links fresh">
+          {fresh.map((t) => (
+            <li>
+              <a href={`/tire/${t.slug}/`}>
+                <span class="tire-name">{bindName(t.name)}</span>
+                <span class="grade-pair"><LabelBadge kind="wet" range={wetRange(t.labels)} /><LabelBadge kind="fuel" range={fuelRange(t.labels)} /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <section class="section">
       <h2>내 타이어 살피기</h2>
       <div class="tools">

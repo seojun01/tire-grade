@@ -1,0 +1,14 @@
+---
+import { genrankUrl } from '../site.js'
+
+const { questions } = Astro.props
+---
+
+<ul class="link-list question-links">
+  {questions.map(({ slug, text }) => (
+    <li>
+      <a href={`/q/${slug}/`}>{text}</a>
+      <a href={genrankUrl(slug)} target="_blank" rel="noopener" aria-label={`GenRank.com에서 "${text}" 답변 보기`}>GenRank</a>
+    </li>
+  ))}
+</ul>

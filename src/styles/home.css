@@ -63,12 +63,14 @@ a.tool .tool-art { width: 100%; margin-bottom: var(--space-3); }
 
 /* AI 답변을 센 수와, 한 타이어의 등급이 여러 개인 예 */
 .proof { display: grid; gap: var(--space-5); }
-.proof-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: 0; }
-.proof-counts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; padding: var(--space-3) 10px; border-radius: var(--radius-md); background: var(--surface-light-raised); }
-.proof-counts dt { font-size: var(--text-sm); line-height: 1.35; color: var(--text-light-muted); }
-.proof-counts dd { margin: 0; font-family: var(--font-num); font-size: 44px; font-weight: 800; line-height: 1; }
+.proof-counts { display: grid; gap: var(--space-5); margin: 0; padding: var(--space-5) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-light-raised); }
+.proof-counts div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+.proof-counts dt { font-weight: var(--weight-medium); }
+.proof-counts dd { margin: 0; font-family: var(--font-num); font-size: 34px; font-weight: 800; line-height: 1; }
 .proof-counts small { margin-left: 2px; font-family: var(--font-body); font-size: var(--text-sm); }
 .proof-counts div:last-child dd { color: var(--action); }
+/* 타이어 홈 무늬 막대: 전체 길이가 답변 전부다 */
+.proof-counts div::after { content: ''; flex: 0 0 100%; height: 22px; margin-top: var(--space-2); background: linear-gradient(90deg, var(--tile-1) calc(var(--share) * 100%), var(--tile-3) 0); mask: repeating-linear-gradient(105deg, #000 0 8px, transparent 8px 11px); }
 .split p { margin-top: var(--space-2); color: var(--text-light-muted); }
 .split-card { display: block; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-dark); color: var(--text-dark); text-decoration: none; }
 .split-name { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); font-size: var(--text-lg); font-weight: var(--weight-bold); }

@@ -1,5 +1,6 @@
 ---
 import '../../styles/detail.css'
+import GenrankLink from '../../components/GenrankLink.astro'
 import LabelBadge from '../../components/LabelBadge.astro'
 import SiteNav from '../../components/SiteNav.astro'
 import Source from '../../components/Source.astro'
@@ -38,6 +39,7 @@ const counts = [
       <dl class="counts">
         {counts.map(([label, n]) => <div><dt>{label}</dt><dd>{n}건</dd></div>)}
       </dl>
+      <GenrankLink question={slug} />
     </section>
     <section class="section">
       <h2>추천된 타이어 {named.length}종</h2>

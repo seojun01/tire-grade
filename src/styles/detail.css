@@ -183,3 +183,8 @@ ol.prose { margin: 0; list-style: decimal; }
 .car-all .choices { margin-bottom: 0; }
 .more.car-all { margin-bottom: var(--space-4); }
 .more.car-all summary { margin-top: var(--space-2); border-radius: var(--radius-md); background: var(--surface-light-raised); font-weight: var(--weight-bold); color: var(--text-light); text-align: center; text-decoration: none; }
+
+/* 질문과 그 질문의 GenRank 페이지 */
+.question-links li { display: flex; }
+.question-links a:first-child { flex: 1; }
+.question-links a:last-child { flex: none; font-size: var(--text-sm); color: var(--grade-wet-light); text-decoration: underline; text-underline-offset: 3px; }

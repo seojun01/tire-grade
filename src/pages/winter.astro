@@ -1,5 +1,6 @@
 ---
 import '../styles/detail.css'
+import GenrankLink from '../components/GenrankLink.astro'
 import SiteNav from '../components/SiteNav.astro'
 import Source from '../components/Source.astro'
 import WinterList from '../components/WinterList.astro'
@@ -13,8 +14,8 @@ import { genrankUrl } from '../site.js'
 const TOP = 6
 const all = winterTires(winter, tires, unmatched)
 const groups = [
-  { kind: 'winter', title: '겨울용', note: '눈길과 빙판을 자주 달릴 때. 봄에 다시 바꿔 끼웁니다.' },
-  { kind: 'allweather', title: '올웨더 (사계절용)', note: '눈이 가끔 올 때. 1년 내내 쓰지만 빙판에는 겨울용이 낫습니다.' },
+  { kind: 'winter', question: 'tires-winter-driving-ko', title: '겨울용', note: '눈길과 빙판을 자주 달릴 때. 봄에 다시 바꿔 끼웁니다.' },
+  { kind: 'allweather', question: 'all-weather-car-tires', title: '올웨더 (사계절용)', note: '눈이 가끔 올 때. 1년 내내 쓰지만 빙판에는 겨울용이 낫습니다.' },
 ].map((g) => ({ ...g, rows: all.filter((t) => t.kind === g.kind) })).filter((g) => g.rows.length)
 ---
 
@@ -30,10 +31,11 @@ const groups = [
       <p class="intro-note">AI가 많이 말한 순서입니다. 성능 순위가 아닙니다.</p>
       <a class="intro-link" href="/">내 규격 고르기</a>
     </div>
-    {groups.map(({ kind, title, note, rows }) => (
+    {groups.map(({ kind, question, title, note, rows }) => (
       <section class:list={['section', { lead: kind === 'winter' }]} data-kind={kind}>
         <h2>{title} {rows.length}종</h2>
         <p class="section-note">{note}</p>
+        <GenrankLink question={question} />
         <WinterList rows={rows.slice(0, TOP)} />
         {rows.length > TOP && (
           <details class="more">

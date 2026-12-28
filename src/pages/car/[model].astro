@@ -2,6 +2,7 @@
 import '../../styles/detail.css'
 import CarList from '../../components/CarList.astro'
 import Inquiry from '../../components/Inquiry.astro'
+import QuestionLinks from '../../components/QuestionLinks.astro'
 import SiteNav from '../../components/SiteNav.astro'
 import Source from '../../components/Source.astro'
 import cars from '../../data/cars.json'
@@ -85,7 +86,7 @@ const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
     </section>
     <section class="section">
       <h2>AI에게 물은 질문</h2>
-      <ul class="link-list"><li><a href={`/q/${question}/`}>{questions.find((q) => q.slug === question).text}</a></li></ul>
+      <QuestionLinks questions={questions.filter((q) => q.slug === question)} />
     </section>
     <section class="section fit-sheet">
       <h2>문의 문구</h2>
