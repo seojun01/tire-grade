@@ -1,6 +1,37 @@
 /* 첫 화면 */
 .home-title { padding: 0 var(--screen-pad-x) var(--space-3); font-size: 25px; text-align: center; }
 
+/* 살피는 도구 카드 */
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.tool { overflow: hidden; border-radius: var(--radius-lg); background: var(--surface-light-raised); text-decoration: none; }
+a.tool { display: flex; flex-direction: column; padding-bottom: var(--space-3); }
+.tool strong { display: block; font-size: var(--text-lg); line-height: 1.3; color: var(--text-light); }
+.tool span { font-size: var(--text-sm); line-height: 1.4; color: var(--text-light-muted); }
+a.tool strong, a.tool span { padding: 0 var(--space-3); }
+.tool:active { background: var(--tile-empty); }
+.tool summary:focus-visible { outline-offset: -3px; border-radius: var(--radius-lg); }
+
+.tool-art { display: block; background: var(--tile-2); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+a.tool .tool-art { width: 100%; margin-bottom: var(--space-3); }
+.tool-tire { fill: var(--art-rubber); }
+.tool-paper { fill: #fff; }
+.tool-line { stroke: var(--action); stroke-width: 4; }
+.tool-tick { stroke: var(--text-light); stroke-width: 3; }
+.tool .tool-tire + .tool-paper ~ .tool-tick { stroke: #fff; }
+.tool-dot { stroke: var(--text-light); stroke-width: 9; }
+.tool-road { stroke: #fff; stroke-width: 9; }
+.tool-pin { fill: var(--action); }
+.tool-hole { stroke: #fff; stroke-width: 15; }
+
+.tool-wide { grid-column: 1 / -1; }
+.tool-wide summary { display: flex; align-items: center; gap: var(--space-3); padding-right: var(--space-3); list-style: none; cursor: pointer; }
+.tool-wide summary::-webkit-details-marker { display: none; }
+.tool-wide summary > span { flex: 1; }
+.tool-wide .tool-art { flex: none; width: 96px; }
+.tool-wide[open] .tire-chevron { transform: rotate(180deg); }
+.tool-wide ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--space-2); padding: var(--space-3); }
+.tool-wide li a { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 4px; border-radius: var(--radius-md); background: var(--canvas-bg); font-weight: var(--weight-medium); line-height: 1.3; text-align: center; text-decoration: none; }
+
 /* 한 타이어가 등급별로 갈라지는 장면 */
 .split h2 { font-size: var(--text-xl); line-height: var(--leading-snug); }
 

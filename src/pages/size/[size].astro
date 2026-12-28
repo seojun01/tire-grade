@@ -22,6 +22,7 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
   title={`${size} 타이어 빗길·연비 등급 비교`}
   description={`${headline(size, rows)}. 한국에너지공단 라벨로 빗길과 연비 등급을 비교합니다.`}
   canonicalPath={`/size/${sizeSlug(size)}/`}
+  size={size}
 >
   <main>
     <div class:list={['intro', { 'intro-deep': table }]}>
@@ -35,7 +36,7 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
     <ul class="tires">{rows.map((row) => <TireRow row={row} size={size} />)}</ul>
     {split && <p class="list-note">2~4처럼 등급이 갈린 타이어는 나쁜 쪽으로 셉니다.</p>}
   </main>
-  <footer><SiteNav size={size} /><Source href={genrankUrl()} /></footer>
+  <footer><SiteNav /><Source href={genrankUrl()} /></footer>
 </Base>
 
 <script>

@@ -56,7 +56,7 @@ const show = (part, value) => (part === 'rim' ? `R${value}` : `${value}`)
 
 export function mountDial(root) {
   const link = root.querySelector('.dial-compare')
-  const winter = root.querySelector('.dial-winter')
+  const winter = document.querySelectorAll('.dial-winter, [data-tab="winter"]')
   const side = root.querySelector('.tire-size')
   const rotor = root.querySelector('.tire-rotor')
   const status = root.querySelector('.dial-status')
@@ -84,7 +84,7 @@ export function mountDial(root) {
     rotor.style.transform = `rotate(${size.width * 1.2 + size.aspect * 1.5 + size.rim * 9}deg)`
     numbers.forEach((el, i) => { el.textContent = found[i] })
     link.href = `/size/${sizeSlug(text)}/`
-    winter.href = `/winter/#${sizeSlug(text)}`
+    winter.forEach((el) => { el.href = `/winter/#${sizeSlug(text)}` })
     link.textContent = compareText(found)
     wheels.forEach((wheel) => {
       const { part } = wheel.dataset

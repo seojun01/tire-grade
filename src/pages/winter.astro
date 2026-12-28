@@ -61,7 +61,7 @@ const groups = [
     shown.textContent = `내 규격 ${size}`
     shown.hidden = false
     document.querySelector('.intro .intro-link').textContent = '규격 바꾸기'
-    document.querySelector('.intro .intro-link').href = `/${location.hash}`
+    document.querySelectorAll('.intro .intro-link, [data-tab="size"]').forEach((el) => { el.href = `/${location.hash}` })
     document.querySelectorAll('.inquiry-text').forEach((el) => { el.textContent = el.textContent.replace(slot, size) })
   }
 </script>

@@ -99,6 +99,9 @@
   --radius-lg: 18px;
   --radius-pill: 999px;
 
+  /* 아래 고정 메뉴의 높이 */
+  --tab-bar: 62px;
+
   /* 그림자 */
   --shadow-card: 0 18px 40px -22px rgba(15, 23, 42, 0.45);
 
