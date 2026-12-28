@@ -82,6 +82,7 @@ class Fetch(unittest.TestCase):
             with mock.patch.dict(os.environ, {'DATA_GO_KR_KEY': 'K', 'GENRANK_API_KEY': 'K'}), \
                     mock.patch('keco.collect', return_value=rows(codes)), \
                     mock.patch('genrank.collect', return_value=(results, shops)), \
+                    mock.patch('places.collect', side_effect=ValueError('상가정보 없음')), \
                     contextlib.redirect_stdout(io.StringIO()):
                 try:
                     build.main(fetch, root)
