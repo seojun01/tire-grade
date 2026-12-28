@@ -1,0 +1,162 @@
+import glob
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
+sys.path.insert(0, os.path.join(ROOT, 'pipeline'))
+from build import build, load_raw  # noqa: E402
+from match import match_all, parse_spec  # noqa: E402
+
+RAW = os.path.join(ROOT, 'raw')
+
+
+def slurp(path):
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def read(out):
+    return {n: json.loads(slurp(os.path.join(out, n + '.json')))
+            for n in ('tires', 'meta', 'questions', 'shops', 'unmatched')}
+
+
+def text_of(out):
+    return ''.join(slurp(f) for f in glob.glob(os.path.join(out, '*.json')))
+
+
+def row(model, spec, wet='2', fuel='3', maker='넥센타이어'):
+    return {'DATA_REG_DT': '2026-12-08 12:00:51', 'WET_FURA_EXEMP_POWER_GRD': wet, 'RTAT_REGIS_GRD': fuel,
+            'TIRE_SPEC': spec, 'ENTE_NM': maker, 'MODEL_PATT_TERM': model, 'PROD_NM': maker, 'TIRE_KIND': '승용차'}
+
+
+def result(week, question, names, text='비밀 답변 원문'):
+    return {'week_start': week, 'question': {'slug': question, 'text': question + '?'},
+            'responses': [{'response_text': text,
+                           'entities': [{'id': n, 'slug': 's-' + n, 'name': n} for n in names]}]}
+
+
+class Parse(unittest.TestCase):
+    def test_parse_spec(self):
+        self.assertEqual(parse_spec('235/65R17 104H(19192)'),
+                         {'size': '235/65R17', 'load': '104', 'speed': 'H', 'code': '19192'})
+        self.assertEqual(parse_spec('225/45ZR17 91W(2284552)')['size'], '225/45R17')
+        self.assertEqual(parse_spec('215/55 R17 94V(2386472)')['size'], '215/55R17')
+        self.assertIsNone(parse_spec('규격 없음'))
+
+    def test_parse_spec_variants(self):
+        self.assertEqual(parse_spec('265/35ZR20 (95Y)'), {'size': '265/35R20', 'load': '95', 'speed': 'Y', 'code': ''})
+        self.assertEqual(parse_spec('245/35R19 99(Y)(823V)')['code'], '823V')
+        self.assertEqual(parse_spec('235/65R16C 121/119R(15241)')['load'], '121/119')
+        self.assertEqual(parse_spec('295/80R22.5 152/148M')['size'], '295/80R22.5')
+        self.assertEqual(parse_spec('295/30ZR  MO1  20 101Y')['size'], '295/30R20')
+        self.assertEqual(parse_spec('265/40ZR MO121 105Y')['size'], '265/40R21')
+
+
+class Synthetic(unittest.TestCase):
+    """raw/ 없이(CI) 도는 규칙 테스트."""
+
+    def run_build(self, results, rows):
+        with tempfile.TemporaryDirectory() as out:
+            build(rows, results, [], out)
+            return read(out), text_of(out)
+
+    def test_merge_labels_new_and_unmatched(self):
+        rows = [row('NPRIZ S', '205/55R16 91V(1)', wet='1', fuel='4'),
+                row('NPRIZS', '205/55R16 91V(1)', wet='1', fuel='4'),  # 라벨 중복
+                row('N PRIZ S', '205/55R16 91V(2)', wet='4', fuel='2'),
+                row('ROADIAN GTX', '235/65R17 104H(3)')]
+        results = [
+            result('2026-12-20', 'q1', ['NPriz S', 'NPriz S', '없는 타이어']),
+            result('2026-12-27', 'q1', ['엔프리즈 NPriz S', '로디안 GTX', '윈터 타이어X', '한국타이어']),
+            result('2026-12-27', 'q-new', ['Michelin Pilot Sport 4'],
+                   text='젖은 노면 제동력은 1등급, 에너지효율 2등급. 규격에 따라 등급이 다릅니다.'),
+        ]
+        data, text = self.run_build(results, rows + [row('PILOTSPORT4S', '225/40R19 93Y', maker='미쉐린타이어')])
+        s, gtx = data['tires']
+        self.assertEqual((s['name'], s['slug'], s['aliases'], s['mentions4w']),
+                         ('NPriz S', 's-NPriz S', ['엔프리즈 NPriz S'], 3))
+        self.assertEqual(s['questions'], ['q1'])
+        self.assertEqual([(l['code'], l['wet'], l['fuel']) for l in s['labels']], [('1', 1, 4), ('2', 4, 2)])
+        self.assertEqual((s['newThisWeek'], gtx['newThisWeek']), (False, True))
+        self.assertEqual({u['name']: u['reason'] for u in data['unmatched']},
+                         {'없는 타이어': 'none', '윈터 타이어X': 'winter', 'Michelin Pilot Sport 4': 'none'})
+        stats = data['meta']['stats']
+        self.assertEqual((stats['families'], stats['splitFamilies'], stats['sizes'], stats['splitSizes']), (2, 1, 2, 1))
+        self.assertEqual((stats['fuelGoodWetBad'], stats['wetGoodFuelBad']), (1, 1))
+        self.assertEqual(stats['commonSizes'][0], {'size': '205/55R16', 'top': 20, 'missing': 1})
+        self.assertEqual((data['meta']['weekStart'], data['meta']['weeks'], data['meta']['kecoDate']),
+                         ('2026-12-27', ['2026-12-20', '2026-12-27'], '2026-12-08'))
+        q = next(q for q in data['questions'] if q['slug'] == 'q-new')
+        self.assertEqual((q['answers'], q['wetWord'], q['wetGrade'], q['fuelGrade'], q['sizeVaries']), (1, 1, 1, 1, 1))
+        self.assertEqual(data['shops'], [])
+        self.assertNotIn('response_text', text)
+        self.assertNotIn('비밀 답변', text)
+        self.assertNotIn('규격에 따라', text)
+
+    def test_new_question_is_not_new_tire_and_window_is_4_weeks(self):
+        weeks = ['2026-11-29', '2026-12-06', '2026-12-13', '2026-12-20']
+        results = [result(w, 'q1', ['NPriz S']) for w in weeks]
+        results += [result('2026-12-27', 'q1', ['NPriz S']), result('2026-12-27', 'q-new', ['로디안 GTX']),
+                    {'error': 'not found', 'code': 404}]
+        data, _ = self.run_build(results, [row('NPRIZ S', '205/55R16 91V'), row('ROADIAN GTX', '235/65R17 104H')])
+        self.assertEqual(data['meta']['weeks'], weeks[1:] + ['2026-12-27'])
+        self.assertEqual({t['name']: (t['mentions4w'], t['newThisWeek']) for t in data['tires']},
+                         {'NPriz S': (4, False), '로디안 GTX': (1, False)})
+
+
+@unittest.skipUnless(os.path.isdir(RAW), 'raw/ 없음')
+class SavedData(unittest.TestCase):
+    """raw/의 2026-12-28 데이터 기준."""
+
+    @classmethod
+    def setUpClass(cls):
+        rows, results = load_raw(RAW)
+        cls.matched = match_all(rows, results)
+        cls.answers = [r['response_text'] for d in results for r in d.get('responses', [])]
+        with tempfile.TemporaryDirectory() as out:
+            build(rows, results, [], out)
+            cls.data = read(out)
+            cls.text = text_of(out)
+            cls.bytes = sum(os.path.getsize(f) for f in glob.glob(os.path.join(out, '*.json')))
+
+    def keco_models(self, name):
+        return [r['MODEL_PATT_TERM'] for m in self.matched if m['name'] == name for r in m['rows']]
+
+    def test_saved_data(self):
+        stats = self.data['meta']['stats']
+        self.assertEqual((stats['families'], stats['splitFamilies']), (90, 41))
+        self.assertEqual((stats['sizes'], stats['splitSizes']), (3557, 351))
+        gtx = next(t for t in self.data['tires'] if t['name'] == '넥센타이어 로디안 GTX')
+        self.assertEqual({l['wet'] for l in gtx['labels'] if l['size'] == '235/65R17'}, {2, 3, 4})
+
+    def test_every_matched_row_parses(self):
+        self.assertEqual([r['TIRE_SPEC'] for m in self.matched for r in m['rows'] if not parse_spec(r['TIRE_SPEC'])], [])
+
+    def test_no_false_match(self):
+        self.assertNotIn('Goodyear Vector All Season 4', [m['name'] for m in self.matched if m['rows']])
+        models = self.keco_models('Michelin Pilot Sport 4 SUV')
+        self.assertTrue(models)
+        self.assertTrue(all('PILOT SPORT 4 SUV' in m for m in models))
+
+    def test_questions(self):
+        q = self.data['questions']
+        self.assertEqual(len(q), 7)
+        self.assertNotIn('car-wheel-brands', [x['slug'] for x in q])
+        self.assertEqual(tuple(sum(x[k] for x in q) for k in ('answers', 'wetWord', 'wetGrade', 'fuelGrade', 'sizeVaries')),
+                         (150, 61, 6, 7, 0))
+
+    def test_slugs_and_size(self):
+        slugs = [t['slug'] for t in self.data['tires']]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        self.assertLessEqual(self.bytes, 3_000_000)
+
+    def test_no_raw_answers(self):
+        self.assertNotIn('response_text', self.text)
+        self.assertFalse([a for a in self.answers if a[:30] in self.text])
+
+
+if __name__ == '__main__':
+    unittest.main()
