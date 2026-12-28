@@ -124,9 +124,19 @@ def parse_spec(text):
     if not m:
         return None
     width, aspect, rim, load, speed = m.groups()
-    codes = re.findall(r'\((?!Y\))([^()]+)\)', t[m.end():])  # (Y)는 속도기호
     return {'size': f'{width}/{aspect}R{rim}', 'load': load or '', 'speed': speed or '',
-            'code': codes[-1].strip() if codes else ''}
+            'code': product_code(t[m.end():])}
+
+
+def product_code(tail):
+    '''규격 뒤 괄호 가운데 마지막 상품코드. 마킹(RFT, R01, N0 …), 하중·속도(101Y), 해당없음은 코드가 아니다.'''
+    tail = re.sub(r'[(\[][^()\[\]]*[가-힣][^()\[\]]*[)\]]', '', tail)  # (평택), [곡], (해당없음)
+    for group in reversed(re.findall(r'\(((?:[^()]|\([^()]*\))*)\)', tail)):
+        group = group.strip()
+        # 코드는 네 글자 이상에 숫자가 둘 이상
+        if len(group) >= 4 and len(re.findall(r'\d', group)) >= 2 and not re.fullmatch(r'[1-9]\d{1,2}(/\d+)?Y', group):
+            return group
+    return ''
 
 
 def tire_results(results):

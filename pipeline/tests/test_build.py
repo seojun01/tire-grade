@@ -54,6 +54,21 @@ class Parse(unittest.TestCase):
         self.assertEqual(parse_spec('295/30ZR  MO1  20 101Y')['size'], '295/30R20')
         self.assertEqual(parse_spec('265/40ZR MO121 105Y')['size'], '265/40R21')
 
+    def test_parse_spec_codes(self):
+        def code(tail):
+            return parse_spec('235/55R19 101H' + tail)['code']
+        for tail, want in [('(2302152(평택))', '2302152'), ('(2170102(곡성))', '2170102'),
+                           ('(2167632[곡])', '2167632'), ('(1037498)(RFT)', '1037498'), ('( 1032883)', '1032883'),
+                           ('(17570)', '17570'), ('(1F103)', '1F103'), ('(712T)', '712T'), ('(241141)', '241141'),
+                           ('(W893)', 'W893'), ('(158871_GOE)', '158871_GOE'), ('(FTUJ01TX)', 'FTUJ01TX'),
+                           ('(P7N1 K14C 0000)', 'P7N1 K14C 0000'),
+                           ('(2230252,2365762,2365092)', '2230252,2365762,2365092'),
+                           ('(1027790, 1025574(1025573))', '1027790, 1025574(1025573)')]:
+            self.assertEqual(code(tail), want, tail)
+        for tail in ['(101Y)', ' (Y)', '(해당없음)', '(RFT)', '(AOE)', '(OE)', '(AOE/RFT)', '(R01)', '(N0)', '(MO)',
+                     '(AO)', '(XL)', '(VOL)', '(ENLITEN)', '(ENLITEN/MO)', '(* (BMW 마킹))']:
+            self.assertEqual(code(tail), '', tail)
+
 
 class Synthetic(unittest.TestCase):
     """raw/ 없이(CI) 도는 규칙 테스트."""
@@ -64,10 +79,10 @@ class Synthetic(unittest.TestCase):
             return read(out), text_of(out)
 
     def test_merge_labels_new_and_unmatched(self):
-        rows = [row('NPRIZ S', '205/55R16 91V(1)', wet='1', fuel='4'),
-                row('NPRIZS', '205/55R16 91V(1)', wet='1', fuel='4'),  # 라벨 중복
-                row('N PRIZ S', '205/55R16 91V(2)', wet='4', fuel='2'),
-                row('ROADIAN GTX', '235/65R17 104H(3)')]
+        rows = [row('NPRIZ S', '205/55R16 91V(10001)', wet='1', fuel='4'),
+                row('NPRIZS', '205/55R16 91V(10001)', wet='1', fuel='4'),  # 라벨 중복
+                row('N PRIZ S', '205/55R16 91V(10002)', wet='4', fuel='2'),
+                row('ROADIAN GTX', '235/65R17 104H(10003)')]
         results = [
             result('2026-12-20', 'q1', ['NPriz S', 'NPriz S', '없는 타이어']),
             result('2026-12-27', 'q1', ['엔프리즈 NPriz S', '로디안 GTX', '윈터 타이어X', '한국타이어']),
@@ -79,7 +94,7 @@ class Synthetic(unittest.TestCase):
         self.assertEqual((s['name'], s['slug'], s['aliases'], s['mentions4w']),
                          ('NPriz S', 's-NPriz S', ['엔프리즈 NPriz S'], 3))
         self.assertEqual(s['questions'], ['q1'])
-        self.assertEqual([(l['code'], l['wet'], l['fuel']) for l in s['labels']], [('1', 1, 4), ('2', 4, 2)])
+        self.assertEqual([(l['code'], l['wet'], l['fuel']) for l in s['labels']], [('10001', 1, 4), ('10002', 4, 2)])
         self.assertEqual((s['newThisWeek'], gtx['newThisWeek']), (False, True))
         self.assertEqual({u['name']: u['reason'] for u in data['unmatched']},
                          {'없는 타이어': 'none', '윈터 타이어X': 'winter', 'Michelin Pilot Sport 4': 'none'})
