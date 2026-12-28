@@ -170,10 +170,6 @@ const ticks = Array.from({ length: 31 }, (_, mm) => mm)
         <p>아직 홈이 남아 있습니다. 마모 한계선과 편마모도 함께 확인하세요.</p>
       </details>
     </section>
-
-    <section class="rain needs-js" aria-label="빗소리">
-      <button type="button" class="button-ghost" data-rain>빗소리 듣기</button>
-    </section>
   </main>
   <footer>
     <SiteNav />
@@ -183,9 +179,8 @@ const ticks = Array.from({ length: 31 }, (_, mm) => mm)
 </Base>
 
 <script>
-  import { mountMeasure, mountRain, mountWays } from '../scripts/measure.js'
+  import { mountMeasure, mountWays } from '../scripts/measure.js'
 
   mountMeasure(document.querySelector('.measure'))
   mountWays(document.querySelector('.measure'))
-  mountRain(document.querySelector('[data-rain]'))
 </script>

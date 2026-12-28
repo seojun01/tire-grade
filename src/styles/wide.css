@@ -74,11 +74,10 @@
   .page .measure { clip-path: inset(0 -100vmax); }
   .page .measure > .film { grid-column: 1; grid-row: 1; }
   .page .measure { grid-template-rows: none; align-content: start; }
-  .page .measure > :is(.choose, .again, .notice, .no-script, .rain) { grid-column: 1 / -1; }
+  .page .measure > :is(.choose, .again, .notice, .no-script) { grid-column: 1 / -1; }
   .page .measure .tools { grid-template-columns: repeat(2, 1fr); }
   .page .measure > .ruler-way { grid-column: 1 / -1; grid-row: auto; justify-self: center; width: min(100%, 600px); }
   .page .measure > .limit { grid-column: 1; }
-  .page .measure[data-way="ruler"] > .rain { justify-self: center; }
 
   .page .reading .section { max-width: 800px; }
 }

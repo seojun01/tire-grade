@@ -50,8 +50,7 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 .measure:not([data-way="choose"]) > .choose,
 .measure:not([data-way="ruler"]) > .ruler-way,
 .measure:is([data-way="choose"], [data-way="ruler"]) > .coin,
-.measure:not([data-way="ruler"], [data-way="look"]) > .again,
-.measure[data-way="choose"] > .rain { display: none; }
+.measure:not([data-way="ruler"], [data-way="look"]) > .again { display: none; }
 .choose { padding: var(--space-5) var(--screen-pad-x); }
 .choose .tools { margin-top: var(--space-3); }
 .choose circle { fill: var(--text-light); }
@@ -187,7 +186,7 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 
 .button-ghost { min-height: var(--touch-min); padding: 0 var(--space-3); border: 1px solid var(--border-dark-strong); border-radius: var(--radius-md); background: var(--surface-dark-raised); font-weight: var(--weight-bold); text-decoration: none; }
 
-/* 동전과 빗소리 */
+/* 눈으로 보기 */
 .coin { margin: var(--space-4) var(--screen-pad-x); padding: var(--space-3); border: 1px solid var(--border-dark); border-radius: var(--radius-lg); background: var(--surface-dark-raised); }
 .coin-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
 .coin svg { flex: none; width: 46px; height: 46px; fill: none; stroke: var(--text-dark-muted); stroke-width: 1.8; }
@@ -201,7 +200,4 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 .coin.limit .button-ghost { display: flex; align-items: center; justify-content: center; margin: 0 var(--space-3) var(--space-3); }
 .coin.limit svg { width: 80px; height: 40px; border-radius: var(--radius-sm); background: var(--tile-2); stroke: none; }
 .coin details p { padding: var(--space-2) var(--space-3); color: var(--text-dark); }
-
-.rain { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--screen-pad-x) var(--space-5); }
-.rain button { flex: none; }
 

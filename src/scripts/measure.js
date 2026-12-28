@@ -216,29 +216,3 @@ export function mountWays(root) {
   })
   show()
 }
-
-export function mountRain(button) {
-  let audio
-
-  function stop() {
-    audio?.close()
-    audio = undefined
-    button.textContent = '빗소리 듣기'
-  }
-
-  function play() {
-    audio = new AudioContext()
-    const noise = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate)
-    const samples = noise.getChannelData(0)
-    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1
-    const source = new AudioBufferSourceNode(audio, { buffer: noise, loop: true })
-    const rain = new BiquadFilterNode(audio, { type: 'bandpass', frequency: 2500, Q: 0.4 })
-    const volume = new GainNode(audio, { gain: 0.15 })
-    source.connect(rain).connect(volume).connect(audio.destination)
-    source.start()
-    button.textContent = '빗소리 멈추기'
-  }
-
-  button.addEventListener('click', () => (audio ? stop() : play()))
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop() })
-}
