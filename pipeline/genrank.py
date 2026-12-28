@@ -58,18 +58,23 @@ def collect(get):
         for slug in QUESTIONS:
             add(slug, f'&week={week}')
 
+    regions = call('/regions?language=ko')
+    if not regions:
+        raise SystemExit('GenRank 지역 목록을 받지 못했습니다')
+    # 타이어 질문이 먼저 새 주로 넘어갈 수 있어 한 주 늦은 지역까지는 남긴다
+    oldest = str(date.fromisoformat(latest) - timedelta(weeks=1))
     shops = []
-    for region in (call('/regions?language=ko') or {'regions': []})['regions']:
+    for region in regions['regions']:
         if not any(leaf['key'] == REGIONAL and leaf['published'] for leaf in region['leaves']):
             continue
         slug = f'{REGIONAL}--{region["slug"]}'
         data = call(f'/questions/{quote(slug)}/results?language=ko')
-        if not data or data['week_start'] != latest:
+        if not data or data['week_start'] < oldest:
             continue
-        # 언급 수는 이번 주에 그 매장을 말한 AI 답변의 수
-        mentions = Counter((e['name'], e['slug']) for r in data['responses'] for e in r['entities'])
+        # 언급 수는 그 주에 그 매장을 말한 AI 답변의 수
+        mentions = Counter(shop for r in data['responses'] for shop in {(e['name'], e['slug']) for e in r['entities']})
         shops.append({'region': region['slug'], 'regionName': region['name_ko'], 'questionSlug': slug,
-                      'weekStart': latest,
+                      'weekStart': data['week_start'],
                       'shops': [{'name': name, 'slug': shop, 'mentions': n}
                                 for (name, shop), n in sorted(mentions.items(), key=lambda m: (-m[1], m[0]))]})
     return list(found.values()), shops

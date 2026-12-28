@@ -4,10 +4,12 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+import build  # noqa: E402
 import genrank  # noqa: E402
 import keco  # noqa: E402
 from build import guard  # noqa: E402
@@ -40,7 +42,8 @@ class Fetch(unittest.TestCase):
         sleep = mock.patch('time.sleep')
         self.sleep = sleep.start()
         self.addCleanup(sleep.stop)
-        quiet = contextlib.redirect_stderr(io.StringIO())
+        self.err = io.StringIO()
+        quiet = contextlib.redirect_stderr(self.err)
         quiet.__enter__()
         self.addCleanup(quiet.__exit__, None, None, None)
 
@@ -49,10 +52,69 @@ class Fetch(unittest.TestCase):
             guard(tires(labels=100), tires(labels=94))
         guard(tires(labels=100), tires(labels=95))
 
+    def test_guard_stops_when_regions_shrink(self):
+        same = tires(labels=100)
+        with self.assertRaises(SystemExit):
+            guard(same, same, [{}] * 47, [{}] * 44)
+        guard(same, same, [{}] * 47, [{}] * 45)
+
+    def run_main(self, fetch, codes, regions):
+        """저장된 라벨 2개·지역 2곳에서 시작해 main을 돌리고 (멈췄는가, 전 파일들, 뒤 파일들)을 준다."""
+        with tempfile.TemporaryDirectory() as root:
+            raw, out = os.path.join(root, 'raw'), os.path.join(root, 'src', 'data')
+            os.makedirs(os.path.join(raw, 'genrank'))
+            os.makedirs(out)
+
+            def rows(codes):
+                return [{'DATA_REG_DT': '2026-12-08', 'WET_FURA_EXEMP_POWER_GRD': '2', 'RTAT_REGIS_GRD': '3',
+                         'TIRE_SPEC': f'205/55R16 91V({c})', 'MODEL_PATT_TERM': 'NPRIZ S', 'PROD_NM': '넥센타이어'}
+                        for c in codes]
+            results, shops = [answers('q1', '2026-12-27', ['NPriz S'])], [{'region': n} for n in range(regions)]
+            build.build(rows([10001, 10002]), results, [{'region': 0}, {'region': 1}], out)
+
+            def files():
+                return {n: open(os.path.join(out, n), encoding='utf-8').read() for n in os.listdir(out)}
+            before, stopped = files(), False
+            if not fetch:  # 실패한 수집이 raw/에 남긴 자료
+                for name, data in (('keco_rows', rows(codes)), ('shops', shops), ('genrank/2026-12-27.q1', results[0])):
+                    with open(os.path.join(raw, name + '.json'), 'w', encoding='utf-8') as f:
+                        json.dump(data, f)
+            with mock.patch.dict(os.environ, {'DATA_GO_KR_KEY': 'K', 'GENRANK_API_KEY': 'K'}), \
+                    mock.patch('keco.collect', return_value=rows(codes)), \
+                    mock.patch('genrank.collect', return_value=(results, shops)), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                try:
+                    build.main(fetch, root)
+                except SystemExit:
+                    stopped = True
+            return stopped, before, files()
+
+    def test_failing_guard_leaves_data_unchanged(self):
+        for fetch in (True, False):
+            for codes, regions in (([10001], 2), ([10001, 10002], 1)):
+                with self.subTest(fetch=fetch, codes=codes, regions=regions):
+                    stopped, before, after = self.run_main(fetch, codes, regions)
+                    self.assertTrue(stopped)
+                    self.assertEqual(before, after)
+
+    def test_passing_guard_updates_data(self):
+        stopped, before, after = self.run_main(True, [10001, 10002, 10003], 3)
+        self.assertFalse(stopped)
+        self.assertIn('10003', after['tires.json'])
+        self.assertEqual(len(json.loads(after['shops.json'])), 3)
+
     def test_keco_dedupes_repeated_pages(self):
         get = mock.Mock(return_value=keco_body(200, range(100)))
         self.assertEqual(len(keco.collect([{'q2': 'HP71'}], get)), 100)
-        self.assertEqual([c.args[0]['pageNo'] for c in get.call_args_list], [1, 2])
+        self.assertEqual([c.args[0]['pageNo'] for c in get.call_args_list], [1, 2] * 3)
+        self.assertIn("{'q2': 'HP71'} 100/200", self.err.getvalue())  # 끝내 모자라면 알리기만 한다
+
+    def test_keco_refetches_missing_rows(self):
+        passes = [range(0, 100), range(0, 50), range(50, 150), range(100, 120)]  # 두 번째에야 150행이 모인다
+        get = mock.Mock(side_effect=[keco_body(150, codes) for codes in passes])
+        self.assertEqual(len(keco.collect([{'q2': 'HP71'}], get)), 150)
+        self.assertEqual(get.call_count, 4)
+        self.assertNotIn('/150', self.err.getvalue())
 
     def test_keco_retries_rate_limit(self):
         get = mock.Mock(side_effect=[LIMITED, keco_body(18, range(18))])
@@ -94,23 +156,33 @@ class Fetch(unittest.TestCase):
             # 이번 주에 재지 않은 질문은 최신이 지난주다. 두 번 세면 안 된다
             f'/questions/{late}/results?language=ko': answers(late, '2026-12-20', ['나']),
             f'/questions/{late}/results?language=ko&week=2026-12-20': answers(late, '2026-12-20', ['나']),
-            '/regions?language=ko': {'regions': [region('busan'), region('old'), region('gone'),
+            '/regions?language=ko': {'regions': [region('busan'), region('late'), region('old'), region('gone'),
                                                  region('hidden', published=False), region('cafe', 'places-cafes')]},
             '/questions/services-auto-tires--busan/results?language=ko':
-                answers('services-auto-tires--busan', '2026-12-27', ['가게', '정비소'], ['정비소']),
+                answers('services-auto-tires--busan', '2026-12-27', ['가게', '정비소', '가게'], ['정비소']),
+            '/questions/services-auto-tires--late/results?language=ko':  # 한 주 늦은 지역은 제 주를 달고 남는다
+                answers('services-auto-tires--late', '2026-12-20', ['가게']),
             '/questions/services-auto-tires--old/results?language=ko':
-                answers('services-auto-tires--old', '2026-12-20', ['가게']),
+                answers('services-auto-tires--old', '2026-12-13', ['가게']),
         }
         get = mock.Mock(side_effect=pages.get)
         results, shops = genrank.collect(get)
         self.assertEqual(sorted((d['week_start'], d['question']['slug']) for d in results),
                          sorted([('2026-12-27', first), ('2026-12-20', first), ('2026-12-20', late)]))
+        late_shop = {'region': 'late', 'regionName': 'late시', 'questionSlug': 'services-auto-tires--late',
+                     'weekStart': '2026-12-20', 'shops': [{'name': '가게', 'slug': 's-가게', 'mentions': 1}]}
         self.assertEqual(shops, [{
             'region': 'busan', 'regionName': 'busan시', 'questionSlug': 'services-auto-tires--busan',
             'weekStart': '2026-12-27', 'shops': [{'name': '정비소', 'slug': 's-정비소', 'mentions': 2},
-                                                 {'name': '가게', 'slug': 's-가게', 'mentions': 1}]}])
-        self.assertEqual(get.call_count, 7 * 4 + 1 + 3)
+                                                 {'name': '가게', 'slug': 's-가게', 'mentions': 1}]}, late_shop])
+        self.assertEqual(get.call_count, 7 * 4 + 1 + 4)
         self.assertEqual(self.sleep.call_args_list, [mock.call(6.5)] * get.call_count)
+
+    def test_genrank_stops_without_region_list(self):
+        first = genrank.QUESTIONS[0]
+        pages = {f'/questions/{first}/results?language=ko': answers(first, '2026-12-27', ['가'])}
+        with self.assertRaises(SystemExit):
+            genrank.collect(pages.get)
 
 
 if __name__ == '__main__':
