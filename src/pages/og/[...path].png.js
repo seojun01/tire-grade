@@ -15,6 +15,7 @@ export function getStaticPaths() {
     route('home', pickHero(tires)),
     route('about', meta.stats),
     route('winter'),
+    route('brake'),
     route('measure'),
     route('notebook'),
     ...sizesOf(tires).map((size) => route('size', { size, rows: compareSize(tires, size) }, sizeSlug(size))),

@@ -49,7 +49,7 @@
   .page .car-picks li { flex: 1 1 0; }
   .page .car-picks a { font-size: var(--text-base); }
   .page .car-picks a:hover { box-shadow: var(--shadow-card); }
-  .page .tools { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .page .tools { grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
   .page .tool-wide:not([open]) { grid-column: auto; }
   .page .tool-wide:not([open]) summary { flex-direction: column; align-items: stretch; height: 100%; padding: 0 0 var(--space-3); }
   .page .tool-wide:not([open]) .tool-art { width: 100%; aspect-ratio: 160 / 96; }
@@ -97,4 +97,9 @@
   .page .measure > .limit { grid-column: 1; }
 
   .page .reading .section { max-width: 800px; }
+
+  .page .brake > .brake-play { padding: 0 0 0 var(--screen-pad-x); background: none; }
+  .page .brake > .intro { padding-bottom: var(--space-5); }
+  .page .brake > .brake-play { padding-top: var(--space-6); }
+  .page .scene { height: 560px; border-radius: var(--radius-lg); }
 }

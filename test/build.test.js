@@ -22,7 +22,7 @@ const localPath = (url) => decodeURIComponent(new URL(url, 'http://localhost').p
 
 test('데이터에 있는 만큼 페이지가 있다', () => {
   const expected = [
-    '/', '/about/', '/measure/', '/notebook/', '/winter/',
+    '/', '/about/', '/brake/', '/measure/', '/notebook/', '/winter/',
     ...sizes.map((s) => `/size/${sizeSlug(s)}/`),
     ...tires.map((t) => `/tire/${t.slug}/`),
     ...questions.map((q) => `/q/${q.slug}/`),

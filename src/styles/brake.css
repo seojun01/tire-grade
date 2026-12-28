@@ -1,0 +1,39 @@
+/* 빗길 브레이크 체험 */
+.brake .intro { padding-bottom: var(--space-3); border-radius: 0; }
+.brake-play { background: var(--surface-dark); }
+.brake-play .section-note { padding: var(--space-4) var(--screen-pad-x); color: var(--text-dark); }
+.scene { --focus: var(--focus-dark); position: relative; display: block; width: 100%; height: min(116vw, 62vh, 560px); min-height: 380px; overflow: hidden; background: var(--surface-dark-deep); color: var(--text-dark); text-align: center; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.scene:focus-visible { outline-offset: -5px; }
+.scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.road { fill: #141c2c; }
+.lane { fill: #46546a; }
+.body { fill: #2f3c52; }
+.glass { fill: #101827; }
+.plate { fill: #cbd5e1; }
+.tyre { fill: #05080f; }
+.lamp { fill: #6b1d22; }
+.shine { fill: #ff2b2b; opacity: 0; }
+.drop { fill: #cbd5e1; opacity: 0.28; }
+.rain { fill: none; stroke: #93b8fb; stroke-width: 1.6; stroke-linecap: round; opacity: 0.5; animation: rain 0.5s linear infinite; }
+@keyframes rain { from { transform: translate(8px, -50px); } to { transform: translate(-8px, 50px); } }
+
+/* 불이 켜진 순간은 전환 없이 한 번에 바뀐다. 재는 시간에 넣지 않으려고 */
+[data-state="go"] .lamp { fill: #ff2b2b; stroke: #ff2b2b; stroke-width: 9; stroke-linejoin: round; }
+[data-state="go"] .shine { opacity: 0.5; }
+[data-state="go"] .road { fill: #35141c; }
+
+.scene-text { position: absolute; inset: 18px 16px auto; display: grid; font-size: var(--text-xl); font-weight: var(--weight-bold); line-height: 1.35; text-wrap: balance; }
+.scene-text b { font-family: var(--font-num); font-size: 68px; line-height: 1; }
+.scene-button { position: absolute; right: 50%; bottom: 24px; min-width: 148px; padding: 14px 28px; border-radius: var(--radius-pill); background: var(--text-dark); color: var(--surface-dark); font-size: 19px; font-weight: var(--weight-bold); transform: translateX(50%); }
+.scene-button:empty { display: none; }
+
+.grip-bars { display: grid; gap: var(--space-2); margin: 0 0 var(--space-4); }
+.grip-bars div { display: flex; align-items: center; justify-content: space-between; width: calc(var(--share) * 100%); min-height: 50px; padding: 0 var(--space-3); border-radius: 4px 14px 14px 4px; background: var(--tile-1); color: #fff; font-weight: var(--weight-bold); }
+.grip-bars [data-grade="2"] { background: var(--tile-2); color: var(--text-light); }
+.grip-bars [data-grade="3"] { background: var(--tile-3); color: var(--text-light); }
+.grip-bars [data-grade="4"] { background: var(--tile-4); box-shadow: inset 0 0 0 2px var(--tile-4-line); color: var(--grade-low-light); }
+.grip-bars dd { margin: 0; font-family: var(--font-num); font-size: 26px; font-weight: 800; }
+.grip p b { color: var(--grade-low-light); }
+/* 재고 나면 막대가 자라며 내 차례에서 타이어 차례로 넘어간다 */
+[data-state="done"] .grip-bars div { animation: grip 0.9s var(--ease-standard) backwards; }
+@keyframes grip { from { width: 34%; } }

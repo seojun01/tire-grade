@@ -78,3 +78,14 @@ a.tool .tool-art { width: 100%; margin-bottom: var(--space-3); }
 .split-grades { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: var(--space-2); margin-top: var(--space-3); }
 .split-grade { display: grid; gap: 6px; }
 .split-grade .grade { min-height: 72px; }
+
+/* 브레이크 체험 카드: 폰에서는 한 줄을 다 쓴다 */
+.tool-night { background: var(--surface-dark); }
+.night-car { fill: #33415a; }
+.night-lamp { stroke: #ff2b2b; stroke-width: 9; }
+.night-rain { stroke: var(--tile-2); stroke-width: 2; }
+@media (max-width: 899px) {
+  a.tool-row { display: grid; grid-column: 1 / -1; grid-template-columns: 96px 1fr; align-content: center; padding: 0; }
+  a.tool-row .tool-art { grid-row: 1 / 3; width: 96px; height: 96px; margin: 0; }
+  a.tool-row strong { align-self: end; }
+}
