@@ -39,7 +39,7 @@ const TEXT = {
 // GenRank 자료를 쓰지 않는 페이지는 출처 대신 적는다
 const OWN_NOTES = {
   measure: '대략 확인하는 자입니다. 정확한 깊이는 장착점에서 확인하세요',
-  notebook: '기록은 쓰는 사람의 브라우저에만 남습니다',
+  notebook: '기록은 서버로 보내지 않습니다',
 }
 
 export const ogText = (kind, item) => TEXT[kind](item)

@@ -31,6 +31,9 @@ function addMonths(date, months) {
 export const addEntry = (entries, entry) =>
   [...entries.filter((e) => e.date !== entry.date), entry].sort((a, b) => (a.date < b.date ? -1 : 1))
 
+// 기기 날짜가 틀렸을 때 적힌 뒤 날짜 기록이 오늘 기록을 가리지 않게 한다
+export const upTo = (entries, today) => entries.filter((e) => e.date <= today)
+
 const isDepth = (mm) => Number.isFinite(mm) && mm >= 0 && mm <= MAX_DEPTH
 
 export function parseDepth(text) {
@@ -112,8 +115,9 @@ export function reminders(entries, dot, today = localDate()) {
   const year = Number(today.slice(0, 4))
   const next = (day) => `${today.slice(5) <= day ? year : year + 1}-${day}`
   const made = dot && parseDot(dot, today)
+  const last = upTo(entries, today).pop()
   const dates = {
-    rotation: addMonths(entries.length ? entries[entries.length - 1].date : today, 6),
+    rotation: addMonths(last?.date ?? today, 6),
     age: made ? addMonths(madeOn(made), 48) : null,
     rain: next('06-01'),
     snow: next('11-15'),
@@ -122,7 +126,15 @@ export function reminders(entries, dot, today = localDate()) {
     const date = dates[id]
     // 해마다 오는 일정은 해마다 다른 UID를 써야 지난 일정을 덮어쓰지 않는다
     const yearly = id === 'rain' || id === 'snow'
-    return { id, title, note, when, date, uid: `${id}${yearly ? `-${date.slice(0, 4)}` : ''}@tire-notebook` }
+    // 브라우저가 기록을 지워도 캘린더에 마지막 기록이 남게 한다
+    const record = id === 'rotation' && last
+      ? `\n마지막 기록 ${last.date}: 앞 ${last.front.toFixed(1)}mm, 뒤 ${last.rear.toFixed(1)}mm` : ''
+    return {
+      id, title, note: note + record, when, date,
+      uid: `${id}${yearly ? `-${date.slice(0, 4)}` : ''}@tire-notebook`,
+      due: date !== null && date <= today,
+      inFile: date !== null && date >= today,
+    }
   })
 }
 

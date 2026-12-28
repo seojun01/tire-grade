@@ -77,7 +77,6 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 .gauge-head { padding: var(--space-4) var(--screen-pad-x) var(--space-3); }
 .gauge-head p, .gauge-note, .trials-left, .result p, .coin p, .rain p { color: var(--text-dark-muted); }
 .gauge-head .one-tire { margin-bottom: var(--space-2); font-weight: var(--weight-bold); color: var(--text-dark); }
-.gauge-head h2:focus { outline: none; }
 
 .gauge-body { display: grid; grid-template-columns: 132px 1fr; border: solid var(--border-dark); border-width: 1px 0; }
 
@@ -166,7 +165,7 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 .reset[data-done] { background: var(--grade-wet-dark); color: var(--surface-dark); }
 .save-note:not(:empty) { padding: 0 var(--screen-pad-x) var(--space-4); color: var(--grade-mid); }
 
-.button-ghost { min-height: var(--touch-min); padding: 0 var(--space-3); border: 1px solid var(--border-dark-strong); border-radius: var(--radius-md); background: var(--surface-dark-raised); font-weight: var(--weight-bold); }
+.button-ghost { min-height: var(--touch-min); padding: 0 var(--space-3); border: 1px solid var(--border-dark-strong); border-radius: var(--radius-md); background: var(--surface-dark-raised); font-weight: var(--weight-bold); text-decoration: none; }
 
 /* 동전과 빗소리 */
 .coin { margin: var(--space-4) var(--screen-pad-x); padding: var(--space-3); border: 1px solid var(--border-dark); border-radius: var(--radius-lg); background: var(--surface-dark-raised); }

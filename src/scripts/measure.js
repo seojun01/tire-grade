@@ -100,7 +100,7 @@ export function mountMeasure(root) {
     say(text, found.text)
     bands.forEach((band, i) => band.toggleAttribute('data-active', VERDICTS[i].upTo === found.upTo))
     compare.hidden = again || found.zone === 'ok'
-    notebook.hidden = found.zone !== 'ok'
+    notebook.hidden = again
     if (again) return
     root.style.setProperty('--tread', Math.min(mm, 8))
     notebook.href = `/notebook/#depth=${mm.toFixed(1)}`

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { addEntry, buildIcs, load, localDate, madeOn, parseDepth, parseDot, reminders, rotationDue, save, wearPerMonth } from '../src/lib/notebook.js'
+import { addEntry, buildIcs, load, localDate, madeOn, parseDepth, parseDot, reminders, rotationDue, save, upTo, wearPerMonth } from '../src/lib/notebook.js'
 
 const TODAY = '2026-12-28'
 const entry = (date, front, rear = front) => ({ date, front, rear })
@@ -95,6 +95,29 @@ test('다음 할 일의 날짜', () => {
   assert.equal(dates([entry('2027-08-31', 5)], null, '2027-09-01').rotation, '2028-02-29')
   assert.equal(dates([], '0920', TODAY).age, '2024-02-26')
   assert.deepEqual([dates([], null, '2027-06-01').rain, dates([], null, '2027-06-02').rain], ['2027-06-01', '2028-06-01'])
+})
+
+test('오늘보다 뒤 날짜의 기록은 마지막 기록으로 치지 않는다', () => {
+  const entries = [entry('2026-10-01', 5), entry(TODAY, 4), entry('2099-01-01', 7)]
+  assert.deepEqual(upTo(entries, TODAY), entries.slice(0, 2))
+  assert.equal(dates(entries, null, TODAY).rotation, '2027-06-28')
+  assert.equal(dates(entries.slice(2), null, TODAY).rotation, '2027-06-28')
+})
+
+test('오늘이거나 지난 일은 지금 할 일이고, 지난 날짜는 파일에 넣지 않는다', () => {
+  const flags = (...args) => Object.fromEntries(reminders(...args).map((r) => [r.id, [r.due, r.inFile]]))
+  assert.deepEqual(flags([entry('2026-01-10', 5)], '0920', TODAY), { rotation: [true, false], age: [true, false], rain: [false, true], snow: [false, true] })
+  assert.deepEqual(flags([], null, '2027-06-01'), { rotation: [false, true], age: [false, false], rain: [true, true], snow: [false, true] })
+})
+
+test('위치교환 일정에 마지막 기록을 적어 둔다', () => {
+  const note = (entries) => reminders(entries, '3524', TODAY).map((r) => r.note)
+  const [rotation, ...others] = note([entry('2026-10-01', 5), entry(TODAY, 3.4, 5.6), entry('2099-01-01', 7)])
+  assert.ok(rotation.endsWith('\n마지막 기록 2026-12-28: 앞 3.4mm, 뒤 5.6mm'))
+  for (const text of [...others, ...note([])]) assert.doesNotMatch(text, /마지막 기록/)
+  const ics = buildIcs(reminders([entry(TODAY, 3.4, 5.6)], null, TODAY).filter((r) => r.inFile))
+  assert.ok(ics.replaceAll('\r\n ', '').includes('\\n마지막 기록 2026-12-28: 앞 3.4mm\\, 뒤 5.6mm\r\n'))
+  for (const line of ics.split('\r\n')) assert.ok(Buffer.byteLength(line) <= 75, line)
 })
 
 const EVENTS = [

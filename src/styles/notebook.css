@@ -1,6 +1,5 @@
 /* 마모 수첩 */
 .pair { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: var(--space-2); }
-.notebook h2:focus { outline: none; }
 .notebook button.button-solid, .notebook button.button-outline { width: 100%; }
 .notebook .button-solid { margin: 0; }
 .notebook .section { padding-bottom: var(--space-2); }
@@ -40,10 +39,11 @@
 
 .field input[aria-invalid="true"] { border: 2px solid var(--grade-low); }
 .field-error, .size-unknown { font-weight: var(--weight-bold); line-height: var(--leading-snug); color: var(--grade-low); }
+.size-unknown { margin-top: var(--space-2); color: var(--grade-mid); }
 .field-error:empty { display: none; }
+.size-unknown:empty { margin: 0; }
 .done:empty { position: absolute; } /* 숨기면 화면 낭독기가 바뀐 글을 놓칠 수 있다 */
 .done { font-weight: var(--weight-bold); color: var(--grade-fuel); }
-.size-unknown { margin-top: var(--space-2); color: var(--grade-mid); }
 .after { margin-bottom: var(--space-2); }
 
 /* 다음 할 일과 지난 기록 */

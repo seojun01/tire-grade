@@ -84,14 +84,14 @@ const sides = [['front', '앞'], ['rear', '뒤']]
         </div>
         <div class="field">
           <label for="size">타이어 규격</label>
-          <input id="size" name="size" type="text" autocomplete="off" aria-describedby="size-hint size-error" />
+          <input id="size" name="size" type="text" autocomplete="off" aria-describedby="size-hint size-unknown size-error" />
           <p class="hint" id="size-hint">옆면에 적힌 대로 적으세요. 예: 225/55R17</p>
           <p class="field-error" id="size-error"></p>
         </div>
         <button class="button-solid">타이어 정보 저장</button>
         <p class="done" role="status" data-ref="tire-status"></p>
       </form>
-      <p class="size-unknown" data-ref="size-unknown" hidden></p>
+      <p class="size-unknown" id="size-unknown" role="status" data-ref="size-unknown"></p>
       <p class="after" data-ref="size-known" hidden><a class="intro-link" data-ref="size-link"></a></p>
     </section>
 
@@ -120,7 +120,7 @@ const sides = [['front', '앞'], ['rear', '뒤']]
 
     <section class="section needs-js">
       <h2 tabindex="-1" data-ref="history-title">지난 기록</h2>
-      <p class="section-note">기록은 이 브라우저에만 있고, 브라우저 데이터를 지우면 함께 사라집니다. Safari는 한동안 열지 않은 사이트의 기록을 스스로 지울 수 있습니다.</p>
+      <p class="section-note">기록은 이 브라우저에만 있고, 브라우저 데이터를 지우면 함께 사라집니다. Safari는 한동안 열지 않은 사이트의 기록을 스스로 지울 수 있습니다. 일정 파일을 받으면 위치교환 일정에 마지막 기록이 함께 적힙니다.</p>
       <p data-ref="empty">아직 기록이 없습니다.</p>
       <ul class="history" data-ref="history"></ul>
       <div data-ref="clear-box"><button type="button" class="button-outline" data-ref="clear">기록 모두 지우기</button></div>

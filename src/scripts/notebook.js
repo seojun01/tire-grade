@@ -1,6 +1,6 @@
 import { parseSize, sizeSlug } from '../lib/grade.js'
 import { verdict } from '../lib/measure.js'
-import { MAX_DEPTH, addEntry, buildIcs, load, localDate, parseDepth, parseDot, reminders, rotationDue, save, wearPerMonth } from '../lib/notebook.js'
+import { MAX_DEPTH, addEntry, buildIcs, load, localDate, parseDepth, parseDot, reminders, rotationDue, save, upTo, wearPerMonth } from '../lib/notebook.js'
 
 const DRAFT = 'tire-notebook-draft'
 
@@ -21,19 +21,20 @@ export function mountNotebook(root) {
   const storage = open('localStorage')
   const drafts = open('sessionStorage')
   let state = load(storage)
-  let remove // 확인을 기다리는 지우기
+  let pending // 확인을 기다리는 지우기 { date }. date가 null이면 모두 지운다
 
   function render() {
     const { entries } = state
-    const last = entries[entries.length - 1]
     const today = localDate()
+    const past = upTo(entries, today)
+    const last = past[past.length - 1]
 
     $('blocked').hidden = state.ok
     $('size-now').textContent = state.size ?? ''
     root.querySelectorAll('[data-side]').forEach((box) => {
       const { side } = box.dataset
       const found = last && verdict(last[side])
-      const wear = wearPerMonth(entries, side)
+      const wear = wearPerMonth(past, side)
       box.dataset.zone = found?.zone ?? ''
       box.querySelector('.depth-mm').textContent = last ? `${last[side].toFixed(1)}mm` : '기록 없음'
       box.querySelector('.depth-zone').textContent = found?.label ?? ''
@@ -43,15 +44,16 @@ export function mountNotebook(root) {
     $('rotate').hidden = !last || !rotationDue(last.front, last.rear)
 
     const events = reminders(entries, state.dot, today)
-    events.forEach(({ id, date, when }) => {
-      root.querySelector(`[data-when="${id}"]`).textContent = !date ? `${when} (DOT 필요)` : date <= today ? '지금 할 때' : date
+    events.forEach(({ id, date, when, due }) => {
+      root.querySelector(`[data-when="${id}"]`).textContent = !date ? `${when} (DOT 필요)` : due ? '지금 할 때' : date
     })
-    // data: 주소는 앱 안의 브라우저에서도 받아진다. blob: 주소는 WKWebView에서 받지 못한다
-    $('ics').href = `data:text/calendar;charset=utf-8,${encodeURIComponent(buildIcs(events.filter((e) => e.date >= today)))}`
+    // WKWebView는 blob: 주소를 받지 못한다는 WebKit 보고(167341)가 있어 data:를 쓴다. 앱 안의 브라우저에서는 아직 확인하지 않았다
+    $('ics').href = `data:text/calendar;charset=utf-8,${encodeURIComponent(buildIcs(events.filter((e) => e.inFile)))}`
 
     const known = state.size && tireForm.dataset.sizes.split(' ').includes(state.size)
-    $('size-unknown').hidden = !state.size || known
-    $('size-unknown').textContent = `${state.size}: 공단 자료에서 확인 안 됨. 타이어 옆면을 다시 확인해 주세요`
+    const unknown = state.size && !known ? `${state.size}: 공단 자료에서 확인 안 됨. 타이어 옆면을 다시 확인해 주세요` : ''
+    // 같은 글을 다시 넣으면 화면 낭독기가 되풀이해 읽을 수 있다
+    if ($('size-unknown').textContent !== unknown) $('size-unknown').textContent = unknown
     $('size-known').hidden = !known
     if (known) {
       $('size-link').href = `/size/${sizeSlug(state.size)}/`
@@ -61,25 +63,42 @@ export function mountNotebook(root) {
     fresh.forEach((item) => { item.hidden = !item.dataset.sizes.split(' ').includes(state.size) })
     $('new').hidden = fresh.every((item) => item.hidden)
 
-    closeConfirm()
+    const focused = confirm.contains(document.activeElement) && document.activeElement
     $('empty').hidden = entries.length > 0
     clear.hidden = !entries.length
     history.replaceChildren(...[...entries].reverse().map((entry) => {
       const row = document.createElement('li')
       const text = document.createElement('span')
       const button = document.createElement('button')
-      text.textContent = `${entry.date} 앞 ${entry.front.toFixed(1)} · 뒤 ${entry.rear.toFixed(1)}mm`
+      text.textContent = `${entry.date} 앞 ${entry.front.toFixed(1)} · 뒤 ${entry.rear.toFixed(1)}mm${entry.date > today ? ' (오늘보다 뒤 날짜)' : ''}`
       button.type = 'button'
       button.textContent = '지우기'
       button.setAttribute('aria-label', `${entry.date} 기록 지우기`)
-      button.addEventListener('click', () => ask(row, button, `${entry.date} 기록을 지울까요?`, (e) => e.date !== entry.date))
+      button.addEventListener('click', () => ask(entry.date))
+      row.dataset.date = entry.date
       row.append(text, button)
       return row
     }))
+    // 다른 탭에 다녀와도 묻던 것은 그대로 둔다. 그 기록이 없어졌으면 닫는다
+    if (pending && (pending.date ? rowOf(pending.date) : entries.length)) {
+      placeConfirm()
+      if (focused) focused.focus({ preventScroll: true })
+    } else {
+      closeConfirm()
+      if (focused) $('history-title').focus()
+    }
   }
 
   // 다른 탭에서 바꾼 기록을 덮어쓰지 않도록 저장하기 직전의 값을 고친다
-  const refresh = () => { if (state.ok) state = load(storage) }
+  function refresh() {
+    if (!state.ok) return
+    const before = state
+    state = load(storage)
+    // 고치지 않은 칸에는 새 값을 보여준다. 옛 값을 다시 저장하지 않게 한다
+    for (const input of [dot, size]) {
+      if (input.value === (before[input.name] ?? '')) input.value = state[input.name] ?? ''
+    }
+  }
 
   function update(change) {
     refresh()
@@ -88,29 +107,32 @@ export function mountNotebook(root) {
     render()
   }
 
-  function ask(place, button, text, keep) {
-    remove = { button, keep }
-    $('confirm-text').textContent = text
-    place.append(confirm)
+  const rowOf = (date) => history.querySelector(`[data-date="${date}"]`)
+  const placeConfirm = () => (pending.date ? rowOf(pending.date) : $('clear-box')).append(confirm)
+
+  function ask(date) {
+    pending = { date }
+    $('confirm-text').textContent = date ? `${date} 기록을 지울까요?` : '깊이 기록을 모두 지울까요? 되돌릴 수 없습니다.'
+    placeConfirm()
     confirm.hidden = false
     $('confirm-no').focus()
   }
 
   function closeConfirm() {
-    remove = undefined
+    pending = undefined
     confirm.hidden = true
     $('clear-box').after(confirm)
   }
 
-  clear.addEventListener('click', () => ask($('clear-box'), clear, '깊이 기록을 모두 지울까요? 되돌릴 수 없습니다.', () => false))
+  clear.addEventListener('click', () => ask(null))
   $('confirm-no').addEventListener('click', () => {
-    const { button } = remove
+    const { date } = pending
     closeConfirm()
-    button.focus()
+    ;(date ? rowOf(date).querySelector('button') : clear).focus()
   })
   $('confirm-yes').addEventListener('click', () => {
-    const { keep } = remove
-    update(({ entries }) => ({ entries: entries.filter(keep) }))
+    const { date } = pending
+    update(({ entries }) => ({ entries: date ? entries.filter((e) => e.date !== date) : [] }))
     $('history-title').focus()
   })
 
@@ -146,6 +168,7 @@ export function mountNotebook(root) {
 
   tireForm.addEventListener('submit', (e) => {
     e.preventDefault()
+    refresh()
     const made = parseDot(dot.value)
     const parsed = parseSize(size.value)
     if (showErrors([
