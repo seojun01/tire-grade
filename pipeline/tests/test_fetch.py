@@ -114,11 +114,26 @@ class Fetch(unittest.TestCase):
         self.assertEqual(len(keco.collect([{'q2': 'HP71'}], get)), 18)
         self.sleep.assert_called_with(5)
 
-    def test_keco_gives_up_after_five_retries(self):
+    def test_keco_retries_failed_query_after_the_rest(self):
+        seen = []
+
+        def get(params):
+            seen.append(params['q2'])
+            return LIMITED if params['q2'] == 'A' and 'B' not in seen else keco_body(1, [0 if params['q2'] == 'A' else 1])
+        self.assertEqual(len(keco.collect([{'q2': 'A'}, {'q2': 'B'}], get)), 2)
+        self.assertEqual(seen, ['A'] * 6 + ['B', 'A'])
+
+    def test_keco_stops_early_when_everything_fails(self):
+        get = mock.Mock(return_value=LIMITED)
+        with self.assertRaises(SystemExit):
+            keco.collect([{'q2': str(i)} for i in range(20)], get)
+        self.assertEqual(get.call_count, 6 * 6)
+
+    def test_keco_gives_up_after_second_round(self):
         get = mock.Mock(return_value=LIMITED)
         with self.assertRaises(SystemExit) as e:
             keco.collect([{'q2': 'HP71'}], get)
-        self.assertEqual(get.call_count, 6)
+        self.assertEqual(get.call_count, 12)
         self.assertIn('LIMITED_NUMBER', str(e.exception))
 
     def test_error_hides_key(self):
