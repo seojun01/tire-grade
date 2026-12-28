@@ -10,7 +10,6 @@ from fetch import fetch
 URL = 'https://apis.data.go.kr/B553530/TIRE/TIRE_01_LIST'
 PER_PAGE = 100
 RETRIES = 5
-PASSES = 3
 
 
 def get(params):
@@ -43,16 +42,13 @@ def collect(queries, get):
     rows, calls = {}, 0
     for n, query in enumerate(queries, 1):
         got = {}
-        for _ in range(PASSES):  # 큰 결과는 같은 쪽을 되풀이하며 일부 행을 빠뜨려, 모자라면 다시 받아 합친다
-            total, page = 1, 0
-            while page * PER_PAGE < total:
-                page += 1
-                total, found = read_page({'pageNo': page, 'numOfRows': PER_PAGE, 'apiType': 'json', **query}, get)
-                calls += 1
-                got.update((json.dumps(r, sort_keys=True), r) for r in found)
-            if len(got) >= total:
-                break
-        else:  # 원본에 똑같은 행이 있기도 해서 멈추지는 않는다
+        total, page = 1, 0
+        while page * PER_PAGE < total:
+            page += 1
+            total, found = read_page({'pageNo': page, 'numOfRows': PER_PAGE, 'apiType': 'json', **query}, get)
+            calls += 1
+            got.update((json.dumps(r, sort_keys=True), r) for r in found)  # 큰 결과는 같은 쪽을 되풀이해 준다
+        if len(got) < total:  # 다시 받아도 같은 행이 빠지고 원본에 똑같은 행도 있어, 알리기만 한다
             print(f'공단 행 부족 {query} {len(got)}/{total}', file=sys.stderr, flush=True)
         rows.update(got)
         if n % 20 == 0 or n == len(queries):

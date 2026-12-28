@@ -106,15 +106,8 @@ class Fetch(unittest.TestCase):
     def test_keco_dedupes_repeated_pages(self):
         get = mock.Mock(return_value=keco_body(200, range(100)))
         self.assertEqual(len(keco.collect([{'q2': 'HP71'}], get)), 100)
-        self.assertEqual([c.args[0]['pageNo'] for c in get.call_args_list], [1, 2] * 3)
+        self.assertEqual([c.args[0]['pageNo'] for c in get.call_args_list], [1, 2])
         self.assertIn("{'q2': 'HP71'} 100/200", self.err.getvalue())  # 끝내 모자라면 알리기만 한다
-
-    def test_keco_refetches_missing_rows(self):
-        passes = [range(0, 100), range(0, 50), range(50, 150), range(100, 120)]  # 두 번째에야 150행이 모인다
-        get = mock.Mock(side_effect=[keco_body(150, codes) for codes in passes])
-        self.assertEqual(len(keco.collect([{'q2': 'HP71'}], get)), 150)
-        self.assertEqual(get.call_count, 4)
-        self.assertNotIn('/150', self.err.getvalue())
 
     def test_keco_retries_rate_limit(self):
         get = mock.Mock(side_effect=[LIMITED, keco_body(18, range(18))])
