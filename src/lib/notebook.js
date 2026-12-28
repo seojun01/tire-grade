@@ -1,5 +1,6 @@
 // 마모 수첩. 날짜는 모두 방문자 달력의 "2026-12-28" 글자이고, 글자 순서가 날짜 순서다.
 import { parseSize } from './grade.js'
+import { verdict } from './measure.js'
 
 const KEY = 'tire-notebook-v1'
 export const MAX_DEPTH = 12 // mm
@@ -81,6 +82,12 @@ export function save(storage, { entries, dot, size }) {
 }
 
 export const rotationDue = (front, rear) => Math.abs(tenths(front) - tenths(rear)) >= 20
+
+// 닳은 타이어는 다시 깊어지지 않으므로, 오래된 기록이어도 교체와 확인 필요는 남긴다
+export function depthZone(mm, old) {
+  const found = verdict(mm)
+  return old && ['ok', 'caution'].includes(found.zone) ? { zone: '', label: '다시 재세요' } : found
+}
 
 // 앞이나 뒤가 깊어졌으면 타이어를 바꾸거나 옮긴 것이므로 그 뒤의 기록만 쓴다
 export function wearPerMonth(entries, side) {

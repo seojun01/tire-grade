@@ -129,6 +129,7 @@ test('마모 수첩은 스크립트 없이도 계절 점검을 알려주고 타�
   const fresh = [...html.matchAll(/<li data-sizes="([^"]+)"[^>]*><a href="\/tire\/([^"]+)\/"/g)].map(([, own, slug]) => [decodeURIComponent(slug).normalize(), own])
   assert.deepEqual(fresh, tires.filter((t) => t.newThisWeek && t.labels.length).map((t) => [t.slug.normalize(), [...new Set(t.labels.map((l) => l.size))].join(' ')]))
   assert.ok(html.length < 60000, `${html.length}`)
+  assert.doesNotMatch(html, /<input[^>]* name=/) // 이름이 없으면 어떤 브라우저도 적은 값을 주소에 싣지 못한다
   for (const page of pages) assert.match(page.html, /href="\/notebook\/["#]/, page.path)
 })
 

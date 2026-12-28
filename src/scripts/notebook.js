@@ -1,6 +1,5 @@
 import { parseSize, sizeSlug } from '../lib/grade.js'
-import { verdict } from '../lib/measure.js'
-import { MAX_DEPTH, addEntry, buildIcs, load, localDate, parseDepth, parseDot, reminders, rotationDue, save, upTo, wearPerMonth } from '../lib/notebook.js'
+import { MAX_DEPTH, addEntry, buildIcs, depthZone, load, localDate, parseDepth, parseDot, reminders, rotationDue, save, upTo, wearPerMonth } from '../lib/notebook.js'
 
 const DRAFT = 'tire-notebook-draft'
 
@@ -29,18 +28,18 @@ export function mountNotebook(root) {
     const past = upTo(entries, today)
     const last = past[past.length - 1]
     const events = reminders(entries, state.dot, today)
-    const old = events.find((e) => e.id === 'rotation').due // 마지막 기록이 6개월 전이면 지금 깊이로 볼 수 없다
+    const old = events.find((e) => e.id === 'rotation').due // 마지막 기록에서 6개월이 됐다
 
     $('blocked').hidden = state.ok
     $('size-now').textContent = state.size ?? ''
     root.querySelectorAll('[data-side]').forEach((box) => {
       const { side } = box.dataset
-      const found = last && !old && verdict(last[side])
+      const found = last && depthZone(last[side], old)
       const wear = wearPerMonth(past, side)
       box.dataset.zone = found?.zone ?? ''
       box.querySelector('.depth-mm').textContent = last ? `${last[side].toFixed(1)}mm` : '기록 없음'
       box.querySelector('.depth-date').textContent = last ? `${last.date} 측정` : ''
-      box.querySelector('.depth-zone').textContent = old ? '다시 재세요' : found?.label ?? ''
+      box.querySelector('.depth-zone').textContent = found?.label ?? ''
       box.querySelector('.depth-wear').textContent =
         wear === null ? '' : wear < 0.05 ? '한 달에 0.1mm 미만 닳음' : `한 달에 약 ${wear.toFixed(1)}mm 닳음`
     })
@@ -98,7 +97,7 @@ export function mountNotebook(root) {
     state = load(storage)
     // 고치지 않은 칸에는 새 값을 보여준다. 옛 값을 다시 저장하지 않게 한다
     for (const input of [dot, size]) {
-      if (input.value === (before[input.name] ?? '')) input.value = state[input.name] ?? ''
+      if (input.value === (before[input.id] ?? '')) input.value = state[input.id] ?? ''
     }
   }
 
@@ -155,7 +154,7 @@ export function mountNotebook(root) {
     e.preventDefault()
     const entry = { date: localDate(), front: parseDepth(front.value), rear: parseDepth(rear.value) }
     const text = `앞과 뒤에 0부터 ${MAX_DEPTH}까지 숫자를 적으세요. 예: 5.2`
-    const bad = [front, rear].filter((input) => entry[input.name] === null)
+    const bad = [front, rear].filter((input) => entry[input.id] === null)
     // 두 칸이 안내문 하나를 함께 쓰므로 틀린 칸을 뒤에 둔다
     if (showErrors([front, rear].sort((a, b) => bad.includes(a) - bad.includes(b)).map((input) => [input, bad.includes(input) ? text : '']), $('depth-status'))) return
     refresh()
