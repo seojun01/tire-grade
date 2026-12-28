@@ -1,52 +1,66 @@
 /* 확정 디자인 토큰. 색·글꼴·크기는 여기서만 바꾼다. */
 :root {
   /* 캔버스 */
-  --canvas-bg: #1e2124;
+  --canvas-bg: #eef1f5;
 
-  /* 다크 표면·선·글자 (아스팔트 계열) */
-  --surface-dark: #141618;
-  --surface-dark-raised: #1e2226;
-  --surface-dark-deep: #0e1012;
-  --border-dark: #323840;
-  --border-dark-strong: #4b545f;
-  --text-dark: #f2f4f6;
-  --text-dark-muted: #a7b0b9;
-  --text-dark-dim: #828c96;
+  /* 다크 표면·선·글자 (짙은 남색) */
+  --surface-dark: #0f172a;
+  --surface-dark-raised: #1e293b;
+  --surface-dark-deep: #0b1120;
+  --border-dark: #334155;
+  --border-dark-strong: #64748b;
+  --text-dark: #f8fafc;
+  --text-dark-muted: #cbd5e1;
+  --text-dark-dim: #94a3b8;
 
   /* 다크 등급·판정 시맨틱 색 */
-  --grade-wet-dark: #66c2ff;
-  --grade-wet-2-dark: #2d87c9;
-  --grade-fuel-dark: #5ce09a;
-  --grade-mid-dark: #f2bf5e;
-  --grade-low-dark: #ff857a;
-  --ruler-fill-dark: rgba(102, 194, 255, 0.14);
+  --grade-wet-dark: #93b8fb;
+  --grade-fuel-dark: #6ee7a8;
+  --grade-mid-dark: #fcd34d;
+  --grade-low-dark: #fca5a5;
+  --ruler-fill-dark: rgba(29, 78, 216, 0.12);
 
-  /* 옆면 다이얼 고무 */
-  --tire-block: #2b3138;
-  --tire-rim: #252a30;
+  /* 등급 칸: 1등급이 가장 진하다. 4등급은 색 말고도 테두리로 구분한다 */
+  --tile-1: #1d4ed8;
+  --tile-2: #93b8fb;
+  --tile-3: #dbe3ee;
+  --tile-4: #ffffff;
+  --tile-empty: #f4f6f9;
+  --tile-4-line: #dc2626;
 
-  /* 라이트 표면·선·글자 (저눈부심 슬레이트 계열) */
-  --surface-light: #f0f2f4;
+  /* 가장 중요한 단추 */
+  --action: #dc2626;
+  --action-press: #b91c1c;
+
+  /* 타이어 그림 */
+  --art-rubber: #151b26;
+  --art-side: #1f2734;
+  --art-tread: #3b4557;
+  --art-rim: #d5dbe4;
+  --art-dish: #a8b2c1;
+  --art-spoke: #eef1f5;
+
+  /* 라이트 표면·선·글자 (옅은 회청색) */
+  --surface-light: #eef1f5;
   --surface-light-raised: #ffffff;
-  --border-light: #d5dae0;
-  --border-light-strong: #8d97a3;
-  --text-light: #141618;
-  --text-light-muted: #46505a;
+  --border-light: #dbe3ee;
+  --border-light-strong: #7c8ba1;
+  --text-light: #0f172a;
+  --text-light-muted: #475569;
 
   /* 라이트 등급·판정 시맨틱 색 */
-  --grade-wet-light: #0b5cad;
-  --grade-fuel-light: #196b42;
-  --grade-mid-light: #8c4b00;
-  --grade-low-light: #b82b21;
+  --grade-wet-light: #1d4ed8;
+  --grade-fuel-light: #166534;
+  --grade-mid-light: #92400e;
+  --grade-low-light: #b91c1c;
 
   /* 포커스 링 */
-  --focus-dark: #66c2ff;
-  --focus-light: #0b5cad;
+  --focus-dark: #93b8fb;
+  --focus-light: #1d4ed8;
 
   /* 글꼴 (모두 SIL OFL 1.1) */
-  --font-serif: 'Gowun Batang', Georgia, serif;
-  --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --font-num: 'Space Grotesk', 'Noto Sans KR', sans-serif;
+  --font-body: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-num: 'Saira Condensed', 'IBM Plex Sans KR', sans-serif;
 
   /* 글자 크기 */
   --text-xs: 13px;
@@ -55,9 +69,8 @@
   --text-lg: 18px;
   --text-xl: 20px;
   --text-2xl: 22px;
-  --text-3xl: 26px;
-  --text-readout: 40px;
-  --text-dial: clamp(42px, 13.5vw, 60px);
+  --text-3xl: 30px;
+  --text-readout: 52px;
 
   /* 행간 */
   --leading-tight: 1.28;
@@ -77,14 +90,17 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
-  --screen-pad-x: 18px;
+  --screen-pad-x: 20px;
   --touch-min: 44px;
 
   /* 모서리 */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
   --radius-pill: 999px;
+
+  /* 그림자 */
+  --shadow-card: 0 18px 40px -22px rgba(15, 23, 42, 0.45);
 
   /* 모션 */
   --motion-fast: 150ms;

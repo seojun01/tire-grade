@@ -1,17 +1,12 @@
 /* 타이어·질문·지역·설명 페이지 */
-main .intro { padding-bottom: var(--space-3); }
-main .intro-note { margin-bottom: 0; }
-.section { padding: var(--space-4) var(--screen-pad-x) 0; }
-.section:last-child { padding-bottom: var(--space-4); }
-.section h2, .sheet h2 { margin-bottom: var(--space-2); font-size: var(--text-base); }
+.section { padding: var(--space-6) var(--screen-pad-x) 0; }
+.section h2 { margin-bottom: var(--space-3); font-size: var(--text-lg); line-height: var(--leading-snug); }
 .section h3 { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-base); line-height: var(--leading-snug); }
 .section-note { margin-bottom: var(--space-3); color: var(--text-light-muted); }
 .section .source { padding: 0; }
 
 /* 타이어 */
-.detail-ranges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
-.intro-link { display: inline-flex; align-items: center; min-height: var(--touch-min); text-underline-offset: 3px; }
-
+.detail-ranges { margin-top: var(--space-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
 .filter { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .filter button {
@@ -34,7 +29,6 @@ main .intro-note { margin-bottom: 0; }
 
 .grade-table {
   width: 100%;
-  border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   border-spacing: 0;
   overflow: hidden;
@@ -44,8 +38,7 @@ main .intro-note { margin-bottom: 0; }
 
 .grade-table th {
   padding: 10px var(--space-2);
-  border-bottom: 1px solid var(--border-light-strong);
-  background: var(--surface-light);
+  border-bottom: 1px solid var(--border-light);
   color: var(--text-light-muted);
   text-align: left;
   white-space: nowrap;
@@ -62,53 +55,33 @@ main .intro-note { margin-bottom: 0; }
   align-items: center;
   min-height: var(--touch-min);
   font-family: var(--font-num);
-  font-weight: var(--weight-bold);
+  font-size: var(--text-xl);
+  font-weight: 800;
   white-space: nowrap;
   text-underline-offset: 3px;
 }
 
-/* 필요할 때만 펼치는 안내 */
-.more { margin-bottom: var(--space-3); }
-.more summary { min-height: var(--touch-min); line-height: var(--touch-min); text-decoration: underline; text-underline-offset: 3px; list-style: none; cursor: pointer; }
-.more summary::-webkit-details-marker { display: none; }
-.more p:not([class]) { margin-bottom: var(--space-2); }
-
-/* 링크 목록 */
-.link-list { border-top: 1px solid var(--border-light); }
-.link-list li { border-bottom: 1px solid var(--border-light); }
+/* 흰 판에 놓은 줄 목록 */
+.link-list, .counts, .shop-list, .checks { overflow: hidden; border-radius: var(--radius-lg); background: var(--surface-light-raised); }
+.link-list li + li, .counts div + div, .shop + .shop, .checks li + li { border-top: 1px solid var(--border-light); }
 .link-list + .section-note { margin-top: var(--space-3); }
-
-.link-list a {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  min-height: 52px;
-  padding: 10px var(--space-1);
-  font-weight: var(--weight-medium);
-  text-decoration: none;
-}
-
-.link-list a:hover { background: var(--surface-light-raised); }
+.link-list a { display: flex; align-items: center; gap: var(--space-2); min-height: 54px; padding: 10px var(--space-4); font-weight: var(--weight-medium); text-decoration: none; }
+.link-list a:hover, .shop-map:hover { background: var(--tile-empty); }
+.link-list a:focus-visible, .shop-map:focus-visible { outline-offset: -3px; border-radius: var(--radius-lg); }
 
 /* 질문 */
-.counts { margin: 0 0 var(--space-3); border-top: 1px solid var(--border-light); }
-.counts div { display: flex; justify-content: space-between; gap: var(--space-3); padding: 10px var(--space-1); border-bottom: 1px solid var(--border-light); }
-.counts dd { flex: none; margin: 0; font-family: var(--font-num); font-weight: var(--weight-bold); }
+.counts { margin: 0; }
+.counts div { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 54px; padding: 6px var(--space-4); }
+.counts dd { flex: none; margin: 0; font-family: var(--font-num); font-size: 24px; font-weight: 800; }
 
 /* 지역 */
-.shop-list { border-top: 1px solid var(--border-light); }
-.shop-map, .shop-plain { display: flex; align-items: center; gap: var(--space-3); min-height: 52px; padding: var(--space-2) var(--space-1); }
-.shop { border-bottom: 1px solid var(--border-light); }
-.shop-map { text-decoration: none; }
-.shop-map:hover { background: var(--surface-light-raised); }
+.shop-map, .shop-plain { display: flex; align-items: center; gap: var(--space-3); min-height: 54px; padding: var(--space-2) var(--space-4); text-decoration: none; }
 .shop-name { flex: 1; font-weight: var(--weight-medium); }
 .shop-mentions { flex: none; font-size: var(--text-sm); color: var(--text-light-muted); }
-.shop-map svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--grade-wet); stroke-width: 2; }
+.shop-map svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--grade-wet); stroke-width: 2.2; }
 
 .check-count { float: right; font-size: var(--text-sm); color: var(--grade-wet); }
-.checks { border-top: 1px solid var(--border-light); }
-.checks label { display: flex; gap: 10px; min-height: var(--touch-min); padding: 10px var(--space-1); border-bottom: 1px solid var(--border-light); line-height: var(--leading-snug); cursor: pointer; }
+.checks label { display: flex; gap: 10px; min-height: var(--touch-min); align-items: center; padding: 10px var(--space-4); line-height: var(--leading-snug); cursor: pointer; }
 .checks input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--surface-dark); }
 
 /* 설명 */
@@ -126,9 +99,9 @@ ol.prose { margin: 0; list-style: decimal; }
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: var(--touch-min);
+  min-height: 48px;
   padding: 6px var(--space-2);
-  border: 1px solid var(--border-light-strong);
+  border: 1.5px solid transparent;
   border-radius: var(--radius-md);
   background: var(--surface-light-raised);
   font-weight: var(--weight-medium);
@@ -147,24 +120,12 @@ ol.prose { margin: 0; list-style: decimal; }
 .fit-status { margin-bottom: var(--space-3); font-weight: var(--weight-bold); color: var(--grade-wet); }
 .fit-status:empty { margin: 0; }
 .fit-prompt { padding: var(--space-4); border: 1px dashed var(--border-light-strong); border-radius: var(--radius-lg); font-weight: var(--weight-bold); text-align: center; }
-.fit-check { margin-bottom: var(--space-3); padding: var(--space-2) 10px; border: 1px solid var(--border-light-strong); border-radius: var(--radius-sm); font-weight: var(--weight-bold); }
+.fit-check { margin-bottom: var(--space-3); font-weight: var(--weight-bold); }
 .fits { display: grid; gap: var(--space-3); }
-.fit { padding: var(--space-4) var(--space-4) var(--space-1); border: 1.5px solid var(--surface-dark); border-radius: var(--radius-lg); background: var(--surface-light-raised); }
+.fit { padding: var(--space-4) var(--space-4) var(--space-1); border-radius: var(--radius-lg); background: var(--surface-light-raised); }
 .fit-car { color: var(--text-light-muted); }
-.fit-size { font-family: var(--font-num); font-size: 32px; font-weight: var(--weight-bold); line-height: var(--leading-tight); color: var(--grade-wet); }
+.fit-size { font-family: var(--font-num); font-size: 46px; font-weight: 800; line-height: 1.1; }
 .fit-missing { margin-bottom: var(--space-2); font-weight: var(--weight-bold); color: var(--grade-mid); }
 .fit-source { display: inline-flex; align-items: center; min-height: var(--touch-min); font-size: var(--text-sm); color: var(--text-light-muted); text-underline-offset: 3px; }
 
-.button-solid, .button-outline {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--touch-min);
-  border: 1.5px solid var(--surface-dark);
-  border-radius: var(--radius-md);
-  font-weight: var(--weight-bold);
-  text-decoration: none;
-}
-
-.button-solid { margin: var(--space-2) 0; background: var(--surface-dark); color: var(--text-dark); }
-.button-outline { background: var(--surface-light-raised); }
+.fit .button-solid { margin: var(--space-2) 0; }

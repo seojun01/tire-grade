@@ -27,9 +27,8 @@ const wetGrades = [...new Set(labels.map((l) => l.wet))].sort()
 >
   <main>
     <div class="intro">
-      <p class="page-bar"><span>타이어 상세</span><span class="page-size">규격 {sizeCount}개</span></p>
       <h1>{name}</h1>
-      <p class="detail-ranges"><LabelBadge kind="wet" range={wet} /><LabelBadge kind="fuel" range={fuel} /><span>라벨 {labels.length}개</span></p>
+      <p class="detail-ranges"><LabelBadge kind="wet" range={wet} look="full" /><LabelBadge kind="fuel" range={fuel} look="full" /><span>규격 {sizeCount}개</span></p>
       <a class="intro-link" href="#questions">이 타이어를 추천한 질문 {asked.length}개</a>
       {wetGrades.length > 1 && (
         <div class="filter needs-js" role="group" aria-label="빗길 등급 필터">
@@ -47,8 +46,8 @@ const wetGrades = [...new Set(labels.map((l) => l.wet))].sort()
             <tr data-wet={label.wet}>
               <td><a class="size-link" href={`/size/${sizeSlug(label.size)}/`}>{label.size}</a> <span class="label-spec">{label.load}{label.speed}</span></td>
               <td><span class="label-codes"><Codes labels={[label]} /></span></td>
-              <td><LabelBadge kind="wet" range={[label.wet, label.wet]} short /></td>
-              <td><LabelBadge kind="fuel" range={[label.fuel, label.fuel]} short /></td>
+              <td><LabelBadge kind="wet" range={[label.wet, label.wet]} look="chip" /></td>
+              <td><LabelBadge kind="fuel" range={[label.fuel, label.fuel]} look="chip" /></td>
             </tr>
           ))}
         </tbody>

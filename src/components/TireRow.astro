@@ -6,23 +6,18 @@ import LabelBadge from './LabelBadge.astro'
 const { row, size } = Astro.props
 ---
 
-<li class="tire" data-wet={row.wet.join()} data-fuel={row.fuel.join()} data-mentions={row.mentions4w}>
+<li class="tire" data-wet={row.wet[1]} data-fuel={row.fuel[1]}>
   <details>
     <summary class="tire-summary">
-      <span class="tire-line">
-        <span class="tire-name">{row.name}</span>
-        <svg class="tire-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-      </span>
-      <span class="tire-line">
-        <span class="grade-pair"><LabelBadge kind="wet" range={row.wet} /><LabelBadge kind="fuel" range={row.fuel} /></span>
-        <span class="tire-mentions">언급 {row.mentions4w}회</span>
-      </span>
+      <span class="tire-name">{row.name}<small class="tire-mentions">AI 언급 {row.mentions4w}회</small></span>
+      <span class="grade-pair"><LabelBadge kind="wet" range={row.wet} /><LabelBadge kind="fuel" range={row.fuel} /></span>
+      <svg class="tire-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
     </summary>
     <div class="sheet">
       <ul class="labels">
         {row.labels.map((label) => (
           <li class="label">
-            <span class="grade-pair"><LabelBadge kind="wet" range={[label.wet, label.wet]} /><LabelBadge kind="fuel" range={[label.fuel, label.fuel]} /></span>
+            <span class="grade-pair"><LabelBadge kind="wet" range={[label.wet, label.wet]} look="chip" /><LabelBadge kind="fuel" range={[label.fuel, label.fuel]} look="chip" /></span>
             <span class="label-codes">
               <span class="label-spec">{label.load}{label.speed}</span>
               <Codes labels={[label]} />

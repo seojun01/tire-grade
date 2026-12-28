@@ -12,7 +12,7 @@ import { groupCars } from '../lib/cars.js'
 import { compareSize, sizesOf } from '../lib/grade.js'
 import { ogText } from '../lib/og.js'
 import { pickHero } from '../scripts/dial.js'
-import { SITE_NAME, genrankUrl } from '../site.js'
+import { genrankUrl } from '../site.js'
 
 const sizes = sizesOf(tires)
 const hero = pickHero(tires)
@@ -30,15 +30,10 @@ const { title } = ogText('home', hero)
   title={title}
   description="AI가 추천한 타이어를 규격별로 모아 한국에너지공단의 빗길·연비 등급으로 비교합니다."
   canonicalPath="/"
+  home
 >
   <main>
-    <div class="intro home-intro">
-      <p class="brand">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><circle cx="12" cy="12" r="4" /></svg>
-        {SITE_NAME}
-      </p>
-      <h1>타이어 옆면 숫자를 맞추세요</h1>
-    </div>
+    <h1 class="home-title">타이어 옆면 숫자를 맞추세요</h1>
     <Dial tires={tires} sizes={sizes} size={size} />
     <section class="section">
       <h2>차종으로 찾기</h2>
@@ -47,14 +42,13 @@ const { title } = ogText('home', hero)
       </ul>
     </section>
     {hero && (
-      <section class="sheet split">
+      <section class="section split">
         <h2>{title}</h2>
         <a class="fork-root" href={`/tire/${hero.tire.slug}/`}><span>{hero.tire.name}</span> <span class="fork-size">{size}</span></a>
         <ul class="fork">
           {branches.map(({ wet, fuel }) => (
             <li class="fork-branch">
-              <span class="fork-dot" data-grade={wet}></span>
-              <span class="fork-card"><LabelBadge kind="wet" range={[wet, wet]} /><LabelBadge kind="fuel" range={[fuel, fuel]} /></span>
+              <span class="fork-card"><LabelBadge kind="wet" range={[wet, wet]} look="full" /><LabelBadge kind="fuel" range={[fuel, fuel]} look="full" /></span>
             </li>
           ))}
         </ul>

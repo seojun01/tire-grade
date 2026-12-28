@@ -29,7 +29,6 @@ const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
 >
   <main>
     <div class="intro">
-      <p class="page-bar"><span>내 차로 찾기</span><span class="page-size">{rims[0]}~{rims[rims.length - 1]}인치</span></p>
       <h1>{name} 타이어 규격</h1>
     </div>
     <section class="section">
@@ -80,7 +79,7 @@ const inquiries = [...new Map(fits.map((fit) => [fit.key, fit])).values()]
       <h2>다른 타이어 질문</h2>
       <ul class="link-list"><li><a href={`/q/${question}/`}>{questions.find((q) => q.slug === question).text}</a></li></ul>
     </section>
-    <section class="sheet fit-sheet">
+    <section class="section fit-sheet">
       <h2>문의 문구</h2>
       <p>대괄호 자리에 타이어 이름을 넣으세요.</p>
       {inquiries.map(({ key, front, rear }) => (

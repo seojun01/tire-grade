@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { compareSize, groupRows, headline, inquiry, NO_CODE, parseSize, productCodes, rangeText, sizeSlug, sortRows } from '../src/lib/grade.js'
+import { compareSize, headline, inquiry, NO_CODE, parseSize, productCodes, rangeText, sizeSlug, sortRows, wetCounts } from '../src/lib/grade.js'
 import { genrankUrl } from '../src/site.js'
 
 const tires = JSON.parse(readFileSync(new URL('./fixtures/tires.json', import.meta.url)))
@@ -37,26 +37,15 @@ test('요약은 나쁜 등급으로 센다', () => {
   assert.equal(headline('225/55R17', [row('갈림', 2, 1)]), '225/55R17에서 AI 추천 타이어 1종, 빗길 1등급은 0종')
 })
 
-test('성향마다 나쁜 등급으로 정렬한다', () => {
-  assert.deepEqual(names(sortRows([row('A', 1, 4), row('B', 2, 2)], 'balance')), ['B', 'A'])
-  assert.deepEqual(names(sortRows([row('A', 3, 3), row('B', 3, 1), row('C', 3, 1, 5)], 'balance')), ['C', 'B', 'A'])
+test('나쁜 등급으로 빗길, 연비, 언급 순서로 정렬한다', () => {
   const rows = [row('A', 2, 1), row('B', 1, 3), row('C', 1, 2), row('D', 1, 2, 9)]
-  assert.deepEqual(names(sortRows(rows, 'wet')), ['D', 'C', 'B', 'A'])
-  assert.deepEqual(names(sortRows(rows, 'fuel')), ['A', 'D', 'C', 'B'])
+  assert.deepEqual(names(sortRows(rows)), ['D', 'C', 'B', 'A'])
   assert.deepEqual(names(rows), ['A', 'B', 'C', 'D'])
 })
 
-test('네 묶음으로 나누고 빈 묶음도 남긴다', () => {
-  const rows = [row('A', 1, 4), row('B', 2, 2)]
-  const summary = (mode) => groupRows(rows, mode).map((g) => [g.title, names(g.rows).join()])
-  assert.deepEqual(summary('wet'), [['빗길 1등급', 'A'], ['빗길 2등급', 'B'], ['빗길 3등급', ''], ['빗길 4등급', '']])
-  assert.deepEqual(summary('fuel')[3], ['연비 4등급', 'A'])
-  assert.deepEqual(summary('balance'), [
-    ['두 등급 모두 1등급', ''],
-    ['두 등급 모두 2등급 이상', 'B'],
-    ['두 등급 모두 3등급 이상', ''],
-    ['4등급이 하나라도 있음', 'A'],
-  ])
+test('빗길 등급마다 나쁜 등급으로 센다', () => {
+  assert.deepEqual(wetCounts([row('A', 1, 4), row('B', 4, 2), row('C', 4, 1)]), [1, 0, 0, 2])
+  assert.deepEqual(wetCounts([]), [0, 0, 0, 0])
 })
 
 test('문의 문구를 만든다', () => {
@@ -82,5 +71,5 @@ test('toSorted가 없는 브라우저에서도 정렬한다', (t) => {
   const { toSorted } = Array.prototype
   t.after(() => { Array.prototype.toSorted = toSorted })
   delete Array.prototype.toSorted
-  assert.deepEqual(names(sortRows([row('A', 2, 1), row('B', 1, 1)], 'wet')), ['B', 'A'])
+  assert.deepEqual(names(sortRows([row('A', 2, 1), row('B', 1, 1)])), ['B', 'A'])
 })

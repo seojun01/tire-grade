@@ -1,14 +1,14 @@
 ---
-import { rangeText } from '../lib/grade.js'
-
-const { kind, range, short } = Astro.props // kind: "wet" | "fuel", range: [좋은, 나쁜], short: 항목명을 표 머리글에 맡긴다
+// look: "tile" 숫자만 큰 칸, "chip" 표에 넣는 작은 칸, "full" 항목 이름까지 쓴 칸
+const { kind, range, look = 'tile' } = Astro.props // kind: "wet" | "fuel", range: [좋은, 나쁜]
+const [best, worst] = range
 ---
 
-<span class:list={['grade', `grade-${kind}`]} data-grade={range[1]}>
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<span class:list={['grade', `grade-${look}`]} data-grade={worst}>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
     {kind === 'wet'
-      ? <path d="M12 2.5C8.5 7.4 5.5 11.2 5.5 14.8A6.5 6.5 0 0 0 18.5 14.8C18.5 11.2 15.5 7.4 12 2.5Z" />
-      : <path d="M4 3h10a1 1 0 0 1 1 1v7h1.5a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9.5l-2.3-2.3 1.4-1.4 3.4 3.4V18a3.5 3.5 0 0 1-7 0v-5h-1.5v7H16v2H2v-2h2V4a1 1 0 0 1 1-1Zm2 2v5h7V5H6Z" />}
+      ? <path d="M12 3c-3.4 4.7-6.2 8.2-6.2 11.6a6.2 6.2 0 0 0 12.4 0C18.2 11.2 15.4 7.7 12 3Z" />
+      : <path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3.5 20h12M5 10h9M14 12h2a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V9l-3-3" />}
   </svg>
-  {rangeText(short ? '' : kind === 'wet' ? '빗길' : '연비', range)}
+  <span class="grade-word">{kind === 'wet' ? '빗길' : '연비'} </span><b>{best === worst ? best : `${best}~${worst}`}</b><span class="grade-word">등급</span>
 </span>

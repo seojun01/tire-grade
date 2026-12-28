@@ -6,7 +6,7 @@ import { groupCars } from '../lib/cars.js'
 const { home, size } = Astro.props
 ---
 
-<nav class="site-nav" aria-label="다른 페이지">
+<nav class="site-nav" id="menu" aria-label="다른 페이지">
   {home ? (
     <details id="regions">
       <summary>지역별 장착점</summary>

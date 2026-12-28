@@ -29,36 +29,12 @@ export function compareSize(tires, size) {
   })
 }
 
-const SORT_KEYS = {
-  wet: ({ wet, fuel }) => [wet[1], fuel[1]],
-  fuel: ({ wet, fuel }) => [fuel[1], wet[1]],
-  balance: ({ wet, fuel }) => [Math.max(wet[1], fuel[1]), wet[1] + fuel[1]],
-}
+// 빗길, 연비, 언급 순서. toSorted는 iOS 16 미만에 없다
+export const sortRows = (rows) =>
+  [...rows].sort((a, b) => a.wet[1] - b.wet[1] || a.fuel[1] - b.fuel[1] || b.mentions4w - a.mentions4w)
 
-export function sortRows(rows, mode) {
-  const keys = SORT_KEYS[mode]
-  // toSorted는 iOS 16 미만에 없다
-  return [...rows].sort((a, b) => {
-    const [a1, a2] = keys(a)
-    const [b1, b2] = keys(b)
-    return a1 - b1 || a2 - b2 || b.mentions4w - a.mentions4w
-  })
-}
-
-const GROUP_TITLES = {
-  wet: (grade) => rangeText('빗길', [grade, grade]),
-  fuel: (grade) => rangeText('연비', [grade, grade]),
-  balance: (grade) => ['두 등급 모두 1등급', '두 등급 모두 2등급 이상', '두 등급 모두 3등급 이상', '4등급이 하나라도 있음'][grade - 1],
-}
-
-export function groupRows(rows, mode) {
-  const sorted = sortRows(rows, mode)
-  return [1, 2, 3, 4].map((grade) => ({
-    grade,
-    title: GROUP_TITLES[mode](grade),
-    rows: sorted.filter((row) => SORT_KEYS[mode](row)[0] === grade),
-  }))
-}
+export const GRADES = [1, 2, 3, 4]
+export const wetCounts = (rows) => GRADES.map((g) => rows.filter((r) => r.wet[1] === g).length)
 
 export const rangeText = (kind, [best, worst]) => `${kind} ${best === worst ? best : `${best}~${worst}`}등급`
 

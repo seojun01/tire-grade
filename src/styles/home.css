@@ -1,57 +1,29 @@
 /* 첫 화면 */
-.brand { display: inline-flex; align-items: center; font-weight: var(--weight-bold); gap: var(--space-2); }
-.brand svg { width: 19px; height: 19px; fill: none; stroke: var(--text-dark); stroke-width: 2; }
-.brand circle + circle { stroke: var(--grade-wet-dark); }
+.home-title { padding: 0 var(--screen-pad-x) var(--space-3); font-size: 25px; text-align: center; }
 
-.home-intro { padding-bottom: var(--space-2); text-align: center; }
-.home-intro h1 { margin: var(--space-3) 0 0; font-size: var(--text-3xl); line-height: var(--leading-tight); }
-.split { padding: var(--space-6) var(--screen-pad-x); }
-.split h2 { margin-bottom: var(--space-3); font-family: var(--font-serif); font-size: var(--text-xl); line-height: var(--leading-snug); }
+/* 한 타이어가 등급별로 갈라지는 장면 */
+.split h2 { font-size: var(--text-xl); line-height: var(--leading-snug); }
 
 .fork-root {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: 48px;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border-dark-strong);
-  border-radius: var(--radius-md);
-  background: var(--surface-dark-raised);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 14px;
+  background: var(--surface-dark);
+  color: var(--text-dark);
   font-weight: var(--weight-bold);
   text-decoration: none;
 }
 
-.fork-size { font-family: var(--font-num); font-size: var(--text-lg); color: var(--grade-wet-dark); white-space: nowrap; }
-
-.fork-branch { position: relative; padding: 7px 0 0 20px; }
+.fork-size { font-family: var(--font-num); font-size: 24px; font-weight: 800; white-space: nowrap; }
 
 /* 줄기와 가지 */
-.fork-branch::before, .fork-branch::after { content: ''; position: absolute; left: 7px; border: 0 solid var(--border-dark-strong); }
+.fork-branch { position: relative; padding: var(--space-2) 0 0 34px; }
+.fork-branch::before, .fork-branch::after { content: ''; position: absolute; left: 18px; border: 0 solid var(--border-light-strong); }
 .fork-branch::before { top: 0; bottom: 0; border-left-width: 2px; }
-.fork-branch:last-child::before { bottom: calc(50% - 3.5px); }
-.fork-branch::after { top: calc(50% + 2.5px); width: 13px; border-top-width: 2px; }
-
-.fork-dot {
-  position: absolute;
-  z-index: 1;
-  top: calc(50% + 0.5px);
-  left: 5px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--grade-wet);
-}
-
-.fork-dot[data-grade="3"] { background: var(--grade-mid); }
-.fork-dot[data-grade="4"] { background: var(--grade-low); }
-
-.fork-card {
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
-  padding: 10px var(--space-3);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-md);
-  background: var(--surface-dark-raised);
-}
+.fork-branch:last-child::before { bottom: calc(50% - 5px); }
+.fork-branch::after { top: calc(50% + 3px); width: 16px; border-top-width: 2px; }
+.fork-card { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 10px var(--space-3); border-radius: 14px; background: var(--surface-light-raised); }

@@ -131,11 +131,11 @@ GitHub Actions(`.github/workflows/refresh.yml`)는 매주 월요일 09:00(한국
 
 모두 SIL Open Font License 1.1입니다.
 
-- 화면: Gowun Batang, Noto Sans KR, Space Grotesk를 Google Fonts에서 불러옵니다.
-- 공유 그림: [Gowun Batang Bold](https://github.com/google/fonts/tree/main/ofl/gowunbatang)에서 한글과 라틴 글자만 남긴 파일을 `src/assets/fonts`에 라이선스와 함께 넣었습니다.
+- 화면: IBM Plex Sans KR, Saira Condensed를 Google Fonts에서 불러옵니다.
+- 공유 그림: [IBM Plex Sans KR Bold](https://github.com/IBM/plex) 원본 파일을 `src/assets/fonts`에 라이선스와 함께 넣었습니다.
 
 ## AI를 쓴 부분
 
 - 코드는 만든 사람의 지시에 따라 Claude Code(Anthropic)가 썼습니다.
-- 화면 디자인은 Antigravity(agy)로 시안을 만들고, 만든 사람이 골라 확정했습니다. 그 뒤 만든 사람이 써 보고 낸 의견에 따라 Claude Code와 Impeccable 스킬로 글을 줄이고 첫 화면을 다이얼 중심으로 바꿨습니다.
+- 화면 디자인은 Antigravity(agy)로 시안을 만들고, 만든 사람이 골라 확정했습니다. 그 뒤 만든 사람이 써 보고 낸 의견에 따라 Claude Code와 Impeccable 스킬로 글을 줄이고 첫 화면을 다이얼 중심으로 바꿨습니다. 마지막으로 Claude Code와 ui-ux-pro-max 스킬로 시안을 새로 만들었고, 만든 사람이 고른 조합으로 모든 화면을 다시 디자인했습니다.
 - 사이트가 돌아가는 동안 AI를 부르지 않습니다. 보여주는 AI 답변의 수는 모두 GenRank가 모은 답변에서 센 것입니다.

@@ -29,7 +29,6 @@ const checks = [
 >
   <main>
     <div class="intro">
-      <p class="page-bar"><span>지역 장착점</span><span class="page-size">{regionName}</span></p>
       <h1>{regionName} 장착점</h1>
       <a class="intro-link" href="/#regions">다른 지역 보기</a>
     </div>
@@ -69,7 +68,7 @@ const checks = [
         {checks.map((text) => <li><label><input type="checkbox" autocomplete="off" /><span>{text}</span></label></li>)}
       </ul>
     </section>
-    <section class="sheet">
+    <section class="section">
       <h2>문의 문구</h2>
       <p>대괄호 자리를 채워 보내세요.</p>
       <Inquiry sizes={{ front: '[규격]' }} name="[타이어 이름]" />

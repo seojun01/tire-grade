@@ -1,92 +1,52 @@
 ---
 import '../styles/dial.css'
-import { compareSize, groupRows, sizeSlug } from '../lib/grade.js'
-import { ARC, compareText, nextChoices } from '../scripts/dial.js'
-import Dist from './Dist.astro'
+import { compareSize, sizeSlug, wetCounts } from '../lib/grade.js'
+import { compareText, nextChoices } from '../scripts/dial.js'
 
 const { tires, sizes, size } = Astro.props
-const [, width, aspect, rim] = size.match(/(\d+)\/(\d+)R(\d+)/)
-const parts = [
-  { part: 'width', label: '단면폭', value: width },
-  { part: 'aspect', label: '편평비', value: aspect },
-  { part: 'rim', label: '휠 인치', value: `R${rim}` },
-]
-
-const { cx, cy, textRadius } = ARC
-const face = [
-  { r: 288, name: 'tread' },
-  { r: 274, name: 'shoulder' },
-  { r: 264, name: 'side' },
-  { r: 204, name: 'side' },
-  { r: 192, name: 'rim' },
-  { r: 184, name: 'lip' },
-]
-// 글자와 함께 도는 무늬: 점선 원 하나가 같은 간격의 돌기 한 바퀴다
-const marks = [
-  { r: 283.5, count: 72, width: 8, height: 9, name: 'block' },
-  { r: 282, count: 72, width: 1.5, height: 12, name: 'groove' },
-  { r: 266, count: 36, width: 2, height: 8, name: 'rib' },
-  { r: 204.5, count: 36, width: 1.8, height: 7, name: 'rib' },
-  { r: 183, count: 18, width: 3, height: 14, name: 'spoke' },
-]
-const countsOf = (s) => groupRows(compareSize(tires, s), 'wet').map((g) => g.rows.length)
+const countsOf = (s) => wetCounts(compareSize(tires, s))
 const counts = countsOf(size)
 const linkSizes = (w) => sizes.filter((s) => s.startsWith(`${w}/`)).sort()
+const parts = [['width', '폭'], ['aspect', '편평비'], ['rim', '휠']]
 ---
 
 <section class="dial" id="dial" data-sizes={sizes.join(' ')} data-counts={sizes.map((s) => countsOf(s).join()).join(' ')} data-size={size} aria-label="타이어 규격 고르기">
-  <div class="dial-controls needs-js">
-    <div class="dial-parts" role="group" aria-label="조절할 규격 항목 선택">
-      {parts.map(({ part, label, value }, i) => (
-        <>
-        {part === 'aspect' && <span class="dial-slash" aria-hidden="true">/</span>}
-        <button type="button" class="dial-part" data-part={part} aria-pressed={i ? 'false' : 'true'}>
-          <span class="dial-part-label">{label} <span class="dial-part-next">다음</span></span>
-          <span class="dial-part-value">{value}</span>
-        </button>
-        </>
-      ))}
-    </div>
-
-    <div class="dial-stage" role="slider" tabindex="0" aria-label="타이어 옆면 다이얼 단면폭" aria-valuenow={width}>
-      <svg viewBox={`0 0 ${ARC.width} ${ARC.height}`} aria-hidden="true">
-        {/* 글자 길은 글자 자리(원호 꼭대기)가 원점이다 */}
-        <defs><path id="dial-arc" d={`M${-textRadius} ${textRadius}a${textRadius} ${textRadius} 0 0 1 ${2 * textRadius} 0`} /></defs>
-        {face.map(({ r, name }) => <circle class={`dial-face-${name}`} cx={cx} cy={cy} r={r} />)}
-        <g class="dial-rotor">
-          {marks.map(({ r, count, width, height, name }) => (
-            <circle
-              class={`dial-mark-${name}`}
-              cx={cx} cy={cy} r={r}
-              stroke-width={height}
-              stroke-dasharray={`${width} ${(2 * Math.PI * r) / count - width}`}
-              stroke-dashoffset={width / 2}
-            />
-          ))}
-        </g>
-        <g class="dial-values"></g>
-        <path class="dial-pointer" d={`M${cx} ${cy - 290}l-8-15h16z`} />
-        <path class="dial-needle" d={`M${cx} ${cy - 286}v14`} />
-      </svg>
-    </div>
-
-    <button type="button" class="dial-hidden" data-step="-1" tabindex="-1">다이얼 이전 값</button>
-    <button type="button" class="dial-hidden" data-step="1" tabindex="-1">다이얼 다음 값</button>
-    <p class="dial-hidden dial-status" role="status"></p>
-
-    <p class="dial-hint">밀어서 단면폭 맞추기</p>
+  <div class="tire-art">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <defs><path id="side-arc" d="M52 200a148 148 0 0 1 296 0" /></defs>
+      <circle class="art-rubber" cx="200" cy="200" r="196" />
+      <circle class="art-side" cx="200" cy="200" r="176" />
+      <circle class="art-rubber" cx="200" cy="200" r="128" />
+      <g class="tire-rotor">
+        <circle class="art-tread" cx="200" cy="200" r="190" />
+        <circle class="art-rim" cx="200" cy="200" r="120" />
+        <circle class="art-dish" cx="200" cy="200" r="110" />
+        {[0, 72, 144, 216, 288].map((a) => <path class="art-spoke" transform={`rotate(${a} 200 200)`} d="M186 188L178 86q22-6 44 0l-8 102z" />)}
+        <circle class="art-hub" cx="200" cy="200" r="26" />
+        <circle class="art-cap" cx="200" cy="200" r="11" />
+      </g>
+      <text class="art-text"><textPath class="tire-size" href="#side-arc" startOffset="50%">{size}</textPath></text>
+    </svg>
   </div>
 
-  <Dist counts={counts} basis="빗길 등급별 AI 추천 타이어. 1등급이 가장 좋습니다" />
-  <a class="button-copy dial-compare" href={`/size/${sizeSlug(size)}/`}>{compareText(counts)}</a>
-  <details class="dial-missing">
+  <div class="needs-js">
+    <div class="wheels">
+      {parts.map(([part, label]) => <div class="wheel" role="listbox" tabindex="0" aria-label={label} data-part={part}></div>)}
+    </div>
+    <div class="wheel-labels" aria-hidden="true">{parts.map(([, label]) => <span>{label}</span>)}</div>
+    <p class="visually-hidden dial-status" role="status"></p>
+  </div>
+
+  <ul class="dist">{counts.map((n, i) => <li>빗길 {i + 1}등급<strong class="dist-count">{n}</strong></li>)}</ul>
+  <a class="button-main dial-compare" href={`/size/${sizeSlug(size)}/`}>{compareText(counts)}</a>
+  <details class="more dial-missing">
     <summary>내 숫자가 없나요?</summary>
     <p>공단 자료에서 확인 안 된 규격입니다. 비슷한 규격으로 대신 고르지 말고 장착점에 물어보세요.</p>
   </details>
 
   <noscript>
     <div class="dial-list">
-      <p>지금은 {size}입니다. 다른 규격은 단면폭부터 고르세요.</p>
+      <p>지금은 {size}입니다. 다른 규격은 폭부터 고르세요.</p>
       {nextChoices(sizes, {}).widths.map((w) => (
         <details>
           <summary>{w}</summary>

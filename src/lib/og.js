@@ -9,7 +9,7 @@ import { splitShops } from './shops.js'
 
 const WIDTH = 1200
 const HEIGHT = 630
-const COLORS = { background: '#141618', line: '#323840', text: '#f2f4f6', muted: '#a7b0b9', accent: '#66c2ff' }
+const COLORS = { background: '#0f172a', line: '#334155', text: '#f8fafc', muted: '#cbd5e1', accent: '#93b8fb' }
 
 const splitText = (labels) => `빗길 등급이 ${['둘', '셋', '넷'][new Set(labels.map((l) => l.wet)).size - 2]}입니다`
 
@@ -51,7 +51,7 @@ const ring = (size, width, color, children) =>
 let fonts
 
 export async function ogImage(kind, item) {
-  fonts ??= [{ name: 'Gowun Batang', data: readFileSync('src/assets/fonts/GowunBatang-Bold.woff'), weight: 700 }]
+  fonts ??= [{ name: 'IBM Plex Sans KR', data: readFileSync('src/assets/fonts/IBMPlexSansKR-Bold.woff'), weight: 700 }]
   const { title, sub } = ogText(kind, item)
   const size = title.length > 44 ? 54 : title.length > 36 ? 60 : 72
   const svg = await satori(

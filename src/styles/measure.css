@@ -5,12 +5,23 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
   position: relative;
   flex: 1;
   clip-path: inset(0);
-  background: var(--surface-dark);
-  color: var(--text-dark);
 }
 
-.measure .intro { background: none; }
-.measure h2 { font-size: var(--text-base); }
+/* 자는 밝은 바탕에 그린다: 이 파일의 어두운 바탕 토큰을 밝은 값으로 바꿔 끼운다 */
+.measure > :not(.intro) {
+  --surface-dark: var(--surface-light);
+  --surface-dark-raised: var(--surface-light-raised);
+  --surface-dark-deep: var(--surface-light-raised);
+  --border-dark: var(--border-light);
+  --border-dark-strong: var(--border-light-strong);
+  --text-dark: var(--text-light);
+  --text-dark-muted: var(--text-light-muted);
+  --text-dark-dim: var(--border-light-strong);
+  --grade-wet-dark: var(--grade-wet-light);
+  --grade-low-dark: var(--grade-low-light);
+  --grade-mid-dark: var(--grade-mid-light);
+}
+.measure h2 { font-size: var(--text-lg); }
 .measure button, .measure summary { touch-action: manipulation; }
 .measure input[type="range"] { display: block; width: 100%; min-width: 0; height: var(--touch-min); margin: 0; accent-color: var(--grade-wet-dark); }
 
@@ -22,7 +33,7 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
   bottom: -8px;
   left: 0;
   height: calc(90% - 9% * var(--tread, 8));
-  border-top: 2px solid var(--grade-wet-2-dark);
+  border-top: 2px solid var(--tile-2);
   background: var(--ruler-fill-dark);
   opacity: 0;
   transition: height var(--motion-reveal) var(--ease-standard), opacity var(--motion-base) var(--ease-standard);
@@ -36,7 +47,7 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 .no-script, .notice:not(:empty) { margin: 0 var(--screen-pad-x) var(--space-4); padding: var(--space-3); border: 1.5px solid var(--grade-mid-dark); border-radius: var(--radius-md); background: var(--surface-dark-raised); }
 
 /* 카드로 맞추기 */
-.calibrate { padding: var(--space-4) var(--screen-pad-x); border-top: 1px solid var(--border-dark); background: var(--surface-dark-raised); }
+.calibrate { padding: var(--space-5) var(--screen-pad-x); }
 .calibrate p { margin-top: var(--space-1); color: var(--text-dark-muted); }
 .calibrate .card-hint { min-height: calc(2em * var(--leading-body)); color: var(--text-dark); }
 .stepper { display: grid; grid-template-columns: var(--touch-min) 1fr var(--touch-min); gap: var(--space-2); margin: var(--space-3) 0; }
@@ -52,7 +63,7 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 }
 
 .step:disabled { color: var(--text-dark-dim); cursor: default; }
-.measure .button-copy:disabled { background: var(--border-dark); color: var(--text-dark-muted); cursor: default; }
+.measure .button-copy:disabled { background: var(--tile-3); color: var(--text-dark-muted); cursor: default; }
 
 /* 자리는 남겨서 카드를 대고 있을 때 틀이 움직이지 않게 한다 */
 .calibrate button:not(:disabled) + .hint { visibility: hidden; }
@@ -73,13 +84,12 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 }
 
 /* 자와 조절 */
-.gauge { border-top: 1px solid var(--border-dark); }
 .gauge-head { padding: var(--space-4) var(--screen-pad-x) var(--space-3); }
 .how { margin: 0; padding-left: var(--space-5); }
 .gauge-head p, .how, .gauge-note, .trials-left, .result p, .coin p { color: var(--text-dark-muted); }
 .gauge-head .one-tire { margin-bottom: var(--space-2); font-weight: var(--weight-bold); color: var(--text-dark); }
 
-.gauge-body { display: grid; grid-template-columns: 132px 1fr; border: solid var(--border-dark); border-width: 1px 0; }
+.gauge-body { display: grid; grid-template-columns: 132px 1fr; margin: 0 var(--screen-pad-x); overflow: hidden; border-radius: var(--radius-lg); background: var(--surface-dark-raised); box-shadow: var(--shadow-card); }
 
 .ruler {
   --zero: 32px;
@@ -124,7 +134,7 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 
 .ruler-handle::before { content: ''; position: absolute; inset: 12px 8px; border: 2px solid var(--surface-dark-deep); border-radius: var(--radius-pill); background: var(--grade-wet-dark); }
 
-.gauge-controls { display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); min-width: 0; padding: var(--space-3) var(--screen-pad-x) var(--space-3) var(--space-3); }
+.gauge-controls { display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); min-width: 0; padding: var(--space-3); }
 .readout, .result-mm { font-family: var(--font-num); font-size: var(--text-readout); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; line-height: 1.05; }
 .steps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
 
@@ -150,7 +160,7 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 .trials-left:not(:empty) { padding: var(--space-3) var(--screen-pad-x) 0; }
 .result { padding: var(--space-4) var(--screen-pad-x) 0; }
 .result .result-mm { color: var(--text-dark); }
-.result .result-label { font-family: var(--font-serif); font-size: var(--text-3xl); font-weight: var(--weight-bold); line-height: var(--leading-snug); color: var(--grade-mid); }
+.result .result-label { font-family: var(--font-body); font-size: var(--text-3xl); font-weight: var(--weight-bold); line-height: var(--leading-snug); color: var(--grade-mid); }
 .result .result-low { font-weight: var(--weight-bold); color: var(--text-dark); }
 .result[data-zone="replace"] .result-label { color: var(--grade-low); }
 .result[data-zone="caution"] .result-label { color: var(--grade-wet); }
@@ -164,7 +174,7 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 /* 결과 뒤에는 다음 타이어로 넘어가는 단추가 가장 눈에 띈다 */
 .gauge > .button-ghost, .measure .compare { display: flex; align-items: center; justify-content: center; width: calc(100% - 2 * var(--screen-pad-x)); margin: var(--space-3) var(--screen-pad-x); }
 .measure .compare { border: 1px solid var(--grade-wet-dark); background: var(--surface-dark-raised); color: var(--text-dark); }
-.reset[data-done] { background: var(--grade-wet-dark); color: var(--surface-dark); }
+.gauge > .reset[data-done] { border-color: var(--action); background: var(--action); color: #fff; }
 .save-note:not(:empty) { padding: 0 var(--screen-pad-x) var(--space-4); color: var(--grade-mid); }
 
 .button-ghost { min-height: var(--touch-min); padding: 0 var(--space-3); border: 1px solid var(--border-dark-strong); border-radius: var(--radius-md); background: var(--surface-dark-raised); font-weight: var(--weight-bold); text-decoration: none; }
@@ -178,10 +188,9 @@ html { overflow-y: scroll; } /* 스크롤 막대가 생겼다 사라지며 화�
 .coin details { margin-top: var(--space-2); }
 .coin summary { display: flex; align-items: center; min-height: var(--touch-min); padding: 0 var(--space-3); border: 1px solid var(--border-dark-strong); border-radius: var(--radius-md); background: var(--surface-dark); font-weight: var(--weight-bold); cursor: pointer; list-style: none; }
 .coin summary::-webkit-details-marker { display: none; }
-.coin details[open] summary { border-color: var(--grade-wet-dark); background: var(--grade-wet-dark); color: var(--surface-dark); }
+.coin details[open] summary { border-color: var(--text-dark); background: var(--text-dark); color: #fff; }
 .coin details p { padding: var(--space-2) var(--space-3); color: var(--text-dark); }
 
 .rain { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--screen-pad-x) var(--space-5); }
 .rain button { flex: none; }
 
-.own-source { padding: var(--space-2) var(--screen-pad-x) 0; color: var(--text-light-muted); }

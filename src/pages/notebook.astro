@@ -21,8 +21,8 @@ const sides = [['front', '앞'], ['rear', '뒤']]
 >
   <main class="notebook">
     <div class="intro">
-      <p class="page-bar"><span>마모 수첩</span><span class="page-size" data-ref="size-now"></span></p>
       <h1>{title}</h1>
+      <p class="page-size" data-ref="size-now"></p>
       <div class="depths needs-js">
         {sides.map(([side, name]) => (
           <div class="depth" data-side={side}>
