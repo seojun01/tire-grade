@@ -57,6 +57,14 @@ const MIN_FLING = 1.2 // 초당 칸
 const FLING_TIME = 0.22 // 놓은 속도로 더 굴러가는 초
 
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+// 놓은 속도로 더 굴러갈 칸 수. 느리거나 끝을 넘겨 당긴 상태면 굴러가지 않는다
+const flingSteps = (pos, speed, last) =>
+  pos < 0 || pos > last || Math.abs(speed) < MIN_FLING ? 0 : speed * FLING_TIME
+
+export const releaseIndex = ({ pos, speed, cancelled, settled, last }) =>
+  cancelled ? settled : clamp(Math.round(pos + flingSteps(pos, speed, last)), 0, last)
+
 const pull = (over) => (over * 0.35) / (1 + over * 0.65) // 끝에서 당길수록 뻑뻑해진다
 
 // ---- 다이얼 ----
@@ -73,6 +81,7 @@ export function mountDial(root) {
   const rotor = root.querySelector('.dial-rotor')
   const values = root.querySelector('.dial-values')
   const hint = root.querySelector('.dial-hint')
+  const status = root.querySelector('.dial-status')
   const link = root.querySelector('.dial-compare')
   const buttons = root.querySelectorAll('[data-part]')
   const readouts = document.querySelectorAll('[data-dial-size]')
@@ -87,6 +96,7 @@ export function mountDial(root) {
   let pos // 가운데에 온 값의 순번 (소수)
   let goal
   let angle = 0
+  let announce = false
   let frame
 
   const last = () => options.length - 1
@@ -140,7 +150,7 @@ export function mountDial(root) {
     next = undefined
     options = nextChoices(sizes, size)[PARTS[part].choices]
     values.innerHTML = options
-      .map((v) => `<g class="dial-value"><text><textPath href="#dial-arc" startOffset="50%">${show(part, v)}</textPath></text></g>`)
+      .map((v) => `<g class="dial-value"><g transform="translate(${ARC.cx} ${ARC.cy - ARC.textRadius})"><text><textPath href="#dial-arc" startOffset="50%">${show(part, v)}</textPath></text></g></g>`)
       .join('')
     pos = goal = options.indexOf(size[part])
     turn(pos)
@@ -151,6 +161,8 @@ export function mountDial(root) {
     if (writeSize(size) !== writeSize(settled)) next = PARTS[part].next
     settled = size
     sync()
+    if (announce) status.textContent = stage.getAttribute('aria-valuetext')
+    announce = false
   }
 
   function glide(to, ms, done) {
@@ -180,12 +192,13 @@ export function mountDial(root) {
     }
   }
 
-  function release(speed) {
-    const target = pos + speed * FLING_TIME
-    if (pos < 0 || pos > last()) rollTo(Math.round(pos), 240)
-    else if (Math.abs(speed) < MIN_FLING) rollTo(Math.round(pos), 200)
-    else if (target < 0 || target > last()) rollTo(Math.round(target), 0, clamp(speed * 0.025, -0.32, 0.32))
-    else rollTo(Math.round(target), clamp(240 + Math.abs(Math.round(target) - pos) * 65, 240, 540))
+  function release(speed, cancelled) {
+    const index = releaseIndex({ pos, speed, cancelled, settled: options.indexOf(settled[part]), last: last() })
+    if (cancelled) return rollTo(index)
+    const run = flingSteps(pos, speed, last())
+    const beyond = run && (pos + run < 0 || pos + run > last())
+    const ms = run ? clamp(240 + Math.abs(index - pos) * 65, 240, 540) : 200
+    rollTo(index, ms, beyond ? clamp(speed * 0.025, -0.32, 0.32) : 0)
   }
 
   let drag // { id, x, y, pos, moved, trail }
@@ -201,9 +214,10 @@ export function mountDial(root) {
 
   stage.addEventListener('pointermove', (e) => {
     if (drag?.id !== e.pointerId) return
+    if (e.pointerType === 'mouse' && !e.buttons) return drop(e) // 다이얼 밖에서 버튼을 뗐다
     const dx = e.clientX - drag.x
     if (!drag.moved) {
-      if (Math.abs(dx) < DRAG_START) return
+      if (Math.abs(dx) < DRAG_START || Math.abs(dx) <= Math.abs(e.clientY - drag.y)) return
       drag.moved = true
       stage.setPointerCapture(e.pointerId)
     }
@@ -213,35 +227,49 @@ export function mountDial(root) {
     while (drag.trail.length > 2 && e.timeStamp - drag.trail[0].t > 100) drag.trail.shift()
   })
 
+  function trailSpeed(trail, now) {
+    const from = trail[0]
+    const to = trail[trail.length - 1]
+    const seconds = (to.t - from.t) / 1000
+    const held = now - to.t > 80 // 멈췄다 놓으면 굴러가지 않는다
+    return held || seconds < 0.005 ? 0 : (from.x - to.x) / seconds / pxPerStep()
+  }
+
   function drop(e) {
     if (drag?.id !== e.pointerId) return
     const { y, moved, trail } = drag
+    const lifted = e.type === 'pointerup'
     drag = undefined
-    if (moved) {
-      const [from, to] = [trail[0], trail.at(-1)]
-      const seconds = (to.t - from.t) / 1000
-      const held = e.timeStamp - to.t > 80 // 멈췄다 놓으면 굴러가지 않는다
-      release(held || seconds < 0.005 ? 0 : (from.x - to.x) / seconds / pxPerStep())
-    } else if (e.type === 'pointerup' && Math.abs(e.clientY - y) < 8) {
+    if (lifted && !moved && Math.abs(e.clientY - y) < 8) {
       const box = stage.getBoundingClientRect()
       const unit = ARC.width / box.width
       const away = Math.atan2((e.clientX - box.left) * unit - ARC.cx, ARC.cy - (e.clientY - box.top) * unit)
       rollTo(Math.round(pos + (away * 180) / Math.PI / STEP))
     } else {
-      release(0) // 구르던 다이얼을 짚고 페이지를 넘겨도 값 사이에 멈추지 않는다
+      release(lifted && moved ? trailSpeed(trail, e.timeStamp) : 0, e.type === 'pointercancel')
     }
   }
   stage.addEventListener('pointerup', drop)
   stage.addEventListener('pointercancel', drop)
 
+  const stepBy = (by) => rollTo(goal + by, 210, goal + by < 0 || goal + by > last() ? by * 0.18 : 0)
+
   stage.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return
     const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]
-    const to = { Home: 0, End: last() }[e.key] ?? goal + by
-    if (Number.isNaN(to)) return
+    const to = { Home: 0, End: last() }[e.key]
+    if (by) stepBy(by)
+    else if (to !== undefined) rollTo(to, 210)
+    else return
     e.preventDefault()
-    const beyond = to < 0 || to > last()
-    rollTo(to, 210, beyond ? by * 0.18 : 0)
   })
+
+  // 터치 화면 낭독기는 원호를 굴리지 못할 수 있어 숨은 버튼으로 옮기고 결과를 읽어준다
+  root.querySelectorAll('[data-step]').forEach((button) => button.addEventListener('click', () => {
+    status.textContent = ''
+    announce = true
+    stepBy(Number(button.dataset.step))
+  }))
 
   buttons.forEach((button) => button.addEventListener('click', () => choose(button.dataset.part)))
   choose(part)

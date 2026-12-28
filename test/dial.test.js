@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { changeSize, nextChoices, pickHero } from '../src/scripts/dial.js'
+import { changeSize, nextChoices, pickHero, releaseIndex } from '../src/scripts/dial.js'
 
 const tires = JSON.parse(readFileSync(new URL('./fixtures/tires.json', import.meta.url)))
 const tire = (name, mentions4w, bySize) => ({
@@ -52,4 +52,18 @@ test('앞 항목을 바꾸면 뒤 항목을 가장 가까운 값으로 옮긴다
   assert.deepEqual(changeSize(sizes, from, 'width', 245), { width: 245, aspect: 50, rim: 18 })
   assert.deepEqual(changeSize(sizes, { width: 245, aspect: 50, rim: 20 }, 'aspect', 40), { width: 245, aspect: 40, rim: 19 })
   assert.deepEqual(changeSize(sizes, { width: 245, aspect: 50, rim: 18 }, 'rim', 20), { width: 245, aspect: 50, rim: 20 })
+})
+
+test('손을 떼면 멈출 값을 정한다', () => {
+  const release = (pos, speed, cancelled = false) => releaseIndex({ pos, speed, cancelled, settled: 3, last: 9 })
+  assert.equal(release(5.4, 0), 5)
+  assert.equal(release(5.4, 1), 5) // 느리면 가까운 값
+  assert.equal(release(5.4, 10), 8) // 빠르면 더 굴러간다
+  assert.equal(release(5.4, -10), 3)
+  assert.equal(release(8, 40), 9)
+  assert.equal(release(1, -40), 0)
+  assert.equal(release(-0.3, 10), 0) // 끝에서 당긴 것은 끝으로 돌아온다
+  assert.equal(release(9.3, -10), 9)
+  assert.equal(release(5.4, 10, true), 3) // 페이지 스크롤로 넘어가면 원래 값
+  assert.equal(release(5.4, 0, true), 3)
 })
