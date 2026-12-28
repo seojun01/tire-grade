@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { carLabel, groupCars } from '../src/lib/cars.js'
 import { sizeSlug } from '../src/lib/grade.js'
+import { splitShops } from '../src/lib/shops.js'
 
 const dist = new URL('../dist/', import.meta.url).pathname
 assert.ok(existsSync(dist), 'dist/가 없습니다. 먼저 npm run build를 돌리세요')
@@ -57,6 +58,28 @@ test('출처와 측정 주가 있고 검색을 막지 않는다', () => {
     assert.ok(!html.includes('noindex'), path)
   }
   assert.match(readFileSync(`${dist}404.html`, 'utf8'), /noindex/)
+})
+
+test('질문 페이지는 그 질문이 데이터에 적힌 타이어만 모두 잇는다', () => {
+  assert.ok(tires.some((t) => t.questions.length))
+  for (const { slug } of questions) {
+    const { html } = pages.find((p) => p.path === `/q/${slug}/`)
+    const linked = [...html.matchAll(/href="(\/tire\/[^"]+)"/g)].map(([, href]) => localPath(href).normalize())
+    const expected = tires.filter((t) => t.questions.includes(slug)).map((t) => `/tire/${t.slug}/`.normalize())
+    assert.deepEqual(linked.sort(), expected.sort(), slug)
+  }
+})
+
+test('지역 페이지는 앱과 온라인 서비스를 장착점과 나누고 지도에 잇지 않는다', () => {
+  for (const { region, regionName, shops: named } of shops) {
+    const { html } = pages.find((p) => p.path === `/r/${region}/`)
+    const { stores, services } = splitShops(named)
+    const maps = [...html.matchAll(/href="https:\/\/map\.naver\.com\/p\/search\/([^"]+)"/g)].map(([, query]) => decodeURIComponent(query))
+    assert.deepEqual(maps, stores.map((s) => `${regionName} ${s.name}`), region)
+    assert.ok(html.includes(`장착점 ${stores.length}곳</h2>`), region)
+    assert.equal(html.includes('앱·온라인 서비스'), services.length > 0, region)
+    assert.equal(html.match(/AI 답변 \d+건에 언급/g).length, named.length, region)
+  }
 })
 
 test('차 페이지의 첫 HTML에 모든 연식과 규격, 제조사 출처가 있다', () => {

@@ -41,7 +41,7 @@ const names = (reason) => unmatched.filter((u) => u.reason === reason)
       <ol class="prose">
         <li>타이어 {stats.families}종 중 {stats.splitFamilies}종은 이름과 크기가 같아도 빗길 등급이 갈리는 규격이 있습니다.</li>
         <li>타이어마다 규격을 따로 세면 {number(stats.sizes)}개이고, 그중 {number(stats.splitSizes)}개(약 {splitPercent}%)에서 빗길 등급이 갈립니다.</li>
-        <li>많이 언급된 {stats.commonSizes[0].top}종도 규격에 따라 등급을 볼 수 없습니다. 공단 자료에서 확인 안 됨: {stats.commonSizes.map((c) => `${c.size} ${c.missing}종`).join(', ')}.</li>
+        <li>많이 언급된 {stats.commonSizes[0].top}종 중에도 규격에 따라 등급을 찾지 못한 타이어가 있습니다. 공단 자료에서 확인 안 됨: {stats.commonSizes.map((c) => `${c.size} ${c.missing}종`).join(', ')}.</li>
         <li>연비가 1~2등급인데 빗길이 4등급인 라벨이 {number(stats.fuelGoodWetBad)}개, 빗길이 1~2등급인데 연비가 4등급인 라벨이 {number(stats.wetGoodFuelBad)}개입니다.</li>
       </ol>
     </section>

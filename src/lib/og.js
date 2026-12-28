@@ -5,6 +5,7 @@ import satori from 'satori'
 import { pickHero } from '../scripts/dial.js'
 import { SITE_NAME } from '../site.js'
 import { headline, rangeText, sizesOf, wetRange } from './grade.js'
+import { splitShops } from './shops.js'
 
 const WIDTH = 1200
 const HEIGHT = 630
@@ -24,8 +25,8 @@ const TEXT = {
       sub: `규격 ${sizesOf([tire]).length}개의 빗길·연비 등급`,
     }
   },
-  q: ({ text, answers, wetGrade }) => ({ title: text, sub: `AI 답변 ${answers}건 중 빗길 등급을 말한 답변 ${wetGrade}건` }),
-  r: ({ regionName, shops }) => ({ title: `${regionName} 타이어 장착점 ${shops.length}곳`, sub: 'AI 답변에 이름이 나온 장착점' }),
+  q: ({ text, answers, wetGrade }) => ({ title: text, sub: `AI 답변 ${answers}건 중 빗길 등급을 숫자로 말한 답변 ${wetGrade}건` }),
+  r: ({ regionName, shops }) => ({ title: `${regionName} 타이어 장착점 ${splitShops(shops).stores.length}곳`, sub: 'AI 답변에 이름이 나온 장착점' }),
   car: ({ name, rims }) => ({ title: `${name} 타이어 규격, 연식과 인치로 찾기`, sub: `${rims.join('·')}인치, 제조사 취급설명서 기준` }),
   about: ({ families, splitFamilies }) => ({
     title: `타이어 ${families}종 중 ${splitFamilies}종은 같은 규격에서도 빗길 등급이 갈립니다`,
