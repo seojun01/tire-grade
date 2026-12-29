@@ -195,3 +195,17 @@ test('robots.txt가 모두 허용하고 대표 주소와 같은 도메인의 사
   assert.equal(readFileSync(`${dist}robots.txt`, 'utf8'), `User-agent: *\nAllow: /\n\nSitemap: ${canonical}sitemap-index.xml\n`)
   assert.ok(existsSync(`${dist}sitemap-index.xml`))
 })
+
+test('규격 화면은 접힌 카드 밖에서 문의 문구를 복사할 수 있다', () => {
+  for (const { path, html } of pages.filter((p) => p.path.startsWith('/size/'))) {
+    assert.match(html, /<section class="ask"[\s\S]+?button-copy/, path)
+  }
+})
+
+test('상품코드가 있는 규격 화면에는 코드 확인 칸이 있다', () => {
+  const coded = new Set(tires.flatMap((t) => t.labels.filter((l) => l.code).map((l) => `/size/${sizeSlug(l.size)}/`)))
+  for (const { path, html } of pages.filter((p) => p.path.startsWith('/size/'))) {
+    assert.equal(html.includes('id="code"'), coded.has(path), path)
+  }
+  assert.match(pages.find((p) => p.path === '/').html, /href="\/size\/[\d-]+\/#code"/)
+})

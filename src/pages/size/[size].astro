@@ -1,5 +1,7 @@
 ---
+import CodeCheck from '../../components/CodeCheck.astro'
 import GenrankLink from '../../components/GenrankLink.astro'
+import Inquiry from '../../components/Inquiry.astro'
 import Matrix from '../../components/Matrix.astro'
 import SiteNav from '../../components/SiteNav.astro'
 import Source from '../../components/Source.astro'
@@ -44,6 +46,7 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
       <p class="intro-note">옆면 숫자와 같은지 확인하세요.</p>
     </div>
     {table && <Matrix rows={rows} />}
+    <CodeCheck rows={rows} size={size} />
     {extras.length > 0 && (
       <div class="kinds needs-js" role="group" aria-label="타이어 종류">
         <button type="button" data-kind="" aria-pressed="true">전체</button>
@@ -55,6 +58,11 @@ const table = rows.length > 2 // 한두 종이면 표가 거의 비어 목록만
     <ul class="tires cards">{rows.map((row, i) => <TireRow row={row} asked={asked.get(row.slug)} size={size} kind={kindOf.get(row.slug)} more={i >= SHOW} />)}</ul>
     {rows.length > SHOW && <button type="button" class="button-outline list-more needs-js">{rows.length - SHOW}종 더 보기</button>}
     {split && <p class="list-note">2~4처럼 등급이 갈린 타이어는 나쁜 쪽으로 셉니다.</p>}
+    <section class="ask" aria-labelledby="ask-title">
+      <h2 id="ask-title">이제 장착점에 물어보세요</h2>
+      <p>문구를 복사해 문자나 채팅에 붙여 넣으면 됩니다. 타이어를 정했다면 카드를 열어 이름이 들어간 문구를 복사하세요.</p>
+      <Inquiry sizes={{ front: size }} name="타이어" />
+    </section>
     <section class="season" aria-labelledby="season-title">
       <h2 id="season-title">겨울용·올웨더</h2>
       <p>이 규격의 공단 등급이 없습니다. 규격이 나오는지 장착점에 물어보세요.</p>

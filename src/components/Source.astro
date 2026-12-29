@@ -9,6 +9,7 @@ const { href, week = meta.weekStart, keco = true } = Astro.props
   <span><time datetime={week}>{week}</time> 주 측정</span>
   {keco && <span>한국에너지공단 <time datetime={meta.kecoDate}>{meta.kecoDate}</time> 자료</span>}
 </p>
+{keco && meta.kecoSaved && <p class="stale">한국에너지공단 서버에 연결되지 않아, 지난번에 받은 {meta.kecoDate} 등급 자료를 보여줍니다.</p>}
 <p class="stale" data-stale={week} role="status" hidden></p>
 
 <script>

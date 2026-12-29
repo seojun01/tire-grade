@@ -15,7 +15,7 @@ import shops from '../data/shops.json'
 import tires from '../data/tires.json'
 import Base from '../layouts/Base.astro'
 import { groupCars } from '../lib/cars.js'
-import { bindName, compareSize, fuelRange, productCodes, sizesOf, wetRange } from '../lib/grade.js'
+import { bindName, compareSize, fuelRange, productCodes, sizeSlug, sizesOf, wetRange } from '../lib/grade.js'
 import { ogText, splitText } from '../lib/og.js'
 import { pickHero } from '../scripts/dial.js'
 import { genrankUrl } from '../site.js'
@@ -58,6 +58,7 @@ const models = groupCars(cars)
       <div class="home-title">
         <p>타이어 바꾸기 전날, AI가 추천한 {tires.length}종을 공식 등급으로 비교</p>
         <h1>타이어 옆면 숫자를 맞추세요</h1>
+        <GenrankLink />
       </div>
     </Dial>
     <section class="section">
@@ -108,6 +109,7 @@ const models = groupCars(cars)
             </span>
           </a>
           <p>이름과 규격만 말하고 주문하면 {branches.at(-1)[0]}등급을 받을 수도 있습니다. 상품코드까지 확인하세요.</p>
+          <a class="button-outline" href={`/size/${sizeSlug(size)}/#code`}>장착점이 부른 상품코드 확인하기</a>
           <GenrankLink question={hero.tire.questions[0]} named />
         </div>
       )}

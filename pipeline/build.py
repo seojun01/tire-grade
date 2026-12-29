@@ -106,7 +106,7 @@ def build_questions(results):
     return sorted(questions.values(), key=lambda q: q['slug'])
 
 
-def build(rows, results, shops, out_dir):
+def build(rows, results, shops, out_dir, keco_saved=False):
     results = tire_results(results)
     weeks = sorted({d['week_start'] for d in results})[-4:]
     results = sorted((d for d in results if d['week_start'] in weeks), key=lambda d: d['week_start'])
@@ -124,7 +124,7 @@ def build(rows, results, shops, out_dir):
             e.update(rows=[], status='none')
     tires = build_tires(entries, latest, {d['question']['slug'] for d in results if d['week_start'] != latest})
     meta = {'weekStart': latest, 'weeks': weeks, 'kecoDate': max(r['DATA_REG_DT'] for r in rows)[:10],
-            'stats': build_stats(tires)}
+            'stats': build_stats(tires), 'kecoSaved': keco_saved}
     unmatched = sorted(({'name': e['name'], 'slug': e['slug'], 'mentions4w': len(e['seen']), 'reason': e['status']}
                         for e in entries if e['status'] in ('winter', 'none')),
                        key=lambda u: (-u['mentions4w'], u['name']))
@@ -158,6 +158,7 @@ def collect_raw(raw, out):
         if not os.environ.get(name):
             raise SystemExit(f'환경 변수 {name}이(가) 없습니다')
     os.makedirs(os.path.join(raw, 'genrank'), exist_ok=True)
+    keco_saved = False
     try:
         rows = keco.collect(load(os.path.join(os.path.dirname(__file__), 'queries.json')), keco.get)
     except ValueError as e:  # GitHub에서는 공단 서버에 연결되지 않는 날이 있다. AI 답변은 그래도 갱신한다
@@ -167,6 +168,7 @@ def collect_raw(raw, out):
         print(f'{e}\n저장해 둔 공단 자료를 씁니다', file=sys.stderr)
         with gzip.open(saved, 'rt', encoding='utf-8') as f:
             rows = json.load(f)
+        keco_saved = True
     save('keco_rows.json', rows)
     results, shops = genrank.collect(genrank.get)
     for d in results:
@@ -176,17 +178,17 @@ def collect_raw(raw, out):
         save('stores.json', places.collect(places.get))
     except ValueError as e:  # 위치는 없어도 되므로 이전 places.json을 그대로 쓴다
         print(e, file=sys.stderr)
+    return keco_saved
 
 
 def main(fetch, root=ROOT):
     """raw/로 src/data를 다시 만든다. fetch면 먼저 새로 받는다. 라벨이나 지역이 줄었으면 src/data를 그대로 두고 멈춘다."""
     raw, out = os.path.join(root, 'raw'), os.path.join(root, 'src', 'data')
-    if fetch:
-        collect_raw(raw, out)
+    keco_saved = collect_raw(raw, out) if fetch else False
     shops = os.path.join(raw, 'shops.json')
     stores = os.path.join(raw, 'stores.json')
     with tempfile.TemporaryDirectory() as new:
-        meta = build(*load_raw(raw), load(shops) if os.path.exists(shops) else [], new)
+        meta = build(*load_raw(raw), load(shops) if os.path.exists(shops) else [], new, keco_saved)
         guard(*(load(os.path.join(d, name + '.json')) for name in ('tires', 'shops') for d in (out, new)))
         if os.path.exists(stores):
             with open(os.path.join(new, 'places.json'), 'w', encoding='utf-8') as f:

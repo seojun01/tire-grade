@@ -1,0 +1,19 @@
+/* 상품코드 확인 */
+.code-check { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin: var(--space-4) var(--screen-pad-x); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-light-raised); box-shadow: var(--shadow-card); scroll-margin-top: var(--space-4); }
+.code-check h2 { font-size: var(--text-xl); line-height: var(--leading-tight); text-wrap: balance; word-break: keep-all; }
+.code-check form { display: flex; gap: var(--space-2); }
+.code-check input { flex: 1; min-width: 0; height: 52px; padding: 0 var(--space-3); border: 1.5px solid var(--border-light-strong); border-radius: var(--radius-md); background: var(--tile-empty); color: inherit; font-family: var(--font-num); font-size: 26px; font-weight: 600; }
+.code-check input::placeholder { color: var(--text-light-muted); opacity: 1; font-size: var(--text-xl); }
+.code-check form button { flex: none; min-width: 76px; border-radius: var(--radius-md); background: var(--surface-dark); color: var(--text-dark); font-weight: var(--weight-bold); }
+.code-example { justify-self: start; min-height: var(--touch-min); font-weight: var(--weight-medium); color: var(--grade-wet-light); text-decoration: underline; text-underline-offset: 3px; }
+.code-status:empty { display: none; }
+.code-hits { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.code-hits:empty { display: none; }
+.code-name { margin-bottom: var(--space-2); }
+.code-versus { display: grid; grid-template-columns: repeat(auto-fit, minmax(146px, 1fr)); gap: var(--space-2); }
+.code-versus > div { display: grid; align-content: start; justify-items: start; gap: 6px; padding: var(--space-3); border-radius: var(--radius-md); background: var(--tile-empty); }
+.code-versus .code-best { background: var(--season); }
+.code-versus small { font-size: var(--text-xs); }
+.code-versus strong { max-width: 100%; overflow-wrap: anywhere; font-family: var(--font-num); font-size: 28px; font-weight: 800; line-height: 1.1; }
+.code-verdict { margin-top: var(--space-3); font-size: var(--text-lg); font-weight: var(--weight-bold); word-break: keep-all; }
+.code-spec { color: var(--grade-mid); word-break: keep-all; }

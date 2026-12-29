@@ -200,6 +200,7 @@ details[open] > .tire-summary .tire-chevron { transform: rotate(180deg); }
 .code-missing { font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-regular); }
 
 .inquiry { margin-top: var(--space-2); }
+.ask { margin: var(--space-4) var(--screen-pad-x); }
 .inquiry-peek summary { display: inline-flex; align-items: center; min-height: var(--touch-min); text-decoration: underline; text-underline-offset: 3px; list-style: none; cursor: pointer; }
 .inquiry-peek summary::-webkit-details-marker { display: none; }
 .inquiry-text { margin-bottom: var(--space-2); padding: var(--space-3); border-radius: var(--radius-md); background: var(--tile-empty); line-height: 1.5; }

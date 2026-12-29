@@ -1,0 +1,102 @@
+---
+// 장착점이 부른 상품코드를 넣으면 등급을 판정하고, 같은 이름의 더 좋은 코드를 알려준다
+import '../styles/code.css'
+import { exampleCode } from '../lib/code.js'
+import Inquiry from './Inquiry.astro'
+import LabelBadge from './LabelBadge.astro'
+
+const { rows, size } = Astro.props
+const example = exampleCode(rows)
+const data = rows.map(({ name, slug, labels }) => ({ name, slug, labels: labels.map(({ code, load, speed, wet, fuel }) => ({ code, load, speed, wet, fuel })) }))
+---
+
+{example && (
+  <section class="code-check needs-js" id="code" aria-labelledby="code-title" data-size={size} data-rows={JSON.stringify(data)}>
+    <h2 id="code-title">장착점이 부른 상품코드, 몇 등급일까요?</h2>
+    <p id="code-hint">이름이 같아도 코드마다 다릅니다. 전화로 들은 코드를 넣어 보세요.</p>
+    <form>
+      <input type="text" name="code" aria-labelledby="code-title" aria-describedby="code-hint" placeholder={`예: ${example}`} autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" enterkeyhint="search" />
+      <button type="submit">확인</button>
+    </form>
+    <button type="button" class="code-example" data-code={example}>{example}로 해 보기</button>
+    <p class="code-status" role="status"></p>
+    <ul class="code-hits"></ul>
+    <template class="code-hit">
+      <li>
+        <p class="code-name"><b></b> <span></span></p>
+        <div class="code-versus">
+          <div class="code-said"><small>부른 코드</small><strong></strong><LabelBadge kind="wet" range={[4, 4]} look="full" /><LabelBadge kind="fuel" range={[4, 4]} look="full" /></div>
+          <div class="code-best"><small>같은 이름, 더 좋은 코드</small><strong></strong><LabelBadge kind="wet" range={[1, 1]} look="full" /><LabelBadge kind="fuel" range={[1, 1]} look="full" /></div>
+        </div>
+        <p class="code-verdict"></p>
+        <p class="code-spec"></p>
+      </li>
+    </template>
+    <div class="code-ask" hidden><Inquiry text="" /></div>
+  </section>
+)}
+
+<script>
+  import { askFor, checkCode, verdict } from '../lib/code.js'
+
+  const root = document.querySelector('.code-check')
+  if (root) {
+    const rows = JSON.parse(root.dataset.rows)
+    const input = root.querySelector('input')
+    const status = root.querySelector('.code-status')
+    const list = root.querySelector('.code-hits')
+    const template = root.querySelector('template')
+    const ask = root.querySelector('.code-ask')
+
+    const fill = (box, code, { wet, fuel }) => {
+      box.querySelector('strong').textContent = code
+      ;[wet, fuel].forEach((grade, i) => {
+        const badge = box.querySelectorAll('.grade')[i]
+        badge.dataset.grade = grade
+        badge.querySelector('b').textContent = grade
+      })
+    }
+
+    function check() {
+      const code = input.value.trim()
+      const hits = checkCode(rows, code)
+      const first = hits.find((hit) => hit.best)
+      status.textContent = hits.length
+        ? hits.map((hit) => `${hit.name}, 빗길 ${hit.wet}등급. ${verdict(hit)}`).join(' ')
+        : code
+          ? `${root.dataset.size}의 AI 추천 타이어 ${rows.length}종에는 없는 코드입니다. 잘못 들었거나 다른 규격일 수 있으니 규격과 라벨 등급을 다시 물어보세요.`
+          : '상품코드를 넣어 주세요.'
+      status.classList.toggle('visually-hidden', hits.length > 0) // 찾으면 아래 카드가 같은 말을 한다
+      list.replaceChildren(...hits.map((hit) => {
+        const item = template.content.cloneNode(true)
+        item.querySelector('.code-name b').textContent = hit.name
+        item.querySelector('.code-name span').textContent = hit.spec
+        fill(item.querySelector('.code-said'), code, hit)
+        const best = item.querySelector('.code-best')
+        if (hit.best) fill(best, hit.best.code, hit.best)
+        else best.remove()
+        item.querySelector('.code-verdict').textContent = verdict(hit)
+        const spec = item.querySelector('.code-spec')
+        if (hit.best && !hit.best.sameSpec) spec.textContent = `하중·속도가 ${hit.spec}에서 ${hit.best.spec}로 달라집니다. 내 차에 맞는지 먼저 확인하세요.`
+        else spec.remove()
+        return item
+      }))
+      ask.hidden = !first
+      if (first) {
+        ask.querySelector('.inquiry-text').textContent = askFor(root.dataset.size, first)
+        ask.querySelector('.inquiry-status').textContent = ''
+        ask.querySelector('.inquiry-box').hidden = true
+        delete ask.querySelector('.button-copy').dataset.copied
+      }
+    }
+
+    root.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault()
+      check()
+    })
+    root.querySelector('.code-example').addEventListener('click', (e) => {
+      input.value = e.currentTarget.dataset.code
+      check()
+    })
+  }
+</script>

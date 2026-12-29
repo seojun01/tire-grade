@@ -112,6 +112,7 @@ class Fetch(unittest.TestCase):
         stopped, _, after = self.run_main(True, [10001, 10002, 10003], 3, keco_down='saved')
         self.assertFalse(stopped)
         self.assertIn('10003', after['tires.json'])  # 저장해 둔 라벨
+        self.assertTrue(json.loads(after['meta.json'])['kecoSaved'])  # 화면이 알릴 수 있게
         self.assertEqual(len(json.loads(after['shops.json'])), 3)  # 새로 받은 GenRank 답변
 
     def test_keco_down_without_saved_rows_stops(self):

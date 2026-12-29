@@ -58,7 +58,7 @@
   .page .tool:hover { box-shadow: var(--shadow-card); }
 
   /* 두 단: 첫 구역은 왼쪽, 나머지는 오른쪽에 차례로. 남는 높이는 마지막 줄이 가져간다 */
-  .page .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(8, auto) 1fr; }
+  .page .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(10, auto) 1fr; }
   .page .two > * { grid-column: 2; }
   .page .two > .intro, .page .two > .full { grid-column: 1 / -1; }
   .page .two > .intro { grid-row: 1; }
