@@ -1,6 +1,7 @@
 ---
 import '../styles/detail.css'
 import '../styles/home.css'
+import '../styles/code.css'
 import RegionPicker from '../components/RegionPicker.astro'
 import CarList from '../components/CarList.astro'
 import Dial from '../components/Dial.astro'
@@ -15,6 +16,7 @@ import shops from '../data/shops.json'
 import tires from '../data/tires.json'
 import Base from '../layouts/Base.astro'
 import { groupCars } from '../lib/cars.js'
+import { exampleCode } from '../lib/code.js'
 import { bindName, compareSize, fuelRange, productCodes, sizeSlug, sizesOf, wetRange } from '../lib/grade.js'
 import { ogText, splitText } from '../lib/og.js'
 import { pickHero } from '../scripts/dial.js'
@@ -32,7 +34,7 @@ const branches = Object.entries(Object.groupBy(hero?.labels ?? [], (l) => l.wet)
 const sum = (key) => questions.reduce((total, q) => total + q[key], 0)
 const answers = sum('answers')
 const varies = sum('sizeVaries')
-const counts = [['빗길 이야기를 한 답변', sum('wetWord')], ['등급 숫자까지 알려준 답변', sum('wetGrade')]]
+const example = exampleCode(compareSize(tires, size))
 const fresh = tires.filter((t) => t.newThisWeek && t.labels.length)
 const [, month, day] = meta.weekStart.split('-').map(Number)
 const { title } = ogText('home', hero)
@@ -61,6 +63,35 @@ const models = groupCars(cars)
         <GenrankLink />
       </div>
     </Dial>
+    <section class="section call">
+      <div class="code-check needs-js">
+        <h2 id="call-title">장착점이 부른 상품코드, 몇 등급일까요?</h2>
+        <form class="call-form" action={`/size/${sizeSlug(size)}/#code`} method="get">
+          <input type="text" name="code" required aria-labelledby="call-title" aria-describedby="call-hint" placeholder="상품코드" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" enterkeyhint="search" />
+          <button type="submit">확인</button>
+        </form>
+        <p id="call-hint">위에서 고른 <b class="call-size">{size}</b>에서 찾습니다.</p>
+        {example && <a class="code-example" href={`/size/${sizeSlug(size)}/?code=${encodeURIComponent(example)}#code`}>{size} {example}로 해 보기</a>}
+      </div>
+      {hero && (
+        <div class="split">
+          <h2>똑같아 보여도 {splitText(hero.labels)}</h2>
+          <a class="split-card" href={`/tire/${hero.tire.slug}/`}>
+            <span class="split-name">{hero.tire.name}<b>{size}</b></span>
+            <span class="split-grades">
+              {branches.map(([wet, codes]) => (
+                <span class="split-grade">
+                  <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="split-tread" cx="32" cy="32" r="28" /><circle class="split-rim" cx="32" cy="32" r="17" /><path d="M32 32V17M32 32l14-5M32 32l9 12M32 32l-9 12M32 32l-14-5" /></svg>
+                  <span class="split-code"><small>상품코드</small>{codes[0]}{codes.length > 1 && ` 외 ${codes.length - 1}개`}</span>
+                  <LabelBadge kind="wet" range={[wet, wet]} look="card" />
+                </span>
+              ))}
+            </span>
+          </a>
+          <GenrankLink question={hero.tire.questions[0]} named />
+        </div>
+      )}
+    </section>
     <section class="section">
       <h2>숫자를 모르면 차종으로</h2>
       <ul class="car-picks">
@@ -80,39 +111,6 @@ const models = groupCars(cars)
         <summary>차종 {models.length}개 모두 보기</summary>
         <CarList />
       </details>
-    </section>
-    <section class="section proof">
-      <div>
-        <h2>AI는 이 말을 {varies ? '거의' : '한 번도'} 하지 않았습니다</h2>
-        <div class="proof-panel">
-          <p class="proof-zero"><b>{varies}<small>건</small></b><span><strong>“같은 타이어도 규격마다 등급이 다릅니다”</strong>AI 답변 {answers}건 중 이렇게 알려준 답변</span></p>
-        <dl class="proof-counts">
-          {counts.map(([label, n]) => <div style={`--share: ${n / answers}`}><dt>{label}</dt><dd>{n}<small>건</small></dd></div>)}
-        </dl>
-        </div>
-        <GenrankLink />
-        <a class="sheet-link" href="/about/#questions">질문별로 보기</a>
-      </div>
-      {hero && (
-        <div class="split">
-          <h2>그런데 똑같아 보여도 {splitText(hero.labels)}</h2>
-          <a class="split-card" href={`/tire/${hero.tire.slug}/`}>
-            <span class="split-name">{hero.tire.name}<b>{size}</b></span>
-            <span class="split-grades">
-              {branches.map(([wet, codes]) => (
-                <span class="split-grade">
-                  <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="split-tread" cx="32" cy="32" r="28" /><circle class="split-rim" cx="32" cy="32" r="17" /><path d="M32 32V17M32 32l14-5M32 32l9 12M32 32l-9 12M32 32l-14-5" /></svg>
-                  <span class="split-code"><small>상품코드</small>{codes[0]}{codes.length > 1 && ` 외 ${codes.length - 1}개`}</span>
-                  <LabelBadge kind="wet" range={[wet, wet]} look="card" />
-                </span>
-              ))}
-            </span>
-          </a>
-          <p>이름과 규격만 말하고 주문하면 {branches.at(-1)[0]}등급을 받을 수도 있습니다. 상품코드까지 확인하세요.</p>
-          <a class="button-outline" href={`/size/${sizeSlug(size)}/#code`}>장착점이 부른 상품코드 확인하기</a>
-          <GenrankLink question={hero.tire.questions[0]} named />
-        </div>
-      )}
     </section>
     {fresh.length > 0 && (
       <section class="section">
@@ -175,6 +173,14 @@ const models = groupCars(cars)
           <RegionPicker regions={shops} />
         </details>
       </div>
+    </section>
+    <section class="section">
+      <h2>AI는 이 말을 {varies ? '거의' : '한 번도'} 하지 않았습니다</h2>
+      <div class="proof-panel">
+        <p class="proof-zero"><b>{varies}<small>건</small></b><span><strong>“같은 타이어도 규격마다 등급이 다릅니다”</strong>AI 답변 {answers}건 중. 등급 숫자까지 알려준 답변은 {sum('wetGrade')}건입니다.</span></p>
+      </div>
+      <GenrankLink />
+      <a class="sheet-link" href="/about/#questions">질문별로 보기</a>
     </section>
   </main>
   <footer><SiteNav home /><Source href={genrankUrl()} /></footer>

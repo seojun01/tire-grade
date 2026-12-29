@@ -202,10 +202,10 @@ test('규격 화면은 접힌 카드 밖에서 문의 문구를 복사할 수 �
   }
 })
 
-test('상품코드가 있는 규격 화면에는 코드 확인 칸이 있다', () => {
-  const coded = new Set(tires.flatMap((t) => t.labels.filter((l) => l.code).map((l) => `/size/${sizeSlug(l.size)}/`)))
-  for (const { path, html } of pages.filter((p) => p.path.startsWith('/size/'))) {
-    assert.equal(html.includes('id="code"'), coded.has(path), path)
-  }
-  assert.match(pages.find((p) => p.path === '/').html, /href="\/size\/[\d-]+\/#code"/)
+test('첫 화면에서 넣은 상품코드를 규격 화면의 확인 칸이 받는다', () => {
+  for (const { path, html } of pages.filter((p) => p.path.startsWith('/size/'))) assert.ok(html.includes('id="code"'), path)
+  const home = pages.find((p) => p.path === '/').html
+  const action = pick(home, /class="call-form" action="([^"]+)"/)
+  assert.match(action, /#code$/)
+  assert.ok(pages.some((p) => p.path === localPath(action)), action)
 })

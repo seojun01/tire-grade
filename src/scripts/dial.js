@@ -57,6 +57,8 @@ const show = (part, value) => (part === 'rim' ? `R${value}` : `${value}`)
 export function mountDial(root) {
   const link = root.querySelector('.dial-compare')
   const winter = document.querySelectorAll('.dial-winter, [data-tab="winter"]')
+  const call = document.querySelector('.call-form') // 상품코드도 고른 규격에서 찾는다
+  const callSize = document.querySelector('.call-size')
   const side = root.querySelector('.tire-size')
   const rotor = root.querySelector('.tire-rotor')
   const status = root.querySelector('.dial-status')
@@ -91,6 +93,10 @@ export function mountDial(root) {
     turn('')
     numbers.forEach((el, i) => { el.textContent = found[i] })
     link.href = `/size/${sizeSlug(text)}/`
+    if (call) {
+      call.action = `/size/${sizeSlug(text)}/#code`
+      callSize.textContent = text
+    }
     winter.forEach((el) => { el.href = `/winter/#${sizeSlug(text)}` })
     link.textContent = compareText(found)
     wheels.forEach((wheel) => {

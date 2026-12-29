@@ -29,9 +29,7 @@
   .page .dial > * { grid-column: 2; }
   .page .dial > .home-title { align-self: end; padding-bottom: var(--space-4); }
   .page .home-title h1 { font-size: 36px; }
-  .page .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
-  .page .proof > div { display: flex; flex-direction: column; }
-  .page .proof-panel { flex: 1; align-content: space-evenly; }
+  .page .call { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
   .page .fresh { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--border-light); }
   .page .fresh li { border: 0; background: var(--surface-light-raised); }
   .page .fresh li:last-child:nth-child(odd) { grid-column: 1 / -1; }
