@@ -55,11 +55,30 @@ const fonts = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@40
       </header>
       <TabBar path={canonicalPath} size={size} />
       <p class="stale offline" role="status" hidden>인터넷 연결이 끊겼습니다. 이 화면은 볼 수 있지만 다른 화면은 다시 연결해야 열립니다.</p>
+      <p class="stale slow" role="status" hidden>연결이 느립니다. 다음 화면을 여는 중이니 조금만 기다려 주세요.</p>
       <slot />
     </div>
     <script>
       const notice = document.querySelector('.offline')
+      const slow = document.querySelector('.slow')
+      let timer
       const show = () => { notice.hidden = navigator.onLine }
+      // 다음 화면이 늦게 열리면 눌린 것을 알린다
+      const waiting = () => {
+        clearTimeout(timer)
+        timer = setTimeout(() => { slow.hidden = !navigator.onLine }, 1500)
+      }
+      addEventListener('click', (e) => {
+        const a = e.target.closest?.('a[href]')
+        if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hasAttribute('download')) return
+        if (a.origin === location.origin && a.pathname + a.search !== location.pathname + location.search) waiting()
+      })
+      addEventListener('submit', (e) => { if (!e.defaultPrevented && e.target.method === 'get') waiting() })
+      // 뒤로 가기로 돌아오면 떠날 때의 화면이 그대로 나온다
+      addEventListener('pageshow', () => {
+        clearTimeout(timer)
+        slow.hidden = true
+      })
       addEventListener('online', show)
       addEventListener('offline', show)
       show()

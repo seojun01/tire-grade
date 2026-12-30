@@ -1,4 +1,7 @@
 import { parseSize, sizeSlug } from '../lib/grade.js'
+import { load } from '../lib/notebook.js'
+
+const LAST = 'last-size'
 
 // ---- 고르기 ----
 
@@ -49,6 +52,18 @@ export function changeSize(sizes, from, part, value) {
 
 export const compareText = (counts) => `AI 추천 타이어 ${counts.reduce((a, b) => a + b)}종 비교하기`
 
+export const freshText = (size, count, week) =>
+  count ? `${week} 주에 ${size}에서 새로 추천된 타이어 ${count}종` : `${week} 주에 ${size}에서 새로 추천된 타이어는 없습니다`
+
+// 다시 온 사람의 규격. 수첩에 적은 내 타이어가 먼저이고, 없으면 지난번에 고른 규격이다
+export function savedSize(storage) {
+  try {
+    return load(storage).size ?? parseSize(storage.getItem(LAST) ?? '')
+  } catch {
+    return null // 막힌 저장소
+  }
+}
+
 // ---- 숫자판 ----
 
 const PARTS = { width: 'widths', aspect: 'aspects', rim: 'rims' }
@@ -70,7 +85,14 @@ export function mountDial(root) {
 
   // 비교 화면에서 돌아오면 보던 규격에서 이어 고른다
   const passed = parseSize(location.hash.slice(1).replace(/-/g, ' '))
-  let size = readSize(sizes.includes(passed) ? passed : root.dataset.size)
+  let storage
+  try {
+    storage = localStorage // 막힌 브라우저는 읽으려는 것만으로 오류를 낸다
+  } catch {}
+  const saved = savedSize(storage)
+  let size = readSize([passed, saved].find((s) => sizes.includes(s)) ?? root.dataset.size)
+  const freshCounts = root.dataset.fresh.split(' ').map(Number) // sizes와 같은 순서
+  const freshLink = root.querySelector('.dial-fresh a')
   let settled = size // 멈춘 뒤의 규격. 굴리는 동안 나머지 숫자는 여기서 가장 가까운 값을 찾는다
   let rolling // 손으로 굴리는 숫자판. 나머지는 고른 값을 따라간다
   let timer
@@ -99,6 +121,7 @@ export function mountDial(root) {
     }
     winter.forEach((el) => { el.href = `/winter/#${sizeSlug(text)}` })
     link.textContent = compareText(found)
+    freshLink.textContent = freshText(text, freshCounts[sizes.indexOf(text)], root.dataset.week)
     wheels.forEach((wheel) => {
       const { part } = wheel.dataset
       const values = choices[PARTS[part]]
@@ -112,11 +135,18 @@ export function mountDial(root) {
     })
   }
 
+  function remember() {
+    try {
+      storage.setItem(LAST, writeSize(size))
+    } catch {} // 막힌 저장소에서는 기억하지 않는다
+  }
+
   function settle() {
     if (!rolling) return
     rolling = undefined
     if (writeSize(size) === writeSize(settled)) return
     settled = size
+    remember()
     draw()
     status.textContent = `${writeSize(size)}, ${link.textContent}`
   }
@@ -187,6 +217,12 @@ export function mountDial(root) {
     turn('transform 1200ms cubic-bezier(0.17, 0.67, 0.35, 1)')
   })
   tire.addEventListener('lostpointercapture', () => { grab = undefined })
+
+  link.addEventListener('click', remember)
+  if (writeSize(size) === saved) {
+    const count = freshCounts[sizes.indexOf(saved)]
+    root.querySelector('.home-lead').textContent = count ? `내 규격 ${saved}에 새로 추천된 타이어가 ${count}종 있습니다` : `내 규격 ${saved}에서 이어서 봅니다`
+  }
 
   draw()
   // 글꼴이 늦게 오거나 화면 폭이 바뀌면 자리를 다시 맞춘다

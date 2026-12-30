@@ -1,7 +1,8 @@
 /* 규격 고르기: 큰 타이어와 숫자판 세 개 */
 .dial { --row: 56px; padding: 0 var(--screen-pad-x); }
 
-.tire-art { position: relative; height: 286px; margin: 0 calc(-1 * var(--screen-pad-x)); overflow: hidden; }
+/* 비교 단추가 아래 메뉴에 가려지지 않게, 화면이 짧으면 타이어를 줄인다 */
+.tire-art { position: relative; height: clamp(170px, 100svh - 604px, 286px); margin: 0 calc(-1 * var(--screen-pad-x)); overflow: hidden; }
 .tire-art svg { position: absolute; top: 4px; left: 50%; width: 430px; margin-left: -215px; }
 /* 옆으로 밀면 타이어가 돌고, 위아래로 밀면 화면이 스크롤된다 */
 .tire-art svg { border-radius: 50%; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
@@ -48,6 +49,8 @@
 .dist li:first-child { background: var(--tile-1); color: #fff; }
 .dist li:first-child strong { color: inherit; }
 
+.dial-fresh { margin-top: var(--space-3); font-size: var(--text-sm); line-height: 1.5; text-align: center; text-wrap: balance; word-break: keep-all; color: var(--text-light-muted); }
+.dial-fresh a { display: inline-block; padding: 12px 0; margin: -12px 0 0; font-weight: var(--weight-bold); color: var(--grade-wet-light); }
 .dial-winter { margin-top: var(--space-2); }
 .dial-missing { text-align: center; }
 

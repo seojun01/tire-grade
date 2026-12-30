@@ -25,11 +25,12 @@
   .page .top-bar-home + .tab-bar [aria-current] { background: var(--surface-light-raised); color: var(--grade-wet-light); }
 
   /* 첫 화면: 왼쪽 타이어, 오른쪽 숫자판 */
-  .page .dial { display: grid; grid-template-columns: minmax(0, 1fr) 460px; grid-template-rows: 1fr repeat(6, auto) 1fr; column-gap: 56px; padding-top: var(--space-3); }
+  .page .dial { display: grid; grid-template-columns: minmax(0, 1fr) 460px; grid-template-rows: 1fr repeat(7, auto) 1fr; column-gap: 56px; padding-top: var(--space-3); }
   .page .dial > * { grid-column: 2; }
   .page .dial > .home-title { align-self: end; padding-bottom: var(--space-4); }
   .page .home-title h1 { font-size: 36px; }
   .page .call { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  .page .call .code-check { align-self: start; margin-top: 45px; padding: var(--space-6); }
   .page .fresh { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--border-light); }
   .page .fresh li { border: 0; background: var(--surface-light-raised); }
   .page .fresh li:last-child:nth-child(odd) { grid-column: 1 / -1; }

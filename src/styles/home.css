@@ -96,3 +96,14 @@ a.tool .tool-art { width: 100%; margin-bottom: var(--space-3); }
 .call .code-check { align-content: center; margin: 0; }
 .call .code-check h2 { margin: 0; font-size: 22px; }
 a.code-example { display: inline-flex; align-items: center; }
+
+/* 이름만 말하고 주문해 보기 */
+.split h2 { margin: 0 0 var(--space-3); font-size: 22px; text-wrap: balance; word-break: keep-all; }
+.split-grade { transition: opacity var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard); }
+.split[data-drawn] .split-grade { opacity: 0.35; }
+.split[data-drawn] .split-grade[data-on] { opacity: 1; transform: translateY(-4px); }
+.order { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.order-result:not(:empty) { padding: var(--space-2) 0; word-break: keep-all; }
+.order-result strong { display: block; font-size: var(--text-xl); }
+.order-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-2); }
+.order-next[hidden] { display: none; }

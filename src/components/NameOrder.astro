@@ -1,0 +1,100 @@
+---
+// 이름만 말하고 주문해 보기: 이름과 규격이 같은 상품코드 가운데 하나를 뽑아 등급을 보여준다
+import { NO_CODE, bindName, productCodes, sizeSlug } from '../lib/grade.js'
+import { splitText } from '../lib/og.js'
+import GenrankLink from './GenrankLink.astro'
+import LabelBadge from './LabelBadge.astro'
+
+const { hero } = Astro.props
+const { tire, size, labels } = hero
+// 빗길 등급마다 [등급, 그 등급인 상품코드들]
+const branches = Object.entries(Object.groupBy(labels, (l) => l.wet)).map(([wet, own]) => [Number(wet), [...new Set(own.flatMap(productCodes))]])
+const boxes = branches.flatMap(([wet, codes]) => codes.filter((code) => code !== NO_CODE).map((code) => ({ code, wet })))
+---
+
+<div class="split" data-boxes={JSON.stringify(boxes)} data-best={branches[0][0]} data-name={`${tire.name} ${size}`} data-size={sizeSlug(size)}>
+  <h2 id="order-title">이름만 말하고 주문하면, 몇 등급이 올까요?</h2>
+  <a class="split-card" href={`/tire/${tire.slug}/`}>
+    <span class="split-name"><span>{bindName(tire.name)}</span><b>{size}</b></span>
+    <span class="split-grades">
+      {branches.map(([wet, codes]) => (
+        <span class="split-grade" data-wet={wet}>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="split-tread" cx="32" cy="32" r="28" /><circle class="split-rim" cx="32" cy="32" r="17" /><path d="M32 32V17M32 32l14-5M32 32l9 12M32 32l-9 12M32 32l-14-5" /></svg>
+          <span class="split-code"><small>상품코드</small>{codes[0]}{codes.length > 1 && ` 외 ${codes.length - 1}개`}</span>
+          <LabelBadge kind="wet" range={[wet, wet]} look="card" />
+        </span>
+      ))}
+    </span>
+  </a>
+  {boxes.length > 1 && (
+    <div class="order needs-js">
+      <button type="button" class="button-solid order-go">이름만 말하고 주문해 보기</button>
+      <div class="order-result" role="status"></div>
+      <div class="order-next" hidden>
+        <a class="button-outline order-ask">이 코드로 문의 문구 만들기</a>
+        <button type="button" class="button-outline order-share">친구에게 보내기</button>
+      </div>
+    </div>
+  )}
+  <p>똑같아 보여도 {splitText(labels)}. {boxes.length > 1 && `상품코드 ${boxes.length}개를 같은 확률로 뽑습니다. 실제 재고 비율과는 다르고, 하중·속도가 다른 코드도 있습니다.`}</p>
+  <GenrankLink question={tire.questions[0]} named />
+</div>
+
+<script>
+  import { orderText, pickBox } from '../lib/order.js'
+
+  const root = document.querySelector('.split')
+  const go = root?.querySelector('.order-go')
+  if (go) {
+    const { name, size } = root.dataset
+    const boxes = JSON.parse(root.dataset.boxes)
+    const best = Number(root.dataset.best)
+    const grades = [...root.querySelectorAll('.split-grade')]
+    const result = root.querySelector('.order-result')
+    const next = root.querySelector('.order-next')
+    const share = root.querySelector('.order-share')
+    const light = (wet) => grades.forEach((el) => el.toggleAttribute('data-on', Number(el.dataset.wet) === wet))
+    let got
+
+    function arrive() {
+      got = pickBox(boxes)
+      light(got.wet)
+      const { title, text } = orderText(got, best)
+      const strong = document.createElement('strong')
+      strong.textContent = title
+      result.replaceChildren(strong, ` ${text}`)
+      root.querySelector('.order-ask').href = `/size/${size}/?code=${encodeURIComponent(got.code)}#code`
+      root.querySelector('.order-ask').textContent = got.wet > best ? `빗길 ${best}등급 문의하기` : '이 코드 자세히 보기'
+      share.textContent = '친구에게 보내기'
+      next.hidden = false
+      go.textContent = '다시 주문해 보기'
+      go.disabled = false
+    }
+
+    go.addEventListener('click', () => {
+      root.dataset.drawn = ''
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return arrive()
+      go.disabled = true
+      let step = 0
+      const timer = setInterval(() => {
+        light(Number(grades[step % grades.length].dataset.wet))
+        if (++step <= 8) return
+        clearInterval(timer)
+        arrive()
+        go.focus({ preventScroll: true }) // 꺼 둔 동안 잃은 초점을 돌려준다
+      }, 90)
+    })
+
+    share.addEventListener('click', async () => {
+      const text = `1.6에서 ${name} 타이어를 이름만 말하고 주문해 봤더니 빗길 ${got.wet}등급이 나왔습니다. 이름도 크기도 같은데 상품코드마다 등급이 다릅니다.`
+      const url = `${location.origin}/`
+      try {
+        if (navigator.share) return await navigator.share({ text, url })
+        await navigator.clipboard.writeText(`${text} ${url}`)
+        share.textContent = '복사했습니다'
+      } catch (error) {
+        if (error.name !== 'AbortError') share.textContent = '보내지 못했습니다'
+      }
+    })
+  }
+</script>

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { changeSize, nextChoices, pickHero } from '../src/scripts/dial.js'
+import { changeSize, freshText, nextChoices, pickHero, savedSize } from '../src/scripts/dial.js'
 
 const tires = JSON.parse(readFileSync(new URL('./fixtures/tires.json', import.meta.url)))
 const tire = (name, mentions4w, bySize) => ({
@@ -52,4 +52,18 @@ test('앞 항목을 바꾸면 뒤 항목을 가장 가까운 값으로 옮긴다
   assert.deepEqual(changeSize(sizes, from, 'width', 245), { width: 245, aspect: 50, rim: 18 })
   assert.deepEqual(changeSize(sizes, { width: 245, aspect: 50, rim: 20 }, 'aspect', 40), { width: 245, aspect: 40, rim: 19 })
   assert.deepEqual(changeSize(sizes, { width: 245, aspect: 50, rim: 18 }, 'rim', 20), { width: 245, aspect: 50, rim: 20 })
+})
+
+test('다시 오면 수첩의 규격, 없으면 지난번에 고른 규격에서 시작한다', () => {
+  const storage = (values) => ({ getItem: (key) => values[key] ?? null, setItem() {}, removeItem() {} })
+  assert.equal(savedSize(storage({ 'last-size': '225/55R17' })), '225/55R17')
+  assert.equal(savedSize(storage({ 'last-size': '225/55R17', 'tire-notebook-v1': '{"size":"235/65R17"}' })), '235/65R17')
+  assert.equal(savedSize(storage({ 'last-size': '깨진 값' })), null)
+  assert.equal(savedSize(storage({})), null)
+  assert.equal(savedSize(undefined), null)
+})
+
+test('새로 추천된 타이어가 없으면 없다고 말한다', () => {
+  assert.match(freshText('225/55R17', 0, '12월 27일'), /없습니다/)
+  assert.match(freshText('225/55R17', 2, '12월 27일'), /2종/)
 })
