@@ -52,6 +52,22 @@ export function changeSize(sizes, from, part, value) {
 
 export const compareText = (counts) => `AI 추천 타이어 ${counts.reduce((a, b) => a + b)}종 비교하기`
 
+// 타이어 바깥 홈(400x400 그림)에 칠할 칸. 한 칸이 타이어 한 종이고, 폰에서 잘리지 않는 위쪽 136도 안에 왼쪽부터 1등급 순으로 놓는다
+export function treadPaths(counts) {
+  const total = counts.reduce((a, b) => a + b)
+  const step = Math.min(6, 136 / total)
+  const gap = Math.min(1.1, step / 4)
+  const at = (r, deg) => [200 + r * Math.cos(deg * Math.PI / 180), 200 - r * Math.sin(deg * Math.PI / 180)].map((n) => n.toFixed(1)).join(' ')
+  const block = (from, to) => `M${at(182, from)}L${at(195, from)}A195 195 0 0 1 ${at(195, to)}L${at(182, to)}A182 182 0 0 0 ${at(182, from)}Z`
+  const start = 90 + step * total / 2
+  let deg = start
+  const grades = counts.map((n) => Array.from({ length: n }, () => {
+    deg -= step
+    return block(deg + step - gap / 2, deg + gap / 2)
+  }).join(''))
+  return [block(start + 1, 179 - start), ...grades] // 맨 앞은 칸 뒤에 까는 고무
+}
+
 export const freshText = (size, count, week) =>
   count ? `${week} 주에 ${size}에서 새로 추천된 타이어 ${count}종` : `${week} 주에 ${size}에서 새로 추천된 타이어는 없습니다`
 
@@ -78,6 +94,7 @@ export function mountDial(root) {
   const rotor = root.querySelector('.tire-rotor')
   const status = root.querySelector('.dial-status')
   const numbers = root.querySelectorAll('.dist-count')
+  const tread = root.querySelectorAll('.tread-grades path')
   const wheels = [...root.querySelectorAll('[data-part]')]
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const sizes = root.dataset.sizes.split(' ')
@@ -114,6 +131,7 @@ export function mountDial(root) {
     side.textContent = text
     turn('')
     numbers.forEach((el, i) => { el.textContent = found[i] })
+    treadPaths(found).forEach((d, i) => tread[i].setAttribute('d', d))
     link.href = `/size/${sizeSlug(text)}/`
     if (call) {
       call.action = `/size/${sizeSlug(text)}/#code`

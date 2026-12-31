@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { changeSize, freshText, nextChoices, pickHero, savedSize } from '../src/scripts/dial.js'
+import { changeSize, freshText, nextChoices, pickHero, savedSize, treadPaths } from '../src/scripts/dial.js'
 
 const tires = JSON.parse(readFileSync(new URL('./fixtures/tires.json', import.meta.url)))
 const tire = (name, mentions4w, bySize) => ({
@@ -66,4 +66,13 @@ test('다시 오면 수첩의 규격, 없으면 지난번에 고른 규격에서
 test('새로 추천된 타이어가 없으면 없다고 말한다', () => {
   assert.match(freshText('225/55R17', 0, '12월 27일'), /없습니다/)
   assert.match(freshText('225/55R17', 2, '12월 27일'), /2종/)
+})
+
+test('타이어 홈에는 등급마다 타이어 수만큼 칸이 있고 그림 안에 있다', () => {
+  for (const counts of [[1, 5, 6, 11], [0, 0, 1, 0], [7, 7, 28, 9]]) {
+    const [, ...grades] = treadPaths(counts)
+    assert.deepEqual(grades.map((d) => d.split('Z').length - 1), counts)
+    const points = [...grades.join('').matchAll(/[ML]([\d.]+) ([\d.]+)/g)].flatMap(([, x, y]) => [Number(x), Number(y)])
+    assert.ok(points.every((n) => n >= 4 && n <= 396))
+  }
 })

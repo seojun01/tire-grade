@@ -2,8 +2,9 @@
 .dial { --row: 56px; padding: 0 var(--screen-pad-x); }
 
 /* 비교 단추가 아래 메뉴에 가려지지 않게, 화면이 짧으면 타이어를 줄인다 */
-.tire-art { position: relative; height: clamp(170px, 100svh - 604px, 286px); margin: 0 calc(-1 * var(--screen-pad-x)); overflow: hidden; }
-.tire-art svg { position: absolute; top: 4px; left: 50%; width: 430px; margin-left: -215px; }
+.tire-art { position: relative; height: clamp(170px, 100svh - 558px, 286px); margin: 0 calc(-1 * var(--screen-pad-x)); overflow: hidden; }
+/* 좁은 폰에서도 홈의 양끝 칸이 잘리지 않게 화면 폭을 따라 줄인다 */
+.tire-art svg { --tire: min(430px, 110vw); position: absolute; top: 4px; left: 50%; width: var(--tire); margin-left: calc(var(--tire) / -2); }
 /* 옆으로 밀면 타이어가 돌고, 위아래로 밀면 화면이 스크롤된다 */
 .tire-art svg { border-radius: 50%; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .tire-art svg:active { cursor: grabbing; }
@@ -43,11 +44,24 @@
 
 .wheel-labels { margin-top: var(--space-2); text-align: center; font-size: var(--text-sm); color: var(--text-light-muted); }
 
-.dist { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); margin: var(--space-4) 0; }
-.dist li { padding: 10px 2px; border-radius: var(--radius-md); background: var(--surface-light-raised); font-size: var(--text-xs); line-height: 1.3; text-align: center; color: var(--text-light-muted); }
-.dist strong { display: block; font-family: var(--font-num); font-size: 30px; font-weight: 800; line-height: 1.05; color: var(--text-light); }
-.dist li:first-child { background: var(--tile-1); color: #fff; }
-.dist li:first-child strong { color: inherit; }
+/* 타이어 홈의 색을 읽는 줄. 색 순서는 .tread-grades와 같다 */
+.dist { display: flex; align-items: baseline; gap: var(--space-3); margin: var(--space-4) 0; font-size: var(--text-sm); color: var(--text-light-muted); }
+.dist b { color: var(--text-light); }
+.dist ul { display: flex; flex: 1; justify-content: space-between; }
+.dist li { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+.dist li::before { content: ''; align-self: center; width: 10px; height: 10px; border-radius: 2px; background: var(--grade-color); }
+.dist li:nth-child(3)::before { box-shadow: inset 0 0 0 1px var(--border-light-strong); }
+.dist strong { font-family: var(--font-num); font-size: 26px; font-weight: 800; line-height: 1; color: var(--text-light); }
+.dist li:nth-child(1), .tread-grades path:nth-child(2) { --grade-color: var(--tile-1); }
+.dist li:nth-child(2), .tread-grades path:nth-child(3) { --grade-color: var(--tile-2); }
+.dist li:nth-child(3), .tread-grades path:nth-child(4) { --grade-color: var(--tile-3); }
+.dist li:nth-child(4), .tread-grades path:nth-child(5) { --grade-color: var(--tile-4-line); }
+.tread-grades path { fill: var(--grade-color, var(--art-rubber)); }
+@media (max-width: 359px) {
+  .dist { gap: var(--space-2); font-size: var(--text-xs); }
+  .dist li { gap: 3px; }
+  .dist strong { font-size: 22px; }
+}
 
 .dial-fresh { margin-top: var(--space-3); font-size: var(--text-sm); line-height: 1.5; text-align: center; text-wrap: balance; word-break: keep-all; color: var(--text-light-muted); }
 .dial-fresh a { display: inline-block; padding: 12px 0; margin: -12px 0 0; font-weight: var(--weight-bold); color: var(--grade-wet-light); }

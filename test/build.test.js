@@ -209,3 +209,10 @@ test('첫 화면에서 넣은 상품코드를 규격 화면의 확인 칸이 받
   assert.match(action, /#code$/)
   assert.ok(pages.some((p) => p.path === localPath(action)), action)
 })
+
+test('첫 화면에 갱신 실패, 느림, 끊김, 없는 코드 안내가 있고 갱신 실패는 숫자판보다 위에 있다', () => {
+  const { html } = pages.find(({ path }) => path === '/')
+  for (const text of ['새 자료를 받지 못해', '연결이 느립니다', '인터넷 연결이 끊겼습니다', '없는 코드면 없다고']) assert.ok(html.includes(text), text)
+  assert.equal(html.split('data-stale=').length, 2)
+  assert.ok(html.indexOf('data-stale=') < html.indexOf('class="wheels"'))
+})

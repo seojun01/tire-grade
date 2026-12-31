@@ -1,0 +1,18 @@
+---
+const { week } = Astro.props
+---
+
+<p class="stale" data-stale={week} role="status" hidden>새 자료를 받지 못해 <span>지난</span> 자료({week} 주)를 보여줍니다. 최신 답변은 GenRank.com에서 확인하세요.</p>
+
+<script>
+  import { ageDays, isStale } from '../lib/fresh.js'
+  import { localDate } from '../lib/notebook.js'
+
+  // 갱신에 실패하면 이전 자료가 남는다. 오래됐으면 그대로 믿지 않게 알린다
+  const today = localDate(new Date())
+  document.querySelectorAll('[data-stale]').forEach((el) => {
+    if (!isStale(el.dataset.stale, today)) return
+    el.querySelector('span').textContent = `${ageDays(el.dataset.stale, today)}일 전`
+    el.hidden = false
+  })
+</script>
