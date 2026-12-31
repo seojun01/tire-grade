@@ -41,14 +41,17 @@ test('제목과 설명이 모두 있고 서로 다르다', () => {
   }
 })
 
-test('공유 그림이 1200x630 PNG로 있다', () => {
+test('공유 그림이 페이지마다 다른 1200x630 PNG로 있다', () => {
+  const seen = new Set()
   for (const { path, html } of pages) {
     const url = pick(html, /<meta property="og:image" content="(https?:\/\/[^"]+)"/)
     assert.ok(url, path)
     const png = readFileSync(dist + localPath(url).slice(1))
     assert.equal(png.toString('latin1', 1, 4), 'PNG', path)
+    seen.add(png.toString('base64'))
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], path)
   }
+  assert.equal(seen.size, pages.length)
 })
 
 test('출처와 측정 주가 있고 검색을 막지 않는다', () => {
